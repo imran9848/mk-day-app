@@ -1,10 +1,9 @@
-# mkc-v90 (built on GitHub main = mkc-v89)
-Files: index.html, sw.js (cache mkc-v90). Upload both to the repo main, then reload the app twice.
+# mkc-v91 (on top of v90, GitHub main = mkc-v89)
+Upload index.html and sw.js to main, then reload the app twice.
 
-1. আয়/ব্যয় form: tap উৎস / ধরন / পণ্য box -> list popup (search, tick box). Manage mode: select all, লুকান, দেখান (uses the same hidden lists as তালিকা ব্যবস্থাপনা).
-2. Every expense category now has 5+ sub items, চাকরি has 5 (added once for existing users).
-3. Contact page: history wording বিক্রি/কেনা -> আয়/ব্যয়; "+" -> edit icon (name, number, address, delete). Delete removes the contact only, transactions stay.
-4. New menu item মাসিক রিপোর্ট (month totals, খাত wise expense, বাজার items, income sources). New বাজার transactions save item names (tx.bz).
-5. Month-end popup (30th to 5th) once per month, plus system notification if permission already granted.
-6. Dark/light colour list (CSS block mk-dark-light-colors-v1), scoped to inner pages; home and main menu untouched.
-Tested in jsdom: 28 checks passed.
+- আয় form: the separate "আয়ের ধরন" (সাধারণ/ব্যবসা) box is gone.
+- Box 1 = আয়ের উৎস, ব্যবসা listed first, সাধারণ and the rest below. Box 2 = ধরন of that উৎস (expense form keeps "পণ্য"). Box 3 (পণ্য / ব্র্যান্ড) appears only for ব্যবসা.
+- The hidden transaction kind is now set from the উৎস (ব্যবসা -> ব্যবসা, else সাধারণ), so saving works without the old box and business stock/sales keep working.
+- ★ next to each item in the list popup = default (source and ধরন). Form opens with the default selected. Tap ★ again to clear.
+- v90 features unchanged (contact edit/delete, monthly report, hide/unhide, colours).
+Tests: 17 new + 28 earlier checks passed (jsdom).
