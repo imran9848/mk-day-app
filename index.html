@@ -1,4 +1,14 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>এম কে ক্যাশ ম্যানেজার</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#185FA5"><link rel="icon" href="icon-192.png">
+
+
+
+<!-- MK Bottom Bar CSS (provided by user) -->
+
+
+
+
+
+
 <style>
 .mc-ico{filter:drop-shadow(0 1px 1px #15283b55);border:1px solid #26384a22}
 .mc-label{display:inline-block;font-weight:800;color:#26384a;padding:2px 5px 4px;border-bottom:2px solid #7892ad;border-radius:0 0 3px 3px;line-height:1.45}
@@ -190,10 +200,11 @@ input,select{width:100%;padding:9px;border:1px solid #aaa;border-radius:8px;font
 body.home-active #app .home-v2-head .home-time-line{gap:4px!important;min-width:0!important}
 body.home-active #app .home-v2-head #profileClockDate{font-size:11px!important;font-weight:700!important;white-space:nowrap!important;flex:0 1 auto!important;min-width:0!important;overflow:visible!important;text-overflow:clip!important}
 body.home-active #app .home-v2-head .profile-clock{min-width:0!important;flex:1 1 auto!important}
-</style><style>
+</style>
+<style>
 /* Approved Home Screen reference redesign — isolated to Home */
 body.home-active #app{background:#e7eef8}
-.home-v2-head{min-height:88px!important;padding:10px 14px!important;gap:10px!important;background:linear-gradient(112deg,#1d5ca3 0%,#1c56a0 62%,#173f7c 100%)!important;box-shadow:0 3px 9px #102b5026;position:relative;overflow:hidden}
+.home-v2-head{padding:10px 14px!important;background:linear-gradient(112deg,#1d5ca3 0%,#1c56a0 62%,#173f7c 100%)!important;box-shadow:0 3px 9px #102b5026}
 .home-v2-head:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff0b;right:24%;top:-105px;pointer-events:none}
 .home-v2-head>*{position:relative;z-index:1}
 .home-v2-head .profile-clock{flex:1.2}
@@ -207,11 +218,11 @@ body.home-active #app{background:#e7eef8}
 .home-v2-head .profile-head-placeholder{font-size:21px}
 .home-menu-button{width:42px;height:42px;flex:none;border:1px solid #ffffffa8;border-radius:50%;background:#ffffff20;color:#fff;display:grid;place-items:center}
 .home-menu-button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.home-v2-body{background:#e7eef8;padding:10px 12px 12px!important;gap:9px!important;overflow-y:auto!important;touch-action:pan-y!important}
-.home-v2-notice{height:58px;border-radius:12px;box-shadow:0 2px 7px #163b661b}
+.home-v2-body{background:#e7eef8;padding:10px 12px 12px!important;touch-action:pan-y!important}
+.home-v2-notice{border-radius:12px;box-shadow:0 2px 7px #163b661b}
 .home-v2-notice .home-notice-manage{width:29px;height:29px;right:5px;top:5px}
-.home-v2-summary{display:flex;flex-direction:column;gap:7px;flex:none}
-.home-v2-total{width:100%;min-height:54px;border:0;border-radius:17px;padding:8px 13px;display:flex;align-items:center;gap:9px;text-align:left;color:#fff;box-shadow:0 3px 6px #102b5026;position:relative;overflow:hidden}
+.home-v2-summary{flex-direction:column}
+.home-v2-total{border:0;border-radius:17px;padding:8px 13px;text-align:left;color:#fff;box-shadow:0 3px 6px #102b5026}
 .home-v2-total.receive{background:linear-gradient(105deg,#159b59,#0e9852)}
 .home-v2-total.payable{background:linear-gradient(105deg,#f04445,#dc2f35)}
 .home-v2-total-icon{width:29px;height:29px;border-radius:50%;background:#ffffff2b;display:grid;place-items:center;flex:none}
@@ -220,8 +231,8 @@ body.home-active #app{background:#e7eef8}
 .home-v2-total-label b{font-size:15px;line-height:1.25}
 .home-v2-total-label small{font-size:10px;opacity:.9}
 .home-v2-total strong{font-size:23px;font-weight:900;white-space:nowrap;line-height:1.1}
-.home-v2-today{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
-.home-v2-today-card{min-height:54px;border-radius:14px;background:#fff;border:1px solid #d5e0ed;padding:7px 9px;display:flex;align-items:center;gap:7px;box-shadow:0 1px 3px #173b6410}
+.home-v2-today{}
+.home-v2-today-card{border-radius:14px;background:#fff;border:1px solid #d5e0ed;padding:7px 9px;box-shadow:0 1px 3px #173b6410}
 .home-v2-today-card.income{color:#16824e;border-color:#a8d5bf}
 .home-v2-today-card.expense{color:#d83a40;border-color:#e6b5b8}
 .home-v2-chart-icon{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:currentColor;flex:none}
@@ -229,7 +240,7 @@ body.home-active #app{background:#e7eef8}
 .home-v2-today-card span:last-child{display:flex;flex-direction:column;min-width:0}
 .home-v2-today-card small{font-size:11px;color:#53657a;line-height:1.3}
 .home-v2-today-card b{font-size:17px;line-height:1.25;font-weight:900}
-.home-v2-contacts{min-height:190px;flex:1;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px solid #2b669e;border-radius:17px;padding:9px 10px 7px;box-shadow:0 2px 5px #183e6510}
+.home-v2-contacts{flex-direction:column;background:#fff;border:2px solid #2b669e;border-radius:17px;padding:9px 10px 7px;box-shadow:0 2px 5px #183e6510}
 .home-v2-contact-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .home-v2-contact-title b{font-size:15px;color:#1c2e42}
 .home-v2-contact-title button{border:0;background:transparent;color:#1c5d9c;font-size:12px;font-weight:800;white-space:nowrap}
@@ -242,7 +253,7 @@ body.home-active #app{background:#e7eef8}
 .home-v2-contact-rows .row>*{font-size:12px}
 .home-v2-contact-rows .row b{font-size:13px}
 .home-v2-contact-rows .row small{font-size:10px}
-.home-v2-bottom{flex:none;display:flex;align-items:center;gap:7px;padding:8px 12px 10px;background:#fff;border-top:1px solid #d6dfeb;box-shadow:0 -2px 7px #173b6410}
+.home-v2-bottom{padding:8px 12px 10px;background:#fff;border-top:1px solid #d6dfeb;box-shadow:0 -2px 7px #173b6410}
 .home-v2-nav{height:54px;min-width:0;flex:1;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;font-weight:800;border:2px solid #fff;outline:1px solid currentColor;box-shadow:0 2px 5px #102b5020}
 .home-v2-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .home-v2-nav span{font-size:13px;line-height:1.2}
@@ -260,27 +271,27 @@ body.home-active #app.dk .home-v2-search{background:#263e59;border-color:#6e9bc7
 body.home-active #app.dk .home-v2-search input{color:#fff!important}
 body.home-active #app.dk .home-v2-contact-rows .row{border-color:#3b5068}
 body.home-active #app.dk .home-v2-bottom{background:#17263c;border-color:#3a506a}
-@media(max-height:700px){.home-v2-head{min-height:78px!important}.home-v2-body{gap:7px!important;padding-top:8px!important}.home-v2-notice{height:51px}.home-v2-total{min-height:48px}.home-v2-today-card{min-height:48px}.home-v2-contacts{min-height:150px}.home-v2-bottom{padding-top:6px;padding-bottom:7px}.home-v2-nav{height:48px}.home-v2-nav.transaction{height:56px}}
+@media(max-height:700px){.home-v2-head{}.home-v2-body{padding-top:8px!important}.home-v2-notice{}.home-v2-total{}.home-v2-today-card{}.home-v2-contacts{}.home-v2-bottom{padding-top:6px;padding-bottom:7px}.home-v2-nav{height:48px}.home-v2-nav.transaction{height:56px}}
 
 
 
 /* Home contact visibility: reclaim vertical space above the contact list without moving or redesigning bottom navigation. */
-body.home-active #app .home-v2-body{gap:6px!important;padding:7px 10px 6px!important}
-body.home-active #app .home-v2-notice{height:48px!important}
-body.home-active #app .home-v2-total{min-height:46px!important;padding-top:6px!important;padding-bottom:6px!important}
-body.home-active #app .home-v2-today-card{min-height:46px!important;padding-top:5px!important;padding-bottom:5px!important}
-body.home-active #app .home-v2-contacts{flex:1 1 0!important;min-height:0!important;padding:7px 9px 5px!important}
+body.home-active #app .home-v2-body{padding:7px 10px 6px!important}
+body.home-active #app .home-v2-notice{}
+body.home-active #app .home-v2-total{padding-top:6px!important;padding-bottom:6px!important}
+body.home-active #app .home-v2-today-card{padding-top:5px!important;padding-bottom:5px!important}
+body.home-active #app .home-v2-contacts{padding:7px 9px 5px!important}
 body.home-active #app .home-v2-contact-title{margin-bottom:4px!important}
 body.home-active #app .home-v2-search{height:34px!important;min-height:34px!important}
 body.home-active #app .home-v2-contact-caption{margin:3px 0 1px!important}
 body.home-active #app .home-v2-contact-rows{padding-bottom:8px!important;scroll-padding-bottom:8px}
 body.home-active #app .home-v2-contact-rows .row{min-height:38px!important;padding:4px 1px!important}
 @media(max-height:700px){
- body.home-active #app .home-v2-body{gap:5px!important;padding-top:5px!important;padding-bottom:4px!important}
- body.home-active #app .home-v2-notice{height:44px!important}
- body.home-active #app .home-v2-total{min-height:42px!important}
- body.home-active #app .home-v2-today-card{min-height:42px!important}
- body.home-active #app .home-v2-contacts{min-height:0!important}
+ body.home-active #app .home-v2-body{padding-top:5px!important;padding-bottom:4px!important}
+ body.home-active #app .home-v2-notice{}
+ body.home-active #app .home-v2-total{}
+ body.home-active #app .home-v2-today-card{}
+ body.home-active #app .home-v2-contacts{}
  body.home-active #app .home-v2-bottom{padding-top:5px!important;padding-bottom:6px!important}
 }
 
@@ -293,8 +304,8 @@ body.home-active #app .home-v2-contact-rows .row{min-height:38px!important;paddi
 .contacts-rows{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .contacts-rows .row{flex:none}
 body.home-active #app{overflow:hidden!important;overscroll-behavior:none}
-body.home-active #app .home-v2-body{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important;overscroll-behavior:none;touch-action:pan-y!important}
-body.home-active #app .home-v2-contacts{flex:1 1 0!important;min-height:130px!important;max-height:none!important;overflow:hidden!important}body.home-active #app .home-v2-contact-rows{display:block!important;flex:1 1 0!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y!important;-webkit-overflow-scrolling:touch}body.home-active #app .home-v2-search{border-radius:999px!important}body.home-active #app .home-v2-search input{border-radius:999px!important}
+body.home-active #app .home-v2-body{flex-direction:column!important;overscroll-behavior:none;touch-action:pan-y!important}
+body.home-active #app .home-v2-contacts{}body.home-active #app .home-v2-contact-rows{display:block!important;flex:1 1 0!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y!important;-webkit-overflow-scrolling:touch}body.home-active #app .home-v2-search{border-radius:999px!important}body.home-active #app .home-v2-search input{border-radius:999px!important}
 .home-v2-head .home-time-line{gap:7px}
 .home-v2-head .profile-clock b{display:inline-flex;align-items:center;background:linear-gradient(135deg,#ffe477,#ffc928);color:#173f7c;padding:3px 9px;border-radius:9px;font-size:25px;font-weight:900;line-height:1.2;box-shadow:0 2px 5px #081f3c45,inset 0 1px 0 #fff9}
 .home-v2-head .profile-head-name{display:inline-block;max-width:100%;font-size:17px;font-weight:900;letter-spacing:.2px;color:#fff!important;background:linear-gradient(120deg,#ec4899,#db2777 55%,#be185d);padding:6px 10px;border-radius:12px;box-shadow:0 2px 7px #071f3e55;text-shadow:0 1px 1px #7b174455}
@@ -305,7 +316,8 @@ body.home-active #app .home-v2-contacts{flex:1 1 0!important;min-height:130px!im
 .float-ball:active{transform:scale(.92)!important;box-shadow:0 2px 6px #39207877,0 0 0 7px #f3cb4344!important}
 .float-menu{border:2px solid #7044d4;box-shadow:0 8px 24px #34206b55}
 
-</style><style id="float-menu-final-polish">
+</style>
+<style id="float-menu-final-polish">
 .float-menu{background:#000!important;color:#fff!important;border:1px solid #333!important;box-shadow:0 10px 28px #0009!important}
 .float-menu .float-tools{border-color:#333!important}
 .float-menu .float-menu-grip{background:#202020!important;color:#fff!important;font-size:15px!important}
@@ -368,24 +380,24 @@ body.home-active #app .home-v2-contacts{flex:1 1 0!important;min-height:130px!im
 <style id="home-split-screen-layout-fix">
 /* Split-screen: keep Home content scrollable and the bottom navigation visible */
 body.home-active #app{height:100dvh!important;max-height:100dvh!important;min-height:0!important;display:flex!important;flex-direction:column!important}
-body.home-active #app .home-v2-body{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important}
-body.home-active #app .home-v2-contacts{min-height:120px!important;flex:0 0 auto!important;overflow:hidden!important}
+body.home-active #app .home-v2-body{touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important}
+body.home-active #app .home-v2-contacts{}
 body.home-active #app .home-v2-contact-rows{min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
-body.home-active #app .home-v2-bottom{flex:0 0 auto!important;margin:2px 6px 4px!important}
+body.home-active #app .home-v2-bottom{margin:2px 6px 4px!important}
 body.home-active #app .home-v2-bottom .home-v2-nav{margin:0!important;align-self:center!important}
 @media(max-height:560px){
- body.home-active #app .home-v2-head{min-height:68px!important;padding:5px 9px!important}
+ body.home-active #app .home-v2-head{padding:5px 9px!important}
  body.home-active #app .home-v2-head .profile-head-photo{width:40px!important;height:40px!important}
  body.home-active #app .home-v2-head .profile-clock b{font-size:20px!important}
- body.home-active #app .home-v2-body{padding:5px 7px 6px!important;gap:5px!important}
- body.home-active #app .home-v2-notice{height:42px!important;min-height:42px!important}
- body.home-active #app .home-v2-total{min-height:42px!important;padding:5px 8px!important}
+ body.home-active #app .home-v2-body{padding:5px 7px 6px!important}
+ body.home-active #app .home-v2-notice{}
+ body.home-active #app .home-v2-total{padding:5px 8px!important}
  body.home-active #app .home-v2-total strong{font-size:18px!important}
- body.home-active #app .home-v2-today-card{min-height:42px!important;padding:4px 6px!important}
- body.home-active #app .home-v2-contacts{min-height:108px!important;padding:5px 6px 4px!important}
+ body.home-active #app .home-v2-today-card{padding:4px 6px!important}
+ body.home-active #app .home-v2-contacts{padding:5px 6px 4px!important}
  body.home-active #app .home-v2-contact-title{margin-bottom:3px!important}
  body.home-active #app .home-v2-search{height:32px!important;min-height:32px!important}
- body.home-active #app .home-v2-bottom{height:62px!important;min-height:62px!important;margin:1px 4px 3px!important;padding:2px 4px!important;gap:2px!important}
+ body.home-active #app .home-v2-bottom{margin:1px 4px 3px!important;padding:2px 4px!important}
  body.home-active #app .home-v2-bottom .home-v2-nav{height:52px!important;min-height:52px!important}
  body.home-active #app .home-v2-bottom .home-v2-nav svg{width:29px!important;height:29px!important;padding:3px!important}
  body.home-active #app .home-v2-bottom .home-v2-nav.transaction{height:56px!important;min-height:56px!important}
@@ -393,29 +405,28 @@ body.home-active #app .home-v2-bottom .home-v2-nav{margin:0!important;align-self
  body.home-active #app .home-v2-bottom .home-v2-nav span{font-size:10px!important}
 }
 </style>
-
 <style id="home-nav-stability-cashbox-v2">
 /* Home-only: make the home panel a true flex viewport with fixed bottom navigation */
 body.home-active #app .bd.nos:has(.home-v2-head){
  display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important;box-sizing:border-box!important;
 }
-body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-head{flex:0 0 auto!important}
-body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-contacts{flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
+body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-head{}
+body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-contacts{}
 body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-contact-rows{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important}
-body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom{position:sticky!important;bottom:0!important;z-index:20!important;flex:0 0 auto!important;min-height:68px!important;height:auto!important;box-sizing:border-box!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;margin:0!important;background:#fff!important}
+body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom{z-index:20!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;margin:0!important;background:#fff!important}
 body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom .home-v2-nav{height:56px!important;min-height:56px!important;margin:0!important}
 body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom .home-v2-nav.transaction{height:60px!important;min-height:60px!important}
 body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom .home-v2-nav svg{width:30px!important;height:30px!important;padding:0!important}
 body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom .home-v2-nav.transaction svg{width:32px!important;height:32px!important}
 @media(max-height:560px){
- body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-head{min-height:76px!important;padding:5px 8px!important}
- body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-contacts{min-height:0!important}
- body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom{min-height:58px!important;padding:3px 6px calc(3px + env(safe-area-inset-bottom))!important}
+ body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-head{padding:5px 8px!important}
+ body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-contacts{}
+ body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom{padding:3px 6px calc(3px + env(safe-area-inset-bottom))!important}
  body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom .home-v2-nav{height:48px!important;min-height:48px!important}
  body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom .home-v2-nav.transaction{height:52px!important;min-height:52px!important}
  body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom .home-v2-nav svg{width:26px!important;height:26px!important}
 }
-</style><!-- MK Bottom Bar CSS (provided by user) -->
+</style>
 <style id="mk-bottom-bar">
 .mk-bar{margin:8px 10px 10px;padding:3px;border-radius:32px;background:linear-gradient(90deg,#F7C531,#B01FCF 50%,#F7C531);box-shadow:0 -3px 9px rgba(176,31,207,.5)}
 .mk-inner{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#1A0B30,#08040F);border-radius:29px;padding:5px 22px 4px}
@@ -425,13 +436,9 @@ body.home-active #app .bd.nos:has(.home-v2-head) .home-v2-bottom .home-v2-nav.tr
 .mk-diamond{width:38px;height:38px;border-radius:11px;transform:rotate(45deg);background:linear-gradient(145deg,#8B2BE2,#3A0CA3);border:3.5px solid #F2B31B;display:flex;align-items:center;justify-content:center;margin:6px 6px 8px}
 .mk-diamond svg{transform:rotate(-45deg)}
 /* Remove all former capsule styling around the custom bar. */
-body.home-active #app .home-v2-bottom, #app .home-v2-bottom{
- position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:999!important;
- width:100%!important;height:80px!important;min-height:80px!important;max-height:80px!important;
+body.home-active #app .home-v2-bottom, #app .home-v2-bottom{z-index:999!important;
  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;background-image:none!important;box-shadow:none!important;
- overflow:visible!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
-}
+ background:transparent!important;background-image:none!important;box-shadow:none!important}
 #app .home-v2-bottom::before,#app .home-v2-bottom::after,
 body.home-active #app .home-v2-bottom::before,body.home-active #app .home-v2-bottom::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important;border:0!important}
 #app .home-v2-bottom .mk-bar{width:100%;height:80px;max-height:80px;box-sizing:border-box;margin:0 10px;padding:3px;flex:none;min-height:0;position:relative;z-index:1000;pointer-events:auto}
@@ -444,17 +451,12 @@ body.home-active #app .home-v2-bottom::before,body.home-active #app .home-v2-bot
 #app .home-v2-add-contact{bottom:90px!important}
 body.home-active #app .bd.home-v2-body{padding-bottom:80px!important}
 </style>
-
 <style id="mk-bottom-bar-final-override">
 /* Footer: remove the old white/pink capsule container. Only the custom bar remains visible. */
-body.home-active #app .home-v2-bottom, #app .home-v2-bottom{
- position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1000!important;
- display:flex!important;align-items:flex-end!important;justify-content:center!important;
- width:100%!important;height:80px!important;min-height:80px!important;max-height:80px!important;
- margin:0!important;padding:0!important;box-sizing:border-box!important;overflow:visible!important;
+body.home-active #app .home-v2-bottom, #app .home-v2-bottom{z-index:1000!important;
+ margin:0!important;padding:0!important;
  border:0!important;border-radius:0!important;outline:0!important;
- background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;
-}
+ background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important}
 body.home-active #app .home-v2-bottom::before,body.home-active #app .home-v2-bottom::after,
 #app .home-v2-bottom::before,#app .home-v2-bottom::after{
  content:none!important;display:none!important;background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;outline:0!important
@@ -566,14 +568,9 @@ body.home-active #app .bd.home-v2-body{padding-bottom:80px!important}
  box-sizing:border-box!important;padding:3px 0 calc(5px + env(safe-area-inset-bottom,0px))!important;
  background:transparent!important;border:0!important;box-shadow:none!important;
 }
-body.home-active #app .home-v2-bottom{
- position:sticky!important;bottom:0!important;z-index:30!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- flex:0 0 auto!important;width:100%!important;min-height:68px!important;height:68px!important;
- box-sizing:border-box!important;margin:0!important;padding:2px 0 calc(5px + env(safe-area-inset-bottom,0px))!important;
+body.home-active #app .home-v2-bottom{z-index:30!important;margin:0!important;padding:2px 0 calc(5px + env(safe-area-inset-bottom,0px))!important;
  border:0!important;border-radius:0!important;background:transparent!important;
- box-shadow:none!important;overflow:visible!important;gap:0!important;
-}
+ box-shadow:none!important}
 body.home-active #app .bd.home-v2-body{padding-bottom:68px!important}
 body.home-active #app .home-v2-add-contact{bottom:74px!important}
 @media(max-height:560px){
@@ -586,11 +583,8 @@ body.home-active #app .home-v2-add-contact{bottom:74px!important}
 
 /* Home screen retains its original three actions; the Home orb is for inner pages only. */
 body.home-active #app .home-v2-bottom{
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:100%!important;height:88px!important;min-height:88px!important;flex:0 0 88px!important;
  margin:0!important;padding:3px 0 calc(5px + env(safe-area-inset-bottom,0px))!important;
- background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;
-}
+ background:transparent!important;border:0!important;box-shadow:none!important}
 body.home-active #app .home-v2-bottom .mk-bar{
  display:block!important;width:calc(100% - 20px)!important;max-width:none!important;
  height:76px!important;min-height:76px!important;max-height:76px!important;
@@ -689,6 +683,601 @@ body.home-active #app .home-v2-add-contact{bottom:98px!important}
 .mkp-btn{width:100%;border:0;background:#fff;border-radius:5px;font-size:10px;font-weight:800;padding:5px 2px;color:#20364d}
 .mkp-tag{font-size:11px;padding:1px 8px;border-radius:9px;background:#e3efff;color:#185FA5;white-space:nowrap}.mkp-tag.h{background:#eceff3;color:#4b5563}
 #app.dk .mkp-tag{background:#233a5c;color:#9ec5ff}#app.dk .mkp-tag.h{background:#2b2f3e;color:#bdbdd0}
+</style>
+<style>
+.tn-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 10px}.tn-top.tn-top-income,.tn-top.tn-top-market{grid-template-columns:repeat(3,minmax(0,1fr))}.tn-card{display:flex;align-items:center;gap:3px;padding:4px 3px;border:2px solid #9bb9d7;border-radius:10px;background:#eef5ff;min-width:0;min-height:48px;box-sizing:border-box}.tn-ic{font-size:15px;flex:0 0 auto}.tn-bd{flex:1;min-width:0}.tn-bd label{display:block;font-size:9px;font-weight:800;color:#185FA5;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn-bd select{width:100%;min-width:0;border:0;background:#fff;border-radius:5px;font-size:10px;font-weight:700;padding:3px 2px;margin:0;color:#20364d}.tn-market-card{width:100%;height:100%;border:0;background:transparent;color:#185FA5;font-size:11px;font-weight:800;line-height:1.35;padding:2px;cursor:pointer}.tn-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.tn-p{min-height:52px;border-radius:14px;border:2px solid #cfd8e3;background:#f1f5f9;color:#334155;font-size:17px;font-weight:900}.tn-p.on{background:#185FA5;border-color:#185FA5;color:#fff}#payCash.on{background:#1B5E20;border-color:#1B5E20}.tn-due{margin-top:8px;padding:10px;border:2px solid #cdb6ee;border-radius:14px;background:#f3ecfc}.tn-due label{display:block;font-size:13px;font-weight:800;color:#4a1d96;margin-bottom:4px}#remb{margin-top:8px;padding:10px 12px;border-radius:12px;background:#e7daf8;color:#4a1d96;font-weight:800}.tn-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.tn-act button{min-height:56px;padding:10px 6px;font-size:16px;font-weight:900;border-radius:14px}.tx-contact{display:flex;gap:7px;align-items:center;margin-bottom:6px}.tx-contact input{flex:1;min-width:0}.tx-add{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:11px;background:#1B5E20;color:#fff;font-size:26px;font-weight:700}.tx-amount{width:100%;box-sizing:border-box;text-align:left;font-size:40px!important;font-weight:900!important;padding:14px 12px!important;min-height:74px;border:2px solid #4f91ce!important;border-radius:14px!important;color:#173b60;background:#f8fbff!important}.tx-note{width:100%;box-sizing:border-box;min-height:52px;padding:10px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;resize:vertical;margin-top:8px}
+</style>
+<style>.biz-customer-page .biz-customer-card{border:1px solid #d8e0e8;border-radius:14px;padding:13px;margin:9px 0}.biz-customer-page .biz-customer-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.biz-customer-page .biz-customer-stat{background:#f2f6fa;border-radius:11px;padding:11px}.biz-customer-page .biz-customer-stat b{display:block;font-size:18px;margin-top:4px}.biz-customer-page input{margin:5px 0 9px}.biz-customer-event{padding:12px 2px;border-bottom:1px solid #e6eaf0;display:flex;gap:10px;align-items:flex-start}.biz-customer-event:last-child{border:0}</style>
+<style>.tbr{border:1px solid #cdd9e5;border-radius:9px;padding:5px 7px;margin:0 0 5px;background:#fff}.tbr.sel{border-color:#1B5E20;background:#eef8ef}.tbh{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap}.tbn{font-size:16px;font-weight:800;margin-right:6px}.tbn.gr{color:#1B5E20}.tbn.re{color:#B71C1C}.tbt{font-size:11px;padding:2px 7px;border-radius:9px;background:#e3efff;color:#185FA5}.tbt.g{background:#eceff3;color:#4b5563}.tbt.m{background:#fff3cd;color:#8a6100}.tbt.on{outline:2px solid #185FA5}.tbrt{margin-left:auto;font-size:11px;color:#6b7785;padding-right:3px}.tbx{display:flex;gap:6px;margin-top:6px;align-items:center}.tbi{flex:1;display:flex;align-items:center;border:1px solid #9bb9d7;border-radius:8px;padding:2px 6px;background:#fff}.tbi.r{border-color:#e0b84a;background:#fffaf0}.tbi input{width:100%;min-width:0;border:0;background:transparent;font-size:14px;font-weight:700;padding:3px 0;margin:0}.tbi small{font-size:11px;color:#6b7785;margin-left:4px}.tbc{font-size:14px;color:#9aa5b1;padding:0 4px}.tbnote{font-size:11px;color:#5b6773;margin-top:4px}.tbs{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#1B5E20;background:#e8f5e9;border-radius:8px;padding:5px 8px;margin:0 0 6px}.tbs label{font-weight:700;display:flex;align-items:center;gap:4px}.tbmis{font-size:12px;font-weight:700;color:#8a6100;background:#fff3cd;border-radius:8px;padding:0 8px;margin:0 0 6px}.tbmis:empty{display:none}</style>
+<style>.biz-sale-card{border:1px solid #d8e0e8;border-radius:14px;padding:12px;margin:8px 0}.biz-sale-label{font-size:13px;font-weight:700;color:#526170;margin:4px 0}.biz-sale-total{display:grid;grid-template-columns:1fr 1fr;gap:8px}.biz-sale-stat{background:#f2f6fa;border-radius:10px;padding:10px}.biz-sale-stat b{display:block;font-size:19px;margin-top:3px}.biz-sale-page input,.biz-sale-page select{margin:5px 0 9px}.biz-sale-page .btn{margin-top:8px}</style>
+<style id="profile-name-gold-black-refinement">
+/* Profile name: retain pink pill, apply coordinated black-to-gold lettering */
+.home-v2-head .profile-head-name{position:relative;display:inline-flex;align-items:center;justify-content:center;isolation:isolate}
+.home-v2-head .profile-head-name-text{display:inline-block;background:linear-gradient(105deg,#171717 0%,#171717 43%,#b88624 54%,#ffe29a 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+.home-v2-head .profile-head-user{transform:translate(2px,3px)}
+.home-v2-head .profile-clock b{font-size:22px!important}
+.home-v2-head .home-clock-icon{width:16px;height:16px}
+</style>
+<style id="approved-purple-gold-home-header">
+/* Approved purple-magenta + gold home header; isolated to Home header */
+body.home-active #app .home-v2-head{padding:10px 13px!important;
+ background:linear-gradient(132deg,#21004f 0%,#4b00a6 24%,#a000c8 51%,#4c007f 76%,#170044 100%)!important;
+ border-bottom:3px solid #f4c542!important;box-shadow:0 5px 15px #2b075b55!important}
+body.home-active #app .home-v2-head:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(ellipse at 88% 8%,#ff55e455 0%,transparent 36%),
+ linear-gradient(145deg,transparent 52%,#ffcf4a00 65%,#ffcf4a99 82%,#ffdf7b 91%,#ffcf4a00 100%);
+}
+body.home-active #app .home-v2-head:after{
+ content:"";position:absolute;width:230px;height:150px;right:-55px;top:-100px;
+ border-radius:50%;background:#ffffff10;pointer-events:none;z-index:0;
+}
+body.home-active #app .home-v2-head>*{position:relative;z-index:1}
+body.home-active #app .home-v2-head .profile-clock{grid-column:1/3;grid-row:1;display:block!important;min-width:0!important;flex:none!important}
+body.home-active #app .home-v2-head .home-time-line{display:flex!important;align-items:center!important;gap:8px!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}
+body.home-active #app .home-v2-head .profile-clock b{
+ background:transparent!important;color:#fff!important;padding:0!important;border-radius:0!important;
+ box-shadow:none!important;font-size:21px!important;line-height:1.2!important;letter-spacing:.2px!important;flex:none!important
+}
+body.home-active #app .home-v2-head .home-clock-icon{width:22px!important;height:22px!important;stroke:#ffe078!important;flex:none!important}
+body.home-active #app .home-v2-head .home-date-divider{width:1px;height:22px;background:#ffffffa8;flex:none!important;margin:0 2px}
+body.home-active #app .home-v2-head .home-date-icon{width:18px;height:18px;fill:none;stroke:#ffe078;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.home-active #app .home-v2-head #profileClockDate{display:inline-block!important;font-size:13px!important;font-weight:700!important;color:#fff!important;opacity:1!important;margin:0!important;overflow:hidden;text-overflow:ellipsis}
+body.home-active #app .home-v2-head .profile-head-user{grid-column:1;grid-row:2;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important;max-width:100%!important;padding:0!important;background:transparent!important;transform:none!important}
+body.home-active #app .home-v2-head .profile-head-photo{width:48px!important;height:48px!important;flex:none!important;border:3px solid #ffd54f!important;box-shadow:0 0 0 2px #ffffff66,0 3px 8px #16002c88!important}
+body.home-active #app .home-v2-head .profile-head-name{display:inline-flex!important;align-items:center!important;max-width:100%!important;padding:7px 12px!important;border-radius:10px!important;background:linear-gradient(110deg,#100b1b,#24102d)!important;border:1px solid #d6a83f!important;box-shadow:0 3px 9px #10002099!important;font-size:17px!important;font-weight:900!important;letter-spacing:.2px!important;white-space:nowrap!important}
+body.home-active #app .home-v2-head .profile-head-name-text{background:linear-gradient(100deg,#fff0b4 0%,#ffd34e 45%,#fff1b7 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+body.home-active #app .home-v2-head .home-notification-button{grid-column:2;grid-row:2;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important}
+body.home-active #app .home-v2-head .home-menu-button{grid-column:3;grid-row:2;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;border:4px solid #ed1c24!important;border-radius:13px!important;background:linear-gradient(145deg,#210b2b,#08030d)!important;color:#fff!important;box-shadow:0 3px 10px #13002088!important;display:grid!important;place-items:center!important}
+body.home-active #app .home-v2-head .home-menu-button svg{width:32px!important;height:32px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:390px){
+ body.home-active #app .home-v2-head{padding-left:10px!important;padding-right:10px!important}
+ body.home-active #app .home-v2-head #profileClockDate{font-size:11px!important}
+ body.home-active #app .home-v2-head .profile-head-name{font-size:15px!important;padding:6px 9px!important}
+ body.home-active #app .home-v2-head .profile-head-photo{width:43px!important;height:43px!important}
+}
+@media(max-height:700px){body.home-active #app .home-v2-head{padding-top:7px!important;padding-bottom:7px!important}}
+</style>
+<style id="approved-gold-circular-bottom-nav">
+/* Approved bottom navigation: preserve the navy-magenta capsule and make all three icons gold */
+body.home-active #app .home-v2-bottom{margin:5px 8px 9px!important;padding:5px 7px!important;
+ border:3px solid #e8b92f!important;border-radius:999px!important;
+ background:linear-gradient(108deg,#071b61 0%,#100044 28%,#360044 52%,#850044 78%,#31001f 100%)!important;
+ box-shadow:0 3px 10px #18003c55,0 0 0 2px #ffe27a66,0 0 14px #e5b52c55!important}
+body.home-active #app .home-v2-bottom:before{
+ content:"";position:absolute;inset:3px 5px;border-radius:999px;pointer-events:none;
+ background:linear-gradient(145deg,#ffffff12 0%,transparent 38%,#ff4bd31b 72%,transparent 100%);
+}
+body.home-active #app .home-v2-bottom .home-v2-nav{
+ position:relative!important;z-index:1!important;flex:1 1 0!important;min-width:0!important;
+ height:64px!important;min-height:64px!important;padding:1px 2px!important;margin:0!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:1px!important;border:0!important;border-radius:0!important;outline:0!important;
+ background:transparent!important;color:#fff!important;box-shadow:none!important;font-weight:800!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav svg{
+ box-sizing:content-box!important;width:35px!important;height:35px!important;padding:5px!important;
+ border:2px solid #e9bd42!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#25204e,#090b34)!important;
+ fill:none!important;stroke:#ffda62!important;stroke-width:2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+ filter:drop-shadow(0 2px 3px #0008)!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav span{
+ display:block!important;color:#fff!important;font-size:12px!important;font-weight:900!important;
+ line-height:1.1!important;text-shadow:0 1px 3px #000!important;white-space:nowrap!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav.transaction{
+ flex:1.15 1 0!important;height:70px!important;min-height:70px!important;
+ border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;
+ color:#fff!important;font-size:13px!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav.transaction svg{
+ width:42px!important;height:42px!important;padding:4px!important;border:3px solid #f2c94c!important;
+ border-radius:50%!important;background:linear-gradient(145deg,#b000d9,#480078 72%,#18004a)!important;
+ stroke:#ffe17a!important;stroke-width:2.4!important;
+ box-shadow:0 0 0 2px #ffffff55,0 3px 8px #0008!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav:active svg{transform:scale(.94)!important}
+@media(max-width:390px){
+ body.home-active #app .home-v2-bottom{margin-left:6px!important;margin-right:6px!important;padding-left:4px!important;padding-right:4px!important}
+ body.home-active #app .home-v2-bottom .home-v2-nav svg{width:32px!important;height:32px!important;padding:4px!important}
+ body.home-active #app .home-v2-bottom .home-v2-nav.transaction svg{width:39px!important;height:39px!important}
+ body.home-active #app .home-v2-bottom .home-v2-nav span{font-size:11px!important}
+}
+@media(max-height:700px){
+ body.home-active #app .home-v2-bottom{padding-top:3px!important;padding-bottom:3px!important}
+ body.home-active #app .home-v2-bottom .home-v2-nav{height:60px!important;min-height:60px!important}
+ body.home-active #app .home-v2-bottom .home-v2-nav.transaction{height:64px!important;min-height:64px!important}
+}
+</style>
+<style id="home-avatar-menu-theme-fix">
+body.home-active #app .home-v2-head .profile-head-photo{width:62px!important;height:62px!important;border-width:4px!important;box-shadow:0 0 0 3px #ffffff66,0 4px 10px #16002c88!important}
+body.home-active #app .home-v2-head .profile-head-user{gap:12px!important}
+@media(max-width:390px){body.home-active #app .home-v2-head .profile-head-photo{width:54px!important;height:54px!important}}
+#app .hd:has(.menu-header-title){background:linear-gradient(110deg,#170055,#6200a8,#b70fc5)!important;border-bottom:4px solid #e8bd37!important;color:#fff!important;font-weight:900!important;letter-spacing:.5px}
+#app .menu-header-title{display:inline-block;padding:3px 10px;border:1px solid #e9c347;border-radius:12px;background:#130626;color:#fff;font-size:20px;font-weight:900;box-shadow:0 2px 8px #12002b88}
+#app .bd:has(.menu-theme){background:linear-gradient(180deg,#10052c 0%,#10042b 75%,#1b0640 100%)!important;padding:10px 10px 14px!important}
+#app .menu-theme{display:flex;flex-direction:column;gap:12px;padding:4px 0 0}
+#app .menu-theme-list{display:flex;flex-direction:column;gap:9px}
+#app .menu-theme-row{min-height:56px;display:flex;align-items:center;gap:11px;padding:5px 9px;border:2px solid #ffffffb5;border-radius:999px;background:linear-gradient(110deg,var(--m1),var(--m2))!important;box-shadow:0 3px 8px #0005;box-sizing:border-box;color:#fff;cursor:pointer;font-weight:800}
+#app .menu-theme-row:active{transform:scale(.985)}
+#app .menu-theme-icon{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;border:3px solid #e9bd42;background:linear-gradient(145deg,#17102d,#05030c);color:#ffd951;font-size:22px;box-shadow:0 0 0 2px #ffffff45}
+#app .menu-theme-label{font-size:16px;font-weight:900;line-height:1.25;flex:1;min-width:0;color:#fff;text-shadow:0 1px 2px #0005}
+#app .menu-theme-arrow{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#ffffffed;color:var(--m1);font-size:24px;font-weight:900;line-height:1}
+#app .menu-theme-footer{margin-top:4px;border:3px solid #e8bd37;border-radius:20px;padding:16px 12px;text-align:center;background:linear-gradient(135deg,#1c0750 0%,#39006b 42%,#8b00b3 100%);color:#fff;box-shadow:0 3px 10px #0005}
+#app .menu-theme-footer-kicker{font-size:12px;color:#f2e6ff}
+#app .menu-theme-footer-name{font-size:20px;font-weight:900;color:#ffda54;text-shadow:0 1px 4px #0008;margin:3px 0 8px}
+#app .menu-theme-footer-text{font-size:12px;color:#fff;margin-bottom:7px}
+#app .menu-theme-footer a{display:inline-block;color:#73e4ff;text-decoration:none;font-size:14px;font-weight:900}
+#app.dk .bd:has(.menu-theme){background:linear-gradient(180deg,#09051d,#140331)!important}
+@media(max-width:390px){#app .menu-theme-row{min-height:52px;padding:4px 7px;gap:8px}#app .menu-theme-icon{width:40px;height:40px;flex-basis:40px;font-size:20px}#app .menu-theme-label{font-size:14px}#app .menu-theme-arrow{width:31px;height:31px;flex-basis:31px}}
+</style>
+<style id="today-history-contact-search-fix">
+.home-v2-today-card{cursor:pointer!important;border:0!important;text-align:left!important;font-family:inherit!important}
+.home-v2-today-card:focus-visible{outline:2px solid #f3c545!important;outline-offset:2px}
+body.home-active #app .home-v2-contact-rows{max-height:124px!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
+body.home-active #app .home-v2-contact-rows .row{padding:6px 3px!important}
+</style>
+<style id="compact-contact-scroll-and-picker-fix">body.home-active #app .home-v2-contact-rows{max-height:none!important;overflow:visible!important;min-height:0!important}body.home-active #app .home-v2-contact-rows b{font-size:13px!important}body.home-active #app .home-v2-contact-rows small{font-size:10.5px!important}body.home-active #app .home-v2-contact-rows .row{padding:5px 3px!important}#expenseContactRows,#txContactResults,#bizCustomerOptions{max-height:150px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}#expenseContactRows button,#txContactResults button,#bizCustomerOptions button{min-height:34px}#profileCropModal input[type=range]{accent-color:#185FA5}</style>
+<style id="contact-list-sizing-fix">
+body.home-active #app .home-v2-contact-rows{max-height:none!important;overflow:visible!important;min-height:0!important}
+body.home-active #app .home-v2-contact-rows [role=button]{padding:5px 3px!important}
+body.home-active #app .home-v2-contact-rows [role=button]>span:first-child{width:30px!important;height:30px!important;flex:0 0 30px!important;font-size:12px!important}
+body.home-active #app .home-v2-contact-rows [role=button] b{font-size:13px!important}
+body.home-active #app .home-v2-contact-rows [role=button] small{font-size:10.5px!important}
+#expenseContactRows,#txContactResults{max-height:150px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#profileCropModal input[type=range]{accent-color:#185FA5}
+</style>
+<style id="home-contact-scroll-final-fix">
+body.home-active #app .home-v2-contacts{flex-direction:column!important}
+body.home-active #app .home-v2-contact-title,body.home-active #app .home-v2-search{flex:0 0 auto!important}
+body.home-active #app #homeContactRows.home-v2-contact-rows{display:block!important;flex:1 1 auto!important;height:0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
+body.home-active #app #homeContactRows.home-v2-contact-rows [role=button]{touch-action:pan-y!important}
+</style>
+<style id="mk-home-shortcuts-approved-v1">/* New home shortcuts: preserve existing palette and layout */ .home-v2-search{gap:5px!important}.home-v2-search input{flex:1 1 auto!important;width:0!important}.home-v2-contact-add{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:2px solid #d7ad3c;background:linear-gradient(145deg,#2875bb,#6b35bf);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #fff7,0 2px 5px #0002;cursor:pointer}.home-v2-contact-add svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.float-community-wrap{position:absolute;z-index:1201;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;min-width:56px}.float-community-ball{width:50px;height:50px;border-radius:50%;border:3px solid #d8ad3d;outline:2px solid #fff;outline-offset:1px;background:linear-gradient(145deg,#2774c8,#1555a5);color:#fff;box-shadow:0 3px 11px #0004,0 0 0 4px #d8ad3d33;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto}.float-community-ball svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.float-community-wrap small{font-size:11px;font-weight:800;line-height:1.2;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}#app.dk .home-v2-contact-add{background:linear-gradient(145deg,#2875bb,#6230aa);color:#fff;border-color:#d8ad3d} </style>
+<style id="mk-home-shortcuts-fix-v2">
+.home-v2-contact-add{width:39px!important;height:39px!important;flex:0 0 39px!important;margin-right:2px!important}
+.float-home-shortcuts{position:absolute;right:17px;bottom:93px;z-index:1201;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.float-community-ball,.float-home-quick-access{width:50px;height:50px;border-radius:50%;border:3px solid #d8ad3d;outline:2px solid #fff;outline-offset:1px;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 3px 11px #0004,0 0 0 4px #d8ad3d33}
+.float-community-ball{background:linear-gradient(145deg,#6825b7,#3b116e)}
+.float-home-quick-access{background:linear-gradient(145deg,#271039,#4d1c82)}
+.float-community-ball svg,.float-home-quick-access svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.home-notification-button{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:3px solid #d5ae3d;outline:2px solid #fff;outline-offset:1px;background:#111;color:#f4d35d;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px #0004;cursor:pointer}
+.home-notification-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.home-notification-button:active,.float-community-ball:active,.float-home-quick-access:active{transform:scale(.95)}
+</style>
+<style id="mk-three-dot-menu-style-v9">
+/* Purple center 38px, black ring 2px, gold ring 3px, outer white ring 2px; vertical black dots */
+#app .mk-three-dot-menu{width:52px;height:52px;box-sizing:border-box;flex:0 0 52px;border-radius:50%;padding:0;border:2px solid #fff;background:#111;box-shadow:0 2px 5px #0004;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#app .mk-three-dot-menu .mk-dot-stack{width:48px;height:48px;box-sizing:border-box;border-radius:50%;background:#b85be8;border:3px solid #D4AF37;box-shadow:inset 0 0 0 2px #111, inset 0 1px 2px #fff8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#app .mk-three-dot-menu .mk-dot-stack i{display:block;width:7px;height:7px;box-sizing:border-box;flex:0 0 7px;border-radius:50%;background:#111;border:1px solid #fff;box-shadow:0 1px 2px #0006;position:relative;overflow:hidden;z-index:1}
+#app .mk-three-dot-menu:active{transform:scale(.96)}
+#app.dk .mk-three-dot-menu{background:#111;border-color:#fff}
+</style>
+<style id="mk-home-float-button-tuning-v1">
+body.home-active #app .home-v2-head .home-notification-button{position:relative!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex-basis:36px!important}
+body.home-active #app .home-v2-head .home-notification-button::after{content:"";position:absolute;right:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#ff2638;box-shadow:0 0 4px #ff2638,0 0 9px #ff2638;animation:mk-notify-pulse 1.15s ease-in-out infinite}
+@keyframes mk-notify-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.48;transform:scale(.84)}}
+body.home-active #app .float-home-shortcuts .float-community-ball,body.home-active #app .float-home-shortcuts .float-home-quick-access{width:44px!important;height:44px!important}
+body.home-active #app .float-home-shortcuts .float-community-ball svg,body.home-active #app .float-home-shortcuts .float-home-quick-access svg{width:23px!important;height:23px!important}
+body.home-active #app .home-v2-contact-add{width:44px!important;height:44px!important;min-width:44px!important;flex-basis:44px!important}
+body.home-active #app .home-v2-contact-add svg{width:24px!important;height:24px!important}
+body.home-active #app #float-ball{z-index:1210!important}
+body.home-active #app #float-ball:active{filter:brightness(.88)}
+</style>
+<style id="mk-quickball-transaction-sheet-guard-v1">
+/* Keep transaction sheet clear of floating shortcut/menu overlays. */
+#app:has(#txn-sheet) #float-ui-root,
+#app:has(#txn-sheet) .float-home-shortcuts{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<style id="mk-home-social-quickball-refresh-overlap-v1">
+/* After refresh, keep Community/Social and Quick Access above the movable Quick Ball so it cannot hide either shortcut. */
+body.home-active #app .float-home-shortcuts{z-index:1220!important}
+body.home-active #app .float-home-shortcuts .float-community-ball,
+body.home-active #app .float-home-shortcuts .float-home-quick-access{position:relative!important;z-index:1221!important}
+body.home-active #app #float-ball{z-index:1210!important}
+</style>
+<style id="home-nav-fixed-theme-restored-v5">
+/* Keep Home footer at the viewport bottom across refresh; restore original nav colors. */
+body.home-active #app .home-v2-bottom{z-index:999!important;
+ margin:0!important;padding:8px 12px calc(10px + env(safe-area-inset-bottom))!important;
+ background:#fff!important;border-top:1px solid #d6dfeb!important;box-shadow:0 -2px 7px #173b6410!important}
+body.home-active #app .home-v2-bottom .home-v2-nav{height:54px!important;min-height:54px!important;flex:1 1 0!important;border-radius:15px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;
+ font-weight:800!important;color:#fff!important;border:2px solid #fff!important;outline:1px solid currentColor!important;box-shadow:0 2px 5px #102b5020!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav.ledger{background:#1c5fa5!important;color:#fff!important}
+body.home-active #app .home-v2-bottom .home-v2-nav.transaction{flex:1.2 1 0!important;height:64px!important;min-height:64px!important;border-radius:25px!important;background:#119c55!important;color:#fff!important;font-size:14px!important;outline:2px solid #f2cb37!important}
+body.home-active #app .home-v2-bottom .home-v2-nav.cashbox{background:#108c91!important;color:#fff!important}
+body.home-active #app .home-v2-bottom .home-v2-nav svg{width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+body.home-active #app .home-v2-bottom .home-v2-nav.transaction svg{width:25px!important;height:25px!important}
+body.home-active #app .home-v2-bottom .home-v2-nav span{font-size:13px!important;line-height:1.2!important}
+body.home-active #app .home-v2-bottom .home-v2-nav.transaction span{font-size:14px!important}
+body.home-active #app .bd.home-v2-body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+body.home-active #app .home-v2-add-contact{bottom:calc(110px + env(safe-area-inset-bottom))!important}
+body.home-active #app.dk .home-v2-bottom{background:#17263c!important;border-color:#3a506a!important;box-shadow:0 -2px 7px #0004!important}
+@media(max-height:560px){
+ body.home-active #app .home-v2-bottom{padding:3px 5px calc(5px + env(safe-area-inset-bottom))!important}
+ body.home-active #app .home-v2-bottom .home-v2-nav,
+ body.home-active #app .home-v2-bottom .home-v2-nav.transaction{height:52px!important;min-height:52px!important}
+ body.home-active #app .bd.home-v2-body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ body.home-active #app .home-v2-add-contact{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+}
+</style>
+<style id="home-contact-nav-layout-v6">
+/* V6: reserve space for fixed footer, keep contact actions above it, restore subtle button gradients */
+body.home-active #app .bd.home-v2-body{
+ padding-bottom:calc(150px + env(safe-area-inset-bottom))!important;
+}
+body.home-active #app .home-v2-contacts{ margin-bottom:4px!important}
+body.home-active #app .home-v2-contact-rows{min-height:45px!important}
+body.home-active #app .home-v2-add-contact{
+ position:fixed!important; right:17px!important;
+ bottom:calc(98px + env(safe-area-inset-bottom))!important;
+ z-index:1001!important; width:49px!important;height:49px!important;
+ box-shadow:0 3px 12px #0004!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav.ledger{
+ background:linear-gradient(145deg,#2875bb 0%,#1c5fa5 100%)!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav.transaction{
+ background:linear-gradient(145deg,#22b96b 0%,#119c55 100%)!important;
+}
+body.home-active #app .home-v2-bottom .home-v2-nav.cashbox{
+ background:linear-gradient(145deg,#20a4a9 0%,#108c91 100%)!important;
+}
+body.home-active #app.dk .home-v2-bottom .home-v2-nav.ledger{
+ background:linear-gradient(145deg,#2875bb 0%,#1c5fa5 100%)!important;
+}
+body.home-active #app.dk .home-v2-bottom .home-v2-nav.transaction{
+ background:linear-gradient(145deg,#22b96b 0%,#119c55 100%)!important;
+}
+body.home-active #app.dk .home-v2-bottom .home-v2-nav.cashbox{
+ background:linear-gradient(145deg,#20a4a9 0%,#108c91 100%)!important;
+}
+@media(max-height:560px){
+ body.home-active #app .bd.home-v2-body{padding-bottom:calc(122px + env(safe-area-inset-bottom))!important}
+ body.home-active #app .home-v2-add-contact{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ body.home-active #app .home-v2-contacts{}
+}
+</style>
+<style id="home-split-disable-pullrefresh-v8">
+/* In split-screen/short viewport, disable pull-to-refresh and keep natural vertical scrolling */
+@media(max-height:600px){
+ body.home-active #app .bd.home-v2-body{
+  touch-action:pan-y!important;
+  overscroll-behavior-y:auto!important;
+  overflow-y:auto!important;
+ }
+ body.home-active #app{
+  overscroll-behavior-y:auto!important;
+ }
+}
+</style>
+<style id="mk-bottom-bar-edge-fill-override">
+/* Final cascade override: remove legacy outer frame only; preserve the original capsule, gradient border and glow. */
+body.home-active #app .home-v2-bottom, #app .home-v2-bottom{
+ position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+ width:100%!important;height:80px!important;min-height:80px!important;max-height:80px!important;
+ margin:0!important;padding:0!important;box-sizing:border-box!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ border:0!important;border-radius:0!important;outline:0!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;
+ pointer-events:none!important;overflow:visible!important;z-index:1000!important
+}
+body.home-active #app .home-v2-bottom::before,body.home-active #app .home-v2-bottom::after,
+#app .home-v2-bottom::before,#app .home-v2-bottom::after{
+ content:none!important;display:none!important;border:0!important;outline:0!important;background:none!important;background-image:none!important;box-shadow:none!important
+}
+body.home-active #app .home-v2-bottom .mk-bar,#app .home-v2-bottom .mk-bar{
+ flex:1 1 auto!important;width:auto!important;min-width:0!important;
+ height:76px!important;min-height:76px!important;max-height:76px!important;
+ margin:0 4px 4px!important;padding:3px!important;box-sizing:border-box!important;
+ position:relative!important;z-index:1001!important;pointer-events:auto!important
+}
+body.home-active #app .home-v2-bottom .mk-inner,#app .home-v2-bottom .mk-inner{
+ width:100%!important;height:100%!important;box-sizing:border-box!important;
+ padding:5px 22px 4px!important;align-items:center!important;pointer-events:auto!important
+}
+body.home-active #app .home-v2-bottom .mk-item,#app .home-v2-bottom .mk-item{
+ height:100%!important;min-width:0!important;flex:1!important;justify-content:center!important;
+ position:relative!important;z-index:1002!important;pointer-events:auto!important
+}
+body.home-active #app .home-v2-bottom svg,body.home-active #app .home-v2-bottom span,#app .home-v2-bottom svg,#app .home-v2-bottom span{pointer-events:none!important}
+body.home-active #app .home-v2-add-contact,#app .home-v2-add-contact{bottom:90px!important}
+body.home-active #app .bd.home-v2-body{padding-bottom:80px!important}
+</style>
+<style id="mk-menu-color-grading-system-v1">
+/* Vertical row-by-row grading. Top row darker; rows become lighter downward. Headers and bottom navigation excluded. */
+#app .bd.mk-theme-green{--mk-base:#1a9e4b;--mk-ink:#16452c;--mk-line:#47C777}
+#app .bd.mk-theme-red{--mk-base:#bd123c;--mk-ink:#5e1727;--mk-line:#ff365c}
+#app .bd.mk-theme-purple{--mk-base:#6b45b1;--mk-ink:#35205e;--mk-line:#9b75dc}
+#app .bd.mk-theme-teal{--mk-base:#007e79;--mk-ink:#164e4a;--mk-line:#16bca5}
+#app .bd.mk-theme-gold{--mk-base:#b78b00;--mk-ink:#5b4700;--mk-line:#f2c62e}
+#app .bd.mk-theme-orange{--mk-base:#d35400;--mk-ink:#663000;--mk-line:#ff8a17}
+#app .bd.mk-theme-blue{--mk-base:#0058d5;--mk-ink:#163d76;--mk-line:#3182ff}
+#app .bd.mk-theme-slate{--mk-base:#43566c;--mk-ink:#26384a;--mk-line:#71879f}
+#app .bd.mk-theme-violet{--mk-base:#5200ad;--mk-ink:#3c1363;--mk-line:#8b39f0}
+#app .bd[class*="mk-theme-"] .row,#app .bd[class*="mk-theme-"] .compact-item{border:1px solid color-mix(in srgb,var(--mk-base) 24%,white);border-radius:9px;margin:4px 0;color:var(--mk-ink)}
+#app .bd[class*="mk-theme-"] .row{padding:9px 7px;background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 84%,white),color-mix(in srgb,var(--mk-base) 76%,white))}
+#app .bd[class*="mk-theme-"] .row:nth-child(2),#app .bd[class*="mk-theme-"] .compact-item:nth-child(2){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 72%,white),color-mix(in srgb,var(--mk-base) 66%,white))}
+#app .bd[class*="mk-theme-"] .row:nth-child(3),#app .bd[class*="mk-theme-"] .compact-item:nth-child(3){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 60%,white),color-mix(in srgb,var(--mk-base) 54%,white))}
+#app .bd[class*="mk-theme-"] .row:nth-child(4),#app .bd[class*="mk-theme-"] .compact-item:nth-child(4){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 48%,white),color-mix(in srgb,var(--mk-base) 42%,white))}
+#app .bd[class*="mk-theme-"] .row:nth-child(5),#app .bd[class*="mk-theme-"] .compact-item:nth-child(5){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 36%,white),color-mix(in srgb,var(--mk-base) 30%,white))}
+#app .bd[class*="mk-theme-"] .row:nth-child(n+6),#app .bd[class*="mk-theme-"] .compact-item:nth-child(n+6){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 24%,white),color-mix(in srgb,var(--mk-base) 18%,white))}
+#app .bd[class*="mk-theme-"] .compact-icon{background:color-mix(in srgb,var(--mk-base) 12%,white)!important;color:var(--mk-ink)}
+#app .bd[class*="mk-theme-"] .compact-name{border-bottom-color:var(--mk-line)}
+#app .bd[class*="mk-theme-"] .add{border:1px dashed var(--mk-line);background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 45%,white),color-mix(in srgb,var(--mk-base) 30%,white));color:var(--mk-ink);font-weight:800}
+#app .bd[class*="mk-theme-"] .tab{border-bottom-color:var(--mk-line);color:var(--mk-ink)}
+#app .bd[class*="mk-theme-"] .tab.on{background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 55%,white),color-mix(in srgb,var(--mk-base) 40%,white));border-bottom-color:var(--mk-base)}
+#app.dk .bd[class*="mk-theme-"] .row,#app.dk .bd[class*="mk-theme-"] .compact-item{color:#edf3fb;border-color:color-mix(in srgb,var(--mk-line) 45%,#334353)}
+#app.dk .bd[class*="mk-theme-"] .add{color:#edf3fb}
+</style>
+<style id="mk-ball-settings-touch-fix-v1">
+/* Fix touch interception: bring the Ball settings panel and its controls above floating shortcuts. */
+body.home-active #app .float-panel{position:fixed!important;z-index:15000!important;pointer-events:auto!important;isolation:isolate!important}
+body.home-active #app .float-panel button,body.home-active #app .float-panel input{pointer-events:auto!important;position:relative!important;z-index:15001!important;touch-action:manipulation!important}
+body.home-active #app .float-panel input[type=range]{touch-action:pan-x!important;min-height:28px!important}
+body.home-active #app .float-swatches button{min-width:32px!important;min-height:32px!important}
+</style>
+<style id="mk-home-shortcuts-outside-float-root-v2">body.home-active #app .float-home-shortcuts{position:absolute!important;right:17px!important;bottom:93px!important;z-index:12220!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;pointer-events:none!important}body.home-active #app .float-home-shortcuts .float-community-ball,body.home-active #app .float-home-shortcuts .float-home-quick-access{position:relative!important;z-index:12221!important;pointer-events:auto!important}</style>
+<style id="mk-float-settings-shortcuts-fix-v4">#app .float-home-shortcuts{display:none!important;visibility:hidden!important}body.home-active #app .float-home-shortcuts{display:flex!important;visibility:visible!important;z-index:1201!important}body.home-active #app .float-panel{z-index:15000!important;pointer-events:auto!important}body.home-active #app .float-panel .float-swatches button,body.home-active #app .float-panel input[type=range]{pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:15001!important}body.home-active #app .float-panel input[type=range]{touch-action:pan-x!important}</style>
+<style id="mk-final-quickball-notification-fix-v1">
+/* Quick Ball settings: override older forced-purple/opaque rules */
+body.home-active #app #float-ball.float-ball{
+ background:var(--float-bg,#185FA5)!important;
+ border-color:var(--float-ring,#185FA5)!important;
+ opacity:var(--float-opacity,1)!important;
+}
+/* Home-only shortcuts: anchor to viewport so refresh/scroll cannot move them */
+#app .float-home-shortcuts{display:none!important;visibility:hidden!important}
+body.home-active #app .float-home-shortcuts{
+ position:fixed!important;right:17px!important;bottom:93px!important;
+ display:flex!important;visibility:visible!important;z-index:12220!important;
+ flex-direction:column!important;align-items:center!important;gap:8px!important;
+ pointer-events:none!important;
+}
+body.home-active #app .float-home-shortcuts .float-community-ball,
+body.home-active #app .float-home-shortcuts .float-home-quick-access{
+ position:relative!important;z-index:12221!important;pointer-events:auto!important;
+}
+/* Notification stays normal by default; red alert is only for unread state */
+body.home-active #app .home-notification-button::after{display:none!important;content:none!important}
+body.home-active #app .home-notification-button.unread::after{
+ display:block!important;content:""!important;position:absolute!important;right:1px!important;top:1px!important;
+ width:8px!important;height:8px!important;border-radius:50%!important;background:#ff2638!important;
+ box-shadow:0 0 4px #ff2638,0 0 9px #ff2638!important;animation:mk-notify-pulse 1.15s ease-in-out infinite!important;
+}
+</style>
+<style id="mk-quickball-settings-all-screens-v1">
+/* Apply the user's saved Quick Ball color and opacity on every app screen, not only Home. */
+#app #float-ball.float-ball{
+ background:var(--float-bg,#185FA5)!important;
+ border-color:var(--float-ring,#185FA5)!important;
+ opacity:var(--float-opacity,1)!important;
+}
+</style>
+<style id="home-contact-search-gold-border-v1">
+/* Home-only: apply the compact contact search styling with a gold outer border. */
+body.home-active #app .home-v2-search{border:2px solid #d8ad3d!important;box-shadow:0 0 0 1px #d8ad3d22!important;}
+body.home-active #app.dk .home-v2-search{border-color:#d8ad3d!important;}
+</style>
+<style id="home-contact-add-square-gold-v2">
+/* Home search Add Contact: match the rounded-square icon used in contact search elsewhere. */
+body.home-active #app .home-v2-contact-add{
+ width:39px!important;height:39px!important;flex:0 0 39px!important;
+ border-radius:11px!important;border:2px solid #d8ad3d!important;
+ background:linear-gradient(145deg,#2875bb,#6230aa)!important;
+ color:#fff!important;box-shadow:inset 0 0 0 1px #ffffff44,0 2px 5px #0002!important;
+ outline:0!important;
+}
+body.home-active #app .home-v2-contact-add svg{width:22px!important;height:22px!important;stroke:currentColor!important;fill:none!important}
+body.home-active #app.dk .home-v2-contact-add{border-color:#d8ad3d!important;background:linear-gradient(145deg,#2875bb,#6230aa)!important;color:#fff!important}
+</style>
+<style id="home-search-add-contact-layout-correction-v1">body.home-active #app .home-v2-search-row{display:flex!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important}body.home-active #app .home-v2-search-row .home-v2-search{flex:1 1 auto!important;width:auto!important;min-width:0!important}body.home-active #app .home-v2-search-row .home-v2-contact-add{width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;margin:0!important;border-radius:11px!important;border:2px solid #d8ad3d!important;background:linear-gradient(145deg,#2875bb,#6230aa)!important;outline:0!important;box-shadow:inset 0 0 0 1px #ffffff44,0 2px 5px #0002!important}body.home-active #app .home-v2-search-row .home-v2-contact-add svg{width:25px!important;height:25px!important;stroke:currentColor!important}</style>
+<style id="mk-unified-contact-search-style-v1">
+/* Consistent contact-search field and add-contact control across screens */
+.contact-search-row{display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important}
+.contact-search-row:before{content:"⌕";display:flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;font-size:23px;line-height:1;color:#5145a8!important}
+.contact-search-row input{flex:1 1 auto!important;width:0!important;min-width:0!important;height:40px!important;min-height:40px!important;box-sizing:border-box!important;border:2px solid #d8ad3d!important;border-radius:11px!important;background:#eaf2fc!important;color:#26394e!important;padding:0 10px!important;outline:none!important;box-shadow:inset 0 1px 2px #00000008!important;font-size:13px!important}
+.contact-search-row input::placeholder{color:#64748b!important;opacity:1!important}
+.contact-search-row .contact-search-add{width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;border-radius:11px!important;border:2px solid #d8ad3d!important;background:linear-gradient(145deg,#2875bb,#6230aa)!important;color:#fff!important;padding:7px!important;display:grid!important;place-items:center!important;box-shadow:inset 0 0 0 1px #ffffff44,0 2px 5px #0002!important}
+.contact-search-row .contact-search-add svg{width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+body.home-active #app .home-v2-search{height:40px!important;min-height:40px!important;border-radius:11px!important;background:#eaf2fc!important;border:2px solid #d8ad3d!important}
+body.home-active #app .home-v2-search>span{color:#5145a8!important}
+body.home-active #app .home-v2-search-row .home-v2-contact-add{border-radius:11px!important;border:2px solid #d8ad3d!important}
+#app.dk .contact-search-row input{background:#263e59!important;color:#fff!important}
+#app.dk .contact-search-row input::placeholder{color:#cbd5e1!important}
+body.home-active #app .home-v2-search-row .home-v2-phonebook-import{
+ width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:2px solid #d8ad3d!important;border-radius:11px!important;
+ background:linear-gradient(145deg,#2875bb,#6230aa)!important;color:#fff!important;
+ box-shadow:inset 0 0 0 1px #ffffff44,0 2px 5px #0002!important;padding:6px!important;
+}
+body.home-active #app .home-v2-search-row .home-v2-phonebook-import svg{width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+body.home-active #app .home-v2-search-row .home-v2-contact-add{flex:0 0 42px!important}
+</style>
+<style id="mk-final-ledger-date-contrast-audit">
+/* White text is set in the generated ledger-card markup itself as well as here. */
+#app .ledger-summary .k,
+#app .ledger-summary .k *,
+#app .ledger-summary .k b{
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+ opacity:1!important;
+}
+/* Restore the approved compact header: clock left, date right, one single row. */
+body.home-active #app .home-v2-head .profile-clock{
+ grid-column:1/3!important;grid-row:1!important;display:block!important;
+ min-width:0!important;width:auto!important;max-width:100%!important;flex:none!important;
+}
+body.home-active #app .home-v2-head .home-time-line{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ flex-wrap:nowrap!important;gap:5px!important;
+ min-width:0!important;width:100%!important;max-width:100%!important;
+ white-space:nowrap!important;overflow:hidden!important;
+}
+body.home-active #app .home-v2-head .home-clock-icon{
+ width:17px!important;height:17px!important;flex:0 0 17px!important;
+}
+body.home-active #app .home-v2-head .profile-clock b{
+ font-size:21px!important;line-height:1.2!important;flex:0 0 auto!important;
+}
+body.home-active #app .home-v2-head .home-date-divider{
+ display:block!important;width:1px!important;height:16px!important;
+ flex:0 0 1px!important;margin:0 1px!important;
+}
+body.home-active #app .home-v2-head .home-date-icon{
+ display:block!important;width:14px!important;height:14px!important;
+ flex:0 0 14px!important;
+}
+body.home-active #app .home-v2-head #profileClockDate{
+ display:inline-block!important;flex:0 1 auto!important;
+ width:auto!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:0!important;
+ font-size:9px!important;line-height:1.15!important;font-weight:700!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+}
+</style>
+<style id="mk-home-sizing-canonical-v2">
+/* Single source of truth for Home geometry. Legacy sizing declarations were removed. */
+body.home-active,
+body.home-active #app{
+ height:100vh!important;min-height:100vh!important;max-height:100vh!important;
+ overflow:hidden!important;overscroll-behavior:none!important;
+}
+body.home-active #app{
+ display:flex!important;flex-direction:column!important;flex:0 0 100vh!important;
+ position:relative!important;box-sizing:border-box!important;
+}
+body.home-active #app > .home-v2-head{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 42px 52px!important;
+ grid-template-rows:auto auto!important;align-items:center!important;
+ column-gap:8px!important;row-gap:5px!important;
+ width:100%!important;height:111px!important;min-height:111px!important;max-height:111px!important;
+ flex:0 0 111px!important;box-sizing:border-box!important;
+ padding:10px 13px!important;overflow:visible!important;
+}
+body.home-active #app > .home-v2-head .profile-clock{
+ grid-column:1/3!important;grid-row:1!important;display:block!important;
+ min-width:0!important;max-width:100%!important;flex:none!important;
+}
+body.home-active #app > .home-v2-head .profile-head-user{
+ grid-column:1!important;grid-row:2!important;display:flex!important;
+ min-width:0!important;align-items:center!important;overflow:visible!important;
+}
+body.home-active #app > .home-v2-head .profile-head-photo{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+ flex:0 0 48px!important;
+}
+body.home-active #app > .home-v2-head .home-notification-button{
+ grid-column:2!important;grid-row:2!important;display:flex!important;
+ visibility:visible!important;opacity:1!important;
+}
+body.home-active #app > .home-v2-head .home-menu-button{
+ grid-column:3!important;grid-row:2!important;display:grid!important;
+ visibility:visible!important;opacity:1!important;
+ width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+ flex:0 0 52px!important;
+}
+body.home-active #app > .home-v2-body{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:37px 70px 41px minmax(0,1fr)!important;
+ align-content:stretch!important;align-items:stretch!important;gap:4px!important;
+ width:100%!important;min-height:0!important;height:0!important;max-height:none!important;
+ flex:1 1 0!important;overflow:hidden!important;
+ padding:4px 7px calc(87px + env(safe-area-inset-bottom,0px))!important;
+ margin:0!important;box-sizing:border-box!important;
+}
+body.home-active #app .home-v2-notice{
+ grid-row:1!important;height:37px!important;min-height:37px!important;max-height:37px!important;
+}
+body.home-active #app .home-v2-summary{
+ grid-row:2!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ gap:4px!important;height:70px!important;min-height:70px!important;max-height:70px!important;
+}
+body.home-active #app .home-v2-total{
+ width:100%!important;height:33px!important;min-height:33px!important;max-height:33px!important;
+ display:flex!important;align-items:center!important;box-sizing:border-box!important;padding:3px 8px!important;
+}
+body.home-active #app .home-v2-today{
+ grid-row:3!important;display:grid!important;grid-template-columns:1fr 1fr!important;
+ gap:6px!important;height:41px!important;min-height:41px!important;max-height:41px!important;
+}
+body.home-active #app .home-v2-today-card{
+ display:flex!important;align-items:center!important;gap:7px!important;
+ height:41px!important;min-height:41px!important;max-height:41px!important;
+ box-sizing:border-box!important;padding:3px 7px!important;
+}
+body.home-active #app .home-v2-contacts{
+ grid-row:4!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:21px 38px 13px minmax(0,1fr)!important;
+ gap:2px!important;min-width:0!important;min-height:0!important;
+ height:auto!important;max-height:none!important;flex:none!important;
+ overflow:hidden!important;margin:0 0 2px!important;padding:4px 6px 3px!important;
+ box-sizing:border-box!important;
+}
+body.home-active #app .home-v2-contact-title{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ height:21px!important;min-height:21px!important;margin:0!important;
+}
+body.home-active #app .home-v2-search-row{
+ display:flex!important;align-items:center!important;gap:7px!important;
+ height:38px!important;min-height:38px!important;max-height:38px!important;margin:0!important;
+}
+body.home-active #app .home-v2-contact-caption{
+ height:13px!important;min-height:13px!important;margin:0!important;line-height:13px!important;
+}
+body.home-active #app #homeContactRows.home-v2-contact-rows{
+ display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+ max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
+ touch-action:pan-y!important;box-sizing:border-box!important;
+}
+body.home-active #app > .home-v2-bottom{
+ position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+ width:100%!important;height:79px!important;min-height:79px!important;max-height:79px!important;
+ flex:0 0 79px!important;margin:0!important;padding:0!important;
+ z-index:1000!important;box-sizing:border-box!important;
+}
+@supports (height:100svh){
+ body.home-active,body.home-active #app{
+  height:100svh!important;min-height:100svh!important;max-height:100svh!important;
+ }
+ body.home-active #app{flex-basis:100svh!important}
+}
+@media(max-width:390px){
+ body.home-active #app > .home-v2-head{column-gap:6px!important;padding-left:9px!important;padding-right:9px!important}
+ body.home-active #app > .home-v2-head .profile-head-photo{
+  width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;flex-basis:43px!important;
+ }
+}
+@media(max-height:600px){
+ body.home-active #app > .home-v2-body{
+  grid-template-rows:33px 64px 37px minmax(0,1fr)!important;
+  gap:3px!important;padding:3px 6px calc(83px + env(safe-area-inset-bottom,0px))!important;
+ }
+ body.home-active #app .home-v2-notice{height:33px!important;min-height:33px!important;max-height:33px!important}
+ body.home-active #app .home-v2-summary{
+  height:64px!important;min-height:64px!important;max-height:64px!important;
+  grid-template-rows:repeat(2,minmax(30px,1fr))!important;gap:4px!important;
+ }
+ body.home-active #app .home-v2-total{height:30px!important;min-height:30px!important;max-height:30px!important;padding:2px 7px!important}
+ body.home-active #app .home-v2-today,
+ body.home-active #app .home-v2-today-card{height:37px!important;min-height:37px!important;max-height:37px!important}
+ body.home-active #app .home-v2-today-card{padding:2px 6px!important}
+ body.home-active #app .home-v2-contacts{grid-template-rows:19px 35px 12px minmax(0,1fr)!important}
+ body.home-active #app .home-v2-contact-title{height:19px!important;min-height:19px!important}
+ body.home-active #app .home-v2-search-row{height:35px!important;min-height:35px!important}
+ body.home-active #app .home-v2-contact-caption{height:12px!important;min-height:12px!important}
+}
 </style>
 </head><body><!-- MK Bottom Bar SVG gradient definition (exactly as supplied) -->
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#F7C531"/><stop offset="1" stop-color="#B97C00"/></linearGradient></defs></svg><div id="app"></div>
@@ -1039,9 +1628,7 @@ listmgmt(){return['তালিকা ব্যবস্থাপনা','#6b45b
 catalogSub(t,ci){const C=t==='e'?D.ec:D.ic,k=Object.keys(C)[ci];if(!k)return['তালিকা পাওয়া যায়নি','#64748b','<p>এই তালিকাটি পাওয়া যায়নি।</p>'];const hidden=t==='i'?((D.incomeSubHidden||{})[k]||[]):((D.expenseSubHidden||{})[k]||[]),items=C[k]||[],rows=items.map((v,i)=>{const name=typeof v==='string'?v:(v&&v.n)||String(v),off=hidden.includes(name),hasDetails=t==='i'&&k==='ব্যবসা'&&Array.isArray((D.businessDetails&&D.businessDetails[name])||BUSINESS_DETAILS[name]);return '<div class="row">'+catChk(t,k,name)+'<span style="flex:1;min-width:0" onclick="'+(hasDetails?'go(\'catalogDetails\',&quot;'+htmlEsc(name)+'&quot;)':'')+'"><b>'+htmlEsc(name)+'</b><br><small>'+(hasDetails?'বিস্তারিত / ব্র্যান্ড তালিকা':off?'লুকানো':'সাব-ক্যাটাগরি')+'</small></span><button class="btn" style="width:auto;padding:7px 9px;background:#64748b" onclick="catalogToggleSubHidden(\''+t+'\',&quot;'+htmlEsc(k)+'&quot;,&quot;'+htmlEsc(name)+'&quot;)">'+(off?'ফিরিয়ে আনুন':'লুকান')+'</button><button class="btn" style="width:auto;padding:7px 9px;background:#185FA5" onclick="catalogRenameSub(\''+t+'\','+ci+','+i+')">✏️</button><button class="btn" style="width:auto;padding:7px 9px;background:#b71c1c" onclick="catalogDeleteSub(\''+t+'\','+ci+','+i+')">🗑</button>'+(hasDetails?'<button class="btn" style="width:auto;padding:7px 9px;background:#1a9e4b" onclick="go(\'catalogDetails\',&quot;'+htmlEsc(name)+'&quot;)">বিস্তারিত ›</button>':'')+'</div>'}).join('');return[k,t==='i'?'#1b5e20':'#b71c1c','<p style="font-size:12px;color:#64748b">'+(t==='i'&&k==='ব্যবসা'?'ব্যবসার ধরন নির্বাচন করলে তার অধীনে ব্র্যান্ড/বিস্তারিত তালিকা খুলবে।':'এই উৎস/খাতের সাব-ক্যাটাগরি পরিচালনা করুন।')+'</p>'+catBulkBar(t,k)+(rows||'<p style="color:#888">এখনো কোনো ধরন যোগ করা হয়নি।</p>')+'<button class="btn" style="background:#185FA5;margin-top:12px" onclick="addSub(\''+t+'\','+ci+')">＋ নতুন সাব-ক্যাটাগরি যোগ করুন</button>']},
 catalogDetails(type){const L=((D.businessDetails&&D.businessDetails[type])||BUSINESS_DETAILS[type]||[]);return[type+' · বিস্তারিত / ব্র্যান্ড','#1a9e4b','<p style="font-size:12px;color:#64748b">এই স্তরে ব্যবসার ধরন অনুযায়ী ব্র্যান্ড বা পণ্যের ধরন থাকে। প্রকৃত স্টক-পণ্য/মডেল আলাদা কেন্দ্রীয় পণ্যের তালিকায় থাকবে।</p>'+L.map((v,i)=>'<div class="row"><b style="flex:1">'+htmlEsc(v)+'</b><button class="btn" style="width:auto;padding:7px 10px;background:#185FA5" onclick="catalogRenameDetail(&quot;'+htmlEsc(type)+'&quot;,'+i+')">✏️</button><button class="btn" style="width:auto;padding:7px 10px;background:#b71c1c" onclick="catalogDeleteDetail(&quot;'+htmlEsc(type)+'&quot;,'+i+')">🗑</button></div>').join('')+'<button class="btn" style="background:#1a9e4b;margin-top:12px" onclick="catalogAddDetail(&quot;'+htmlEsc(type)+'&quot;)">＋ নতুন বিস্তারিত / ব্র্যান্ড যোগ করুন</button>']},
 catsettings(){return['কেন্দ্রীয় তালিকা ব্যবস্থাপনা','#185FA5',`<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 14px"><button class="btn" style="background:#1b5e20;min-height:70px" onclick="go('catalogCat','i')">💰<br>আয়ের উৎস ও ধরন</button><button class="btn" style="background:#b71c1c;min-height:70px" onclick="go('catalogCat','e')">🧾<br>ব্যয়ের উৎস ও ধরন</button><button class="btn" style="background:#1a9e4b;min-height:70px" onclick="go('bizlist','products')">📦<br>কেন্দ্রীয় পণ্যের তালিকা</button><button class="btn" style="background:#8e24aa;min-height:70px" onclick="go('bz')">🧺<br>মাসিক বাজারের তালিকা</button></div><div style="border:1px solid #dbe4ed;border-radius:12px;padding:11px;color:#526274;font-size:13px;line-height:1.6">আয়, ব্যয়, ব্যবসার ধরন/ব্র্যান্ড, পণ্য এবং মাসিক বাজারের তালিকা এখান থেকে পরিচালনা করুন। ব্যবসার ধরন নির্বাচন করে তার নিচের বিস্তারিত/ব্র্যান্ড তালিকায় যেতে পারবেন।</div>`]},
-fm(t,ci,si){const E=t=='e',C=E?D.ec:D.ic,hidden=E?(D.expenseHidden||[]):(D.incomeHidden||[]),keys=Object.keys(C).filter(x=>!hidden.includes(x)),k=keys[ci]||keys[0],subHidden=E?((D.expenseSubHidden||{})[k]||[]):((D.incomeSubHidden||{})[k]||[]),activeSubs=ci<0?[]:(C[k]||[]).filter(x=>!subHidden.includes(typeof x==='string'?x:x.n)),s=si>=0?activeSubs[si]:'';const cats=`<option value="" ${ci<0?'selected':''}>উৎস নির্বাচন করুন</option>`+keys.map(x=>`<option value="${htmlEsc(x)}" ${ci>=0&&x===k?'selected':''}>${htmlEsc(x)}</option>`).join('');const items=`<option value="" ${si<0?'selected':''}>${E?'পণ্য / বিবরণ নির্বাচন করুন':'ধরন নির্বাচন করুন'}</option>`+activeSubs.map(x=>{const v=typeof x==='string'?x:x.n;return `<option value="${htmlEsc(v)}" ${si>=0&&v===s?'selected':''}>${htmlEsc(v)}</option>`}).join('');return['লেনদেন - '+(E?'ব্যয়':'আয়'),'#185FA5',`<style>
-.tn-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 10px}.tn-top.tn-top-income,.tn-top.tn-top-market{grid-template-columns:repeat(3,minmax(0,1fr))}.tn-card{display:flex;align-items:center;gap:3px;padding:4px 3px;border:2px solid #9bb9d7;border-radius:10px;background:#eef5ff;min-width:0;min-height:48px;box-sizing:border-box}.tn-ic{font-size:15px;flex:0 0 auto}.tn-bd{flex:1;min-width:0}.tn-bd label{display:block;font-size:9px;font-weight:800;color:#185FA5;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn-bd select{width:100%;min-width:0;border:0;background:#fff;border-radius:5px;font-size:10px;font-weight:700;padding:3px 2px;margin:0;color:#20364d}.tn-market-card{width:100%;height:100%;border:0;background:transparent;color:#185FA5;font-size:11px;font-weight:800;line-height:1.35;padding:2px;cursor:pointer}.tn-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.tn-p{min-height:52px;border-radius:14px;border:2px solid #cfd8e3;background:#f1f5f9;color:#334155;font-size:17px;font-weight:900}.tn-p.on{background:#185FA5;border-color:#185FA5;color:#fff}#payCash.on{background:#1B5E20;border-color:#1B5E20}.tn-due{margin-top:8px;padding:10px;border:2px solid #cdb6ee;border-radius:14px;background:#f3ecfc}.tn-due label{display:block;font-size:13px;font-weight:800;color:#4a1d96;margin-bottom:4px}#remb{margin-top:8px;padding:10px 12px;border-radius:12px;background:#e7daf8;color:#4a1d96;font-weight:800}.tn-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.tn-act button{min-height:56px;padding:10px 6px;font-size:16px;font-weight:900;border-radius:14px}.tx-contact{display:flex;gap:7px;align-items:center;margin-bottom:6px}.tx-contact input{flex:1;min-width:0}.tx-add{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:11px;background:#1B5E20;color:#fff;font-size:26px;font-weight:700}.tx-amount{width:100%;box-sizing:border-box;text-align:left;font-size:40px!important;font-weight:900!important;padding:14px 12px!important;min-height:74px;border:2px solid #4f91ce!important;border-radius:14px!important;color:#173b60;background:#f8fbff!important}.tx-note{width:100%;box-sizing:border-box;min-height:52px;padding:10px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;resize:vertical;margin-top:8px}
-</style>
+fm(t,ci,si){const E=t=='e',C=E?D.ec:D.ic,hidden=E?(D.expenseHidden||[]):(D.incomeHidden||[]),keys=Object.keys(C).filter(x=>!hidden.includes(x)),k=keys[ci]||keys[0],subHidden=E?((D.expenseSubHidden||{})[k]||[]):((D.incomeSubHidden||{})[k]||[]),activeSubs=ci<0?[]:(C[k]||[]).filter(x=>!subHidden.includes(typeof x==='string'?x:x.n)),s=si>=0?activeSubs[si]:'';const cats=`<option value="" ${ci<0?'selected':''}>উৎস নির্বাচন করুন</option>`+keys.map(x=>`<option value="${htmlEsc(x)}" ${ci>=0&&x===k?'selected':''}>${htmlEsc(x)}</option>`).join('');const items=`<option value="" ${si<0?'selected':''}>${E?'পণ্য / বিবরণ নির্বাচন করুন':'ধরন নির্বাচন করুন'}</option>`+activeSubs.map(x=>{const v=typeof x==='string'?x:x.n;return `<option value="${htmlEsc(v)}" ${si>=0&&v===s?'selected':''}>${htmlEsc(v)}</option>`}).join('');return['লেনদেন - '+(E?'ব্যয়':'আয়'),'#185FA5',`
 <div class="tn-top ${!E?'tn-top-income':(k==='বাজার'?'tn-top-market':'')}">
  <div class="tn-card" style="display:none"><div class="tn-ic">🧾</div><div class="tn-bd"><label>আয়ের ধরন</label><select id="txIncomeKind" onchange="txKind=this.value;document.getElementById('txKind').value=this.value"><option value="" selected>ধরন নির্বাচন</option><option value="সাধারণ">সাধারণ</option><option value="ব্যবসা">ব্যবসা</option></select></div></div><div class="tn-card"><div class="tn-ic">👛</div><div class="tn-bd"><label id="txCategoryLabel">${E?(k==='বাজার'?'বাজার':'খরচের খাত'):'আয়ের উৎস'}</label><select id="txCategory" onchange="txCategoryChanged('${t}',this.value)">${cats}</select></div></div>
  <div class="tn-card"><div class="tn-ic">📦</div><div class="tn-bd"><label id="txProductLabel">${E?'পণ্য':'ধরন'}</label><select id="txProduct" onchange="fillBusinessDetails()">${items}</select></div></div>
@@ -1140,7 +1727,7 @@ function bizAskQty(kind,p,old,done){const opts=bizUnitOptions(p);let oldUnit=old
 function bizSaleReturned(x){return ensureBiz().returns.filter(r=>r.kind==='sale'&&r.sourceId===x.id).reduce((a,r)=>a+(+r.amt||0),0)}function bizSalePaid(x){const b=ensureBiz();return bizRound((+x.paid||0)+b.payments.filter(p=>p.saleId===x.id).reduce((a,p)=>a+(+p.amt||0),0))}function bizSaleDue(x){return bizRound((+x.amt||0)-bizSaleReturned(x)-bizSalePaid(x))}function bizCustomerDue(id){return ensureBiz().sales.filter(x=>x.customerId==id).reduce((a,x)=>a+bizSaleDue(x),0)}
 function bizCustomerHistory(id){go('bizcustomer',id)}
 function bizCustomerSaveInfo(id){const b=ensureBiz(),c=b.customers.find(x=>x.id==id);if(!c)return;c.ph=($('#bizCustomerPhone')?.value||'').trim();c.ad=($('#bizCustomerAddress')?.value||'').trim();save();R();toast('কাস্টমারের তথ্য আপডেট হয়েছে')}
-P.bizcustomer=function(id){const b=ensureBiz(),c=b.customers.find(x=>x.id==id);if(!c)return['কাস্টমার পাওয়া যায়নি','#185FA5','<p>এই কাস্টমারটি পাওয়া যায়নি।</p>'];const sales=b.sales.filter(x=>x.customerId==id).slice().sort((a,z)=>(z.d||0)-(a.d||0)),returns=b.returns.filter(r=>r.kind==='sale'&&sales.some(x=>x.id===r.sourceId)),payments=b.payments.filter(p=>p.customerId==id),gross=sales.reduce((a,x)=>a+(+x.amt||0),0),returned=returns.reduce((a,x)=>a+(+x.amt||0),0),initial=sales.reduce((a,x)=>a+(+x.paid||0),0),later=payments.reduce((a,x)=>a+(+x.amt||0),0),due=bizCustomerDue(id),events=[];sales.forEach(x=>events.push({d:x.d||0,type:'sale',html:'<b>বিক্রয়</b> · '+htmlEsc(x.n)+' × '+htmlEsc(bizEntryQty(x,b.products.find(p=>p.id==x.pid)))+'<br><small>মোট '+bizMoney(x.amt)+' · শুরুতে জমা '+bizMoney(x.paid||0)+' · ফেরত '+bizMoney(bizSaleReturned(x))+' · বর্তমানে বাকি '+bizMoney(Math.max(0,bizSaleDue(x)))+'</small>'}));payments.forEach(x=>events.push({d:x.d||0,type:'payment',html:'<b style="color:#1a9e4b">বাকি টাকা জমা</b> · '+bizMoney(x.amt)}));returns.forEach(x=>events.push({d:x.d||0,type:'return',html:'<b style="color:#e8590c">পণ্য ফেরত</b> · '+htmlEsc(x.n)+' · '+bizMoney(x.amt)}));events.sort((a,z)=>z.d-a.d);const dueButton=due>0?'<button class="btn" style="background:#1a9e4b;margin:12px 0;width:100%;padding:14px;font-size:16px" onclick="bizReceive('+id+')">＋ বাকি টাকা জমা নিন</button>':'';return[c.n+' — কাস্টমারের হিসাব','#185FA5',`<style>.biz-customer-page .biz-customer-card{border:1px solid #d8e0e8;border-radius:14px;padding:13px;margin:9px 0}.biz-customer-page .biz-customer-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.biz-customer-page .biz-customer-stat{background:#f2f6fa;border-radius:11px;padding:11px}.biz-customer-page .biz-customer-stat b{display:block;font-size:18px;margin-top:4px}.biz-customer-page input{margin:5px 0 9px}.biz-customer-event{padding:12px 2px;border-bottom:1px solid #e6eaf0;display:flex;gap:10px;align-items:flex-start}.biz-customer-event:last-child{border:0}</style><div class="biz-customer-page"><div class="biz-customer-card"><h3 style="margin:0 0 10px">কাস্টমারের তথ্য</h3><div class="biz-sale-label">নাম</div><div style="font-size:18px;font-weight:700;margin-bottom:10px">${htmlEsc(c.n)}</div><div class="biz-sale-label">মোবাইল নম্বর</div><input id="bizCustomerPhone" inputmode="tel" placeholder="ফোন নম্বর" value="${htmlEsc(c.ph||'')}"><div class="biz-sale-label">ঠিকানা</div><input id="bizCustomerAddress" placeholder="ঠিকানা" value="${htmlEsc(c.ad||'')}"><button class="btn" style="background:#546e7a" onclick="bizCustomerSaveInfo(${id})">তথ্য আপডেট করো</button></div><div class="biz-customer-card"><h3 style="margin:0 0 10px">লেনদেনের সারাংশ</h3><div class="biz-customer-grid"><div class="biz-customer-stat">মোট বিক্রয়<b>${bizMoney(gross)}</b></div><div class="biz-customer-stat">পণ্য ফেরত<b>${bizMoney(returned)}</b></div><div class="biz-customer-stat">শুরুতে জমা<b>${bizMoney(initial)}</b></div><div class="biz-customer-stat">পরে জমা<b>${bizMoney(later)}</b></div></div><div style="margin-top:9px;padding:13px;border-radius:11px;background:${due>0?'#fdecea':due<0?'#e3eefb':'#e8f5e9'}"><div style="font-weight:700">${due>0?'বর্তমানে কাস্টমারের বাকি':due<0?'কাস্টমারের অতিরিক্ত জমা / ক্রেডিট':'সব টাকা পরিশোধ হয়েছে'}</div><div style="font-size:25px;font-weight:800;color:${due>0?'#c62828':due<0?'#185FA5':'#1a9e4b'}">${bizMoney(Math.abs(due))}</div></div>${dueButton}</div><div class="biz-customer-card"><h3 style="margin:0 0 8px">সম্পূর্ণ লেনদেনের ইতিহাস</h3>${events.map(x=>'<div class="biz-customer-event"><span style="flex:1">'+x.html+'</span><small style="white-space:nowrap;color:#687785">'+dt(x.d)+'</small></div>').join('')||'<p style="color:#888">এখনো কোনো লেনদেন নেই।</p>'}</div><button class="btn" style="background:#777;margin:8px 0 14px" onclick="back()">কাস্টমার লিস্টে ফিরে যাও</button></div>`]}
+P.bizcustomer=function(id){const b=ensureBiz(),c=b.customers.find(x=>x.id==id);if(!c)return['কাস্টমার পাওয়া যায়নি','#185FA5','<p>এই কাস্টমারটি পাওয়া যায়নি।</p>'];const sales=b.sales.filter(x=>x.customerId==id).slice().sort((a,z)=>(z.d||0)-(a.d||0)),returns=b.returns.filter(r=>r.kind==='sale'&&sales.some(x=>x.id===r.sourceId)),payments=b.payments.filter(p=>p.customerId==id),gross=sales.reduce((a,x)=>a+(+x.amt||0),0),returned=returns.reduce((a,x)=>a+(+x.amt||0),0),initial=sales.reduce((a,x)=>a+(+x.paid||0),0),later=payments.reduce((a,x)=>a+(+x.amt||0),0),due=bizCustomerDue(id),events=[];sales.forEach(x=>events.push({d:x.d||0,type:'sale',html:'<b>বিক্রয়</b> · '+htmlEsc(x.n)+' × '+htmlEsc(bizEntryQty(x,b.products.find(p=>p.id==x.pid)))+'<br><small>মোট '+bizMoney(x.amt)+' · শুরুতে জমা '+bizMoney(x.paid||0)+' · ফেরত '+bizMoney(bizSaleReturned(x))+' · বর্তমানে বাকি '+bizMoney(Math.max(0,bizSaleDue(x)))+'</small>'}));payments.forEach(x=>events.push({d:x.d||0,type:'payment',html:'<b style="color:#1a9e4b">বাকি টাকা জমা</b> · '+bizMoney(x.amt)}));returns.forEach(x=>events.push({d:x.d||0,type:'return',html:'<b style="color:#e8590c">পণ্য ফেরত</b> · '+htmlEsc(x.n)+' · '+bizMoney(x.amt)}));events.sort((a,z)=>z.d-a.d);const dueButton=due>0?'<button class="btn" style="background:#1a9e4b;margin:12px 0;width:100%;padding:14px;font-size:16px" onclick="bizReceive('+id+')">＋ বাকি টাকা জমা নিন</button>':'';return[c.n+' — কাস্টমারের হিসাব','#185FA5',`<div class="biz-customer-page"><div class="biz-customer-card"><h3 style="margin:0 0 10px">কাস্টমারের তথ্য</h3><div class="biz-sale-label">নাম</div><div style="font-size:18px;font-weight:700;margin-bottom:10px">${htmlEsc(c.n)}</div><div class="biz-sale-label">মোবাইল নম্বর</div><input id="bizCustomerPhone" inputmode="tel" placeholder="ফোন নম্বর" value="${htmlEsc(c.ph||'')}"><div class="biz-sale-label">ঠিকানা</div><input id="bizCustomerAddress" placeholder="ঠিকানা" value="${htmlEsc(c.ad||'')}"><button class="btn" style="background:#546e7a" onclick="bizCustomerSaveInfo(${id})">তথ্য আপডেট করো</button></div><div class="biz-customer-card"><h3 style="margin:0 0 10px">লেনদেনের সারাংশ</h3><div class="biz-customer-grid"><div class="biz-customer-stat">মোট বিক্রয়<b>${bizMoney(gross)}</b></div><div class="biz-customer-stat">পণ্য ফেরত<b>${bizMoney(returned)}</b></div><div class="biz-customer-stat">শুরুতে জমা<b>${bizMoney(initial)}</b></div><div class="biz-customer-stat">পরে জমা<b>${bizMoney(later)}</b></div></div><div style="margin-top:9px;padding:13px;border-radius:11px;background:${due>0?'#fdecea':due<0?'#e3eefb':'#e8f5e9'}"><div style="font-weight:700">${due>0?'বর্তমানে কাস্টমারের বাকি':due<0?'কাস্টমারের অতিরিক্ত জমা / ক্রেডিট':'সব টাকা পরিশোধ হয়েছে'}</div><div style="font-size:25px;font-weight:800;color:${due>0?'#c62828':due<0?'#185FA5':'#1a9e4b'}">${bizMoney(Math.abs(due))}</div></div>${dueButton}</div><div class="biz-customer-card"><h3 style="margin:0 0 8px">সম্পূর্ণ লেনদেনের ইতিহাস</h3>${events.map(x=>'<div class="biz-customer-event"><span style="flex:1">'+x.html+'</span><small style="white-space:nowrap;color:#687785">'+dt(x.d)+'</small></div>').join('')||'<p style="color:#888">এখনো কোনো লেনদেন নেই।</p>'}</div><button class="btn" style="background:#777;margin:8px 0 14px" onclick="back()">কাস্টমার লিস্টে ফিরে যাও</button></div>`]}
 
 /* MK_CONNECT_V2 */
 window.__txl=window.__txl||{};window.__txAuto=true;window.__txManual=false;
@@ -1157,7 +1744,7 @@ function txbIn(pid,f,v){const p=txbFind(pid);if(!p)return;const ctx=txbCtx()||{t
 function txbOpen(pid,mode){const st=window.__txl[pid]=window.__txl[pid]||{mode:'k',q:'',t:''};if(st.open&&st.mode===mode){st.open=false}else{st.open=true;if(mode!==st.mode&&mode!=='t'){const p=txbFind(pid);if(p&&txbSmall(p)&&st.q!==''){const was=txbBase(st,p);st.q=String(bizRound(mode==='g'?was*1000:was))}}st.mode=mode}txbRender();if(st.open)setTimeout(()=>{const e=document.getElementById(mode==='t'?'txt'+pid:'txq'+pid);if(e)e.focus()},30)}
 function txbClear(pid){delete window.__txl[pid];txbRender()}
 function txbRender(){try{mkPickCardSync()}catch(e){}const host=$('#txBizPanel');if(!host)return;const ctx=txbCtx(),bd=$('#bizDetailCard');if(!ctx){host.innerHTML='';return}const b=ensureBiz(),type=($('#txProduct')||{}).value||'';const pk=window.__txPicked||(window.__txPicked={});let list=b.products.filter(p=>!p.hidden&&(pk[p.id]||mkHasData(p)));if(bd)bd.style.display='none';
-const css='<style>.tbr{border:1px solid #cdd9e5;border-radius:9px;padding:5px 7px;margin:0 0 5px;background:#fff}.tbr.sel{border-color:#1B5E20;background:#eef8ef}.tbh{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap}.tbn{font-size:16px;font-weight:800;margin-right:6px}.tbn.gr{color:#1B5E20}.tbn.re{color:#B71C1C}.tbt{font-size:11px;padding:2px 7px;border-radius:9px;background:#e3efff;color:#185FA5}.tbt.g{background:#eceff3;color:#4b5563}.tbt.m{background:#fff3cd;color:#8a6100}.tbt.on{outline:2px solid #185FA5}.tbrt{margin-left:auto;font-size:11px;color:#6b7785;padding-right:3px}.tbx{display:flex;gap:6px;margin-top:6px;align-items:center}.tbi{flex:1;display:flex;align-items:center;border:1px solid #9bb9d7;border-radius:8px;padding:2px 6px;background:#fff}.tbi.r{border-color:#e0b84a;background:#fffaf0}.tbi input{width:100%;min-width:0;border:0;background:transparent;font-size:14px;font-weight:700;padding:3px 0;margin:0}.tbi small{font-size:11px;color:#6b7785;margin-left:4px}.tbc{font-size:14px;color:#9aa5b1;padding:0 4px}.tbnote{font-size:11px;color:#5b6773;margin-top:4px}.tbs{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#1B5E20;background:#e8f5e9;border-radius:8px;padding:5px 8px;margin:0 0 6px}.tbs label{font-weight:700;display:flex;align-items:center;gap:4px}.tbmis{font-size:12px;font-weight:700;color:#8a6100;background:#fff3cd;border-radius:8px;padding:0 8px;margin:0 0 6px}.tbmis:empty{display:none}</style>';
+const css='';
 if(!list.length){host.innerHTML=css+'<div class="tbs" style="color:#8a6100;background:#fff3cd">উপরের "পণ্য বাছো" চাপলে এই ব্যবসার পণ্যের তালিকা খুলবে <button type="button" class="btn" style="width:auto;padding:4px 10px;margin:0" onclick="bizAddProduct()">নতুন পণ্য</button></div>';return}
 let h=css+'<div class="tbs"><span id="txbSum">পণ্য বাছো</span><label>অটো দাম <input type="checkbox" id="txbAuto" '+(window.__txAuto?'checked':'')+' onchange="window.__txAuto=this.checked"></label></div><div class="tbmis" id="txbMis"></div>';
 list.forEach(p=>{const st=window.__txl[p.id]||{mode:'k',q:'',t:'',open:false},rate=txbRate(p,ctx.t),u=(p.unit&&p.unit!=='একক')?p.unit:'একক',ul=(st.mode==='g'&&txbSmall(p))?(u==='লিটার'?'মিলি':'গ্রাম'):u;
@@ -1189,7 +1776,7 @@ function bizSaleCustomerChanged(){const c=ensureBiz().customers.find(x=>String(x
 function bizSaleRecalc(){const a=Number(bizSaleDraft.amt)||0,p=Number(bizSaleDraft.paid)||0,d=Math.max(0,a-p),pc=a>0?Math.min(100,Math.max(0,p/a*100)):0;if($('#bizSalePercent'))$('#bizSalePercent').textContent=bn(pc.toFixed(1))+'%';if($('#bizSaleDue'))$('#bizSaleDue').textContent=bizMoney(d);if($('#bizSalePaidPct'))$('#bizSalePaidPct').textContent=bizMoney(p)}
 function bizSaleSavePhone(){const c=ensureBiz().customers.find(x=>String(x.id)===bizSaleDraft.customerId);if(!c)return toast('আগে কাস্টমার নির্বাচন করো');c.ph=(bizSaleDraft.customerPhone||'').trim();save();R();toast('কাস্টমারের ফোন নম্বর সেভ হয়েছে')}
 function bizSaleSave(){const b=ensureBiz(),p=b.products.find(x=>String(x.id)===bizSaleDraft.pid);if(!p)return toast('পণ্য নির্বাচন করো');const u=bizUnitOptions(p).find(x=>x.v===bizSaleDraft.unit)||bizUnitOptions(p)[0],q=Number(bizSaleDraft.qty),a=bizRound(bizSaleDraft.amt),paid=bizRound(bizSaleDraft.paid),qty=bizRound(q*u.factor);if(!Number.isFinite(q)||q<=0||!Number.isFinite(a)||a<=0||!Number.isFinite(qty)||qty<=0)return toast('পরিমাণ ও মোট টাকা সঠিকভাবে লেখো');if(qty>(+p.qty||0)+1e-9)return toast('স্টকে পর্যাপ্ত পণ্য নেই');if(!Number.isFinite(paid)||paid<0||paid>a)return toast('জমা টাকার পরিমাণ সঠিক নয়');let c=null;if(bizSaleDraft.addCustomer||bizSaleDraft.customerId==='__new__'){const n=(bizSaleDraft.newName||'').trim();if(!n)return toast('কাস্টমারের নাম লেখো');c={id:Date.now(),n,ph:(bizSaleDraft.newPhone||'').trim(),ad:(bizSaleDraft.newAddress||'').trim()};b.customers.push(c);ensureContacts();if(!D.contacts.some(x=>contactKey(x)===contactKey(c)))D.contacts.push({...c,source:'business'});D.vd=D.contacts}else if(bizSaleDraft.customerId){c=b.customers.find(x=>String(x.id)===bizSaleDraft.customerId);if(!c)return toast('কাস্টমার নির্বাচন সঠিক নয়');c.ph=(bizSaleDraft.customerPhone||c.ph||'').trim()}if(a-paid>0&&!c)return toast('বাকি রাখতে হলে কাস্টমার নির্বাচন বা নতুন কাস্টমার যোগ করো');const cost=bizRound(qty*(+p.cost||0));const __rs=bizJAdd(b,p,'sales',{id:Date.now(),pid:p.id,n:p.n,q:qty,inputQty:q,unitKey:u.v,unitName:u.v==='base'?(p.unit||'একক'):u.t.split(' (')[0],unitFactor:u.factor,amt:a,note:'',customerId:c?c.id:null,customerName:c?c.n:'',paid,cost,profit:bizRound(a-cost),d:Date.now()});if(!__rs.ok)return toast(bizJMsg(__rs,p,'এই বিক্রয় করলে'));bizMirror('sale',b.sales[b.sales.length-1]);save();bizSaleDraft={};back();toast('বিক্রয় সেভ হয়েছে')}
-P.bizsale=function(){const b=ensureBiz(),p=b.products.find(x=>String(x.id)===bizSaleDraft.pid),opts=p?bizUnitOptions(p):[],c=b.customers.find(x=>String(x.id)===bizSaleDraft.customerId),a=Number(bizSaleDraft.amt)||0,paid=Number(bizSaleDraft.paid)||0,due=Math.max(0,a-paid),pct=a>0?Math.min(100,Math.max(0,paid/a*100)):0;return['নতুন বিক্রয়','#185FA5',`<style>.biz-sale-card{border:1px solid #d8e0e8;border-radius:14px;padding:12px;margin:8px 0}.biz-sale-label{font-size:13px;font-weight:700;color:#526170;margin:4px 0}.biz-sale-total{display:grid;grid-template-columns:1fr 1fr;gap:8px}.biz-sale-stat{background:#f2f6fa;border-radius:10px;padding:10px}.biz-sale-stat b{display:block;font-size:19px;margin-top:3px}.biz-sale-page input,.biz-sale-page select{margin:5px 0 9px}.biz-sale-page .btn{margin-top:8px}</style><div class="biz-sale-page"><div class="biz-sale-card"><h3>১. পণ্য ও পরিমাণ</h3><div class="biz-sale-label">পণ্য নির্বাচন</div><select onchange="bizSaleDraft.pid=this.value;bizSaleProductChanged()"><option value="">পণ্য বাছাই করো</option>${b.products.map(x=>'<option value="'+x.id+'" '+(String(x.id)===bizSaleDraft.pid?'selected':'')+'>'+htmlEsc(x.n)+' · স্টক '+htmlEsc(bizStockText(x))+'</option>').join('')}</select>${p?`<div class="biz-sale-label">বিক্রয়ের একক</div><select onchange="bizSaleDraft.unit=this.value;bizSaleRecalc()">${opts.map(x=>'<option value="'+x.v+'" '+(x.v===bizSaleDraft.unit?'selected':'')+'>'+htmlEsc(x.t)+'</option>').join('')}</select><div class="biz-sale-label">পরিমাণ</div><input inputmode="decimal" placeholder="কত পরিমাণ?" value="${htmlEsc(bizSaleDraft.qty)}" oninput="bizSaleDraft.qty=this.value"><div class="biz-sale-label">মোট বিক্রয় টাকা</div><input inputmode="decimal" placeholder="মোট টাকা (৳)" value="${htmlEsc(bizSaleDraft.amt)}" oninput="bizSaleDraft.amt=this.value;if(!bizSaleDraft.paid)bizSaleDraft.paid=this.value;bizSaleRecalc()">`:'<small style="color:#777">পণ্য নির্বাচন করলে পরিমাণের ঘর আসবে।</small>'}</div><div class="biz-sale-card"><h3>২. কাস্টমার</h3><div class="biz-sale-label">কাস্টমার নির্বাচন</div><select onchange="bizSaleDraft.customerId=this.value;bizSaleCustomerChanged()"><option value="">সাধারণ বিক্রয় (কাস্টমার নয়)</option>${b.customers.map(x=>'<option value="'+x.id+'" '+(String(x.id)===bizSaleDraft.customerId?'selected':'')+'>'+htmlEsc(x.n)+(x.ph?' · '+htmlEsc(x.ph):'')+'</option>').join('')}<option value="__new__" ${bizSaleDraft.customerId==='__new__'?'selected':''}>＋ নতুন কাস্টমার যোগ করো</option></select>${c?`<div class="biz-sale-label">কাস্টমারের ফোন নম্বর</div><input inputmode="tel" placeholder="ফোন নম্বর যোগ/পরিবর্তন" value="${htmlEsc(bizSaleDraft.customerPhone||c.ph||'')}" oninput="bizSaleDraft.customerPhone=this.value"><button class="btn" style="background:#546e7a" onclick="bizSaleSavePhone()">ফোন নম্বর সেভ করো</button>`:''}${bizSaleDraft.addCustomer?`<div class="biz-sale-label">নতুন কাস্টমারের নাম</div><input placeholder="কাস্টমারের নাম" value="${htmlEsc(bizSaleDraft.newName)}" oninput="bizSaleDraft.newName=this.value"><div class="biz-sale-label">মোবাইল নম্বর</div><input inputmode="tel" placeholder="ফোন নম্বর" value="${htmlEsc(bizSaleDraft.newPhone)}" oninput="bizSaleDraft.newPhone=this.value"><div class="biz-sale-label">ঠিকানা (ঐচ্ছিক)</div><input placeholder="ঠিকানা" value="${htmlEsc(bizSaleDraft.newAddress)}" oninput="bizSaleDraft.newAddress=this.value">`:''}</div><div class="biz-sale-card"><h3>৩. নগদ ও বাকি হিসাব</h3><div class="biz-sale-label">এখন কত টাকা জমা নিলে?</div><input inputmode="decimal" placeholder="জমা টাকা (৳)" value="${htmlEsc(bizSaleDraft.paid)}" oninput="bizSaleDraft.paid=this.value;bizSaleRecalc()"><div class="biz-sale-total"><div class="biz-sale-stat">জমা হয়েছে <b id="bizSalePaidPct">${bizMoney(paid)}</b><small>মোটের <span id="bizSalePercent">${bn(pct.toFixed(1))}%</span></small></div><div class="biz-sale-stat">বাকি থাকবে <b id="bizSaleDue" style="color:${due>0?'#c62828':'#1a9e4b'}">${bizMoney(due)}</b></div></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="background:#1a9e4b" onclick="bizSaleDraft.paid=bizSaleDraft.amt;R()">সম্পূর্ণ নগদ</button><button class="btn" style="background:#d97706" onclick="bizSaleDraft.paid='0';R()">সম্পূর্ণ বাকি</button></div><small style="display:block;color:#687785;margin-top:8px">আংশিক জমা দিলে বাকি স্বয়ংক্রিয়ভাবে হিসাব হবে। পরে কাস্টমারের ইতিহাস থেকে বাকি টাকা জমা নিতে পারবে।</small></div><button class="btn" style="background:#1a9e4b;font-size:16px;padding:14px" onclick="bizSaleSave()">বিক্রয় সংরক্ষণ</button><button class="btn" style="background:#777" onclick="back()">বাতিল / ফিরে যাও</button></div>`]}
+P.bizsale=function(){const b=ensureBiz(),p=b.products.find(x=>String(x.id)===bizSaleDraft.pid),opts=p?bizUnitOptions(p):[],c=b.customers.find(x=>String(x.id)===bizSaleDraft.customerId),a=Number(bizSaleDraft.amt)||0,paid=Number(bizSaleDraft.paid)||0,due=Math.max(0,a-paid),pct=a>0?Math.min(100,Math.max(0,paid/a*100)):0;return['নতুন বিক্রয়','#185FA5',`<div class="biz-sale-page"><div class="biz-sale-card"><h3>১. পণ্য ও পরিমাণ</h3><div class="biz-sale-label">পণ্য নির্বাচন</div><select onchange="bizSaleDraft.pid=this.value;bizSaleProductChanged()"><option value="">পণ্য বাছাই করো</option>${b.products.map(x=>'<option value="'+x.id+'" '+(String(x.id)===bizSaleDraft.pid?'selected':'')+'>'+htmlEsc(x.n)+' · স্টক '+htmlEsc(bizStockText(x))+'</option>').join('')}</select>${p?`<div class="biz-sale-label">বিক্রয়ের একক</div><select onchange="bizSaleDraft.unit=this.value;bizSaleRecalc()">${opts.map(x=>'<option value="'+x.v+'" '+(x.v===bizSaleDraft.unit?'selected':'')+'>'+htmlEsc(x.t)+'</option>').join('')}</select><div class="biz-sale-label">পরিমাণ</div><input inputmode="decimal" placeholder="কত পরিমাণ?" value="${htmlEsc(bizSaleDraft.qty)}" oninput="bizSaleDraft.qty=this.value"><div class="biz-sale-label">মোট বিক্রয় টাকা</div><input inputmode="decimal" placeholder="মোট টাকা (৳)" value="${htmlEsc(bizSaleDraft.amt)}" oninput="bizSaleDraft.amt=this.value;if(!bizSaleDraft.paid)bizSaleDraft.paid=this.value;bizSaleRecalc()">`:'<small style="color:#777">পণ্য নির্বাচন করলে পরিমাণের ঘর আসবে।</small>'}</div><div class="biz-sale-card"><h3>২. কাস্টমার</h3><div class="biz-sale-label">কাস্টমার নির্বাচন</div><select onchange="bizSaleDraft.customerId=this.value;bizSaleCustomerChanged()"><option value="">সাধারণ বিক্রয় (কাস্টমার নয়)</option>${b.customers.map(x=>'<option value="'+x.id+'" '+(String(x.id)===bizSaleDraft.customerId?'selected':'')+'>'+htmlEsc(x.n)+(x.ph?' · '+htmlEsc(x.ph):'')+'</option>').join('')}<option value="__new__" ${bizSaleDraft.customerId==='__new__'?'selected':''}>＋ নতুন কাস্টমার যোগ করো</option></select>${c?`<div class="biz-sale-label">কাস্টমারের ফোন নম্বর</div><input inputmode="tel" placeholder="ফোন নম্বর যোগ/পরিবর্তন" value="${htmlEsc(bizSaleDraft.customerPhone||c.ph||'')}" oninput="bizSaleDraft.customerPhone=this.value"><button class="btn" style="background:#546e7a" onclick="bizSaleSavePhone()">ফোন নম্বর সেভ করো</button>`:''}${bizSaleDraft.addCustomer?`<div class="biz-sale-label">নতুন কাস্টমারের নাম</div><input placeholder="কাস্টমারের নাম" value="${htmlEsc(bizSaleDraft.newName)}" oninput="bizSaleDraft.newName=this.value"><div class="biz-sale-label">মোবাইল নম্বর</div><input inputmode="tel" placeholder="ফোন নম্বর" value="${htmlEsc(bizSaleDraft.newPhone)}" oninput="bizSaleDraft.newPhone=this.value"><div class="biz-sale-label">ঠিকানা (ঐচ্ছিক)</div><input placeholder="ঠিকানা" value="${htmlEsc(bizSaleDraft.newAddress)}" oninput="bizSaleDraft.newAddress=this.value">`:''}</div><div class="biz-sale-card"><h3>৩. নগদ ও বাকি হিসাব</h3><div class="biz-sale-label">এখন কত টাকা জমা নিলে?</div><input inputmode="decimal" placeholder="জমা টাকা (৳)" value="${htmlEsc(bizSaleDraft.paid)}" oninput="bizSaleDraft.paid=this.value;bizSaleRecalc()"><div class="biz-sale-total"><div class="biz-sale-stat">জমা হয়েছে <b id="bizSalePaidPct">${bizMoney(paid)}</b><small>মোটের <span id="bizSalePercent">${bn(pct.toFixed(1))}%</span></small></div><div class="biz-sale-stat">বাকি থাকবে <b id="bizSaleDue" style="color:${due>0?'#c62828':'#1a9e4b'}">${bizMoney(due)}</b></div></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="background:#1a9e4b" onclick="bizSaleDraft.paid=bizSaleDraft.amt;R()">সম্পূর্ণ নগদ</button><button class="btn" style="background:#d97706" onclick="bizSaleDraft.paid='0';R()">সম্পূর্ণ বাকি</button></div><small style="display:block;color:#687785;margin-top:8px">আংশিক জমা দিলে বাকি স্বয়ংক্রিয়ভাবে হিসাব হবে। পরে কাস্টমারের ইতিহাস থেকে বাকি টাকা জমা নিতে পারবে।</small></div><button class="btn" style="background:#1a9e4b;font-size:16px;padding:14px" onclick="bizSaleSave()">বিক্রয় সংরক্ষণ</button><button class="btn" style="background:#777" onclick="back()">বাতিল / ফিরে যাও</button></div>`]}
 P.biz=function(){const b=ensureBiz(),stock=b.products.length,sales=b.sales.reduce((a,x)=>a+(+x.amt||0),0)-b.returns.filter(x=>x.kind==='sale').reduce((a,x)=>a+(+x.amt||0),0),buy=b.purchases.reduce((a,x)=>a+(+x.amt||0),0)-b.returns.filter(x=>x.kind==='purchase').reduce((a,x)=>a+(+x.amt||0),0),profit=b.sales.reduce((a,x)=>a+(+x.profit||0),0)-b.returns.filter(x=>x.kind==='sale').reduce((a,x)=>a+(+x.profit||0),0);const tiles=[['📦','পণ্য','products'],['🛒','বিক্রয়','sales'],['👥','কাস্টমার','customers'],['📊','রিপোর্ট','reports'],['🏬','স্টক','stock'],['🧾','ক্রয়','purchases'],['↩️','রিটার্ন','returns'],['⚙️','সেটিং','settings']];return['ব্যবসা ড্যাশবোর্ড','#185FA5',`<div style="background:linear-gradient(135deg,#185FA5,#4f8ed8);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px"><div style="font-size:12px;opacity:.9">MK DAY · BUSINESS</div><h2 style="margin:5px 0 12px">ব্যবসা পরিচালনা</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="background:#ffffff24;border-radius:12px;padding:9px">মোট বিক্রয়<b style="display:block;font-size:18px">${bizMoney(sales)}</b></div><div style="background:#ffffff24;border-radius:12px;padding:9px">মোট ক্রয়<b style="display:block;font-size:18px">${bizMoney(buy)}</b></div><div style="background:#ffffff24;border-radius:12px;padding:9px">লাভ (আনুমানিক)<b style="display:block;font-size:18px">${bizMoney(profit)}</b></div><div style="background:#ffffff24;border-radius:12px;padding:9px">পণ্য সংখ্যা<b style="display:block;font-size:18px">${bn(stock)}</b></div></div></div><div class="gr">${tiles.map(([e,n,k],i)=>`<div class="mc" style="border-radius:16px;padding:14px 4px" onclick="go('bizlist','${k}')"><span class="ic" style="margin:0 auto 6px;width:48px;height:48px;font-size:25px;background:${CL[i%8]}22">${e}</span><br><b>${n}</b></div>`).join('')}</div><div style="margin-top:12px;background:#e3eefb;border-radius:12px;padding:10px;color:#185FA5;font-size:12px">পণ্য যোগ করে ক্রয়, বিক্রয় ও স্টকের হিসাব শুরু করো।</div>`]}
 P.bizlist=function(k){const b=ensureBiz(),heads={products:'পণ্যের তালিকা',sales:'বিক্রয়ের তালিকা',customers:'কাস্টমার তালিকা',reports:'ব্যবসার রিপোর্ট',stock:'স্টক তালিকা',purchases:'ক্রয়ের তালিকা',returns:'রিটার্ন',settings:'ব্যবসার সেটিং'};let body='';if(k==='products'||k==='stock'){body=b.products.map(p=>`<div class="row"><span style="flex:1"><b>${htmlEsc(p.n)}</b><br><small>${p.cat?htmlEsc(p.cat)+' · ':''} ${htmlEsc(p.unit||'একক')} ক্রয় ${bizMoney(p.cost)} · বিক্রয় ${bizMoney(p.price)}<br>একক: ${htmlEsc(p.unit||'একক')}${bizPackages(p).length?' · প্যাকেট: '+bizPackages(p).map(x=>htmlEsc(x.name)+' = '+bn(x.factor)+' '+htmlEsc(p.unit||'একক')).join(', '):''}</small></span><b style="color:${p.qty>0?'#1a9e4b':'#c62828'};text-align:right">স্টক<br>${bizStockText(p)}</b><span onclick="bizEditProduct(${p.id})" style="padding:8px">✏️</span><span onclick="bizDeleteProduct(${p.id})" style="padding:8px">🗑</span></div>`).join('')||'<p style="color:#888;padding:12px">এখনো পণ্য যোগ করা হয়নি।</p>'}else if(k==='customers'){body=b.customers.map(p=>{const due=bizCustomerDue(p.id);return `<div class="row"><span style="flex:1;cursor:pointer" onclick="bizCustomerHistory(${p.id})"><b>${htmlEsc(p.n)}</b><br><small>${htmlEsc(p.ph||'')} ${htmlEsc(p.ad||'')}<br>${due>0?'কাস্টমারের বাকি':due<0?'কাস্টমারের ক্রেডিট':'হিসাব পরিশোধ'}: <b style="color:${due>0?'#c62828':due<0?'#185FA5':'#1a9e4b'}">${bizMoney(Math.abs(due))}</b><br><u>সম্পূর্ণ লেনদেনের ইতিহাস দেখুন</u></small></span>${due>0?`<button class="btn" style="width:auto;padding:7px 10px;background:#1a9e4b" onclick="bizReceive(${p.id})">বাকি পরিশোধ</button>`:''}<span onclick="bizDeleteCustomer(${p.id})" style="padding:8px">🗑</span></div>`}).join('')||'<p style="color:#888;padding:12px">এখনো কাস্টমার যোগ করা হয়নি।</p>'}else if(k==='sales'){body=b.sales.slice().reverse().map(x=>{const due=x.customerId?bizSaleDue(x):0;return `<div class="row"><span style="flex:1">${htmlEsc(x.n)} × ${bizEntryQty(x,b.products.find(p=>p.id==x.pid))}<br><small>${htmlEsc(x.customerName||'সাধারণ বিক্রয়')} · ${dt(x.d)} · জমা ${bizMoney(bizSalePaid(x))} · ${due>0?'বাকি '+bizMoney(due):due<0?'ক্রেডিট '+bizMoney(-due):'হিসাব সমান'} · ${htmlEsc(x.note||'')}</small></span><b>${bizMoney(x.amt)}</b><span onclick="bizEditEntry('sale',${x.id})" style="padding:8px">✏️</span><span onclick="bizDeleteEntry('sale',${x.id})" style="padding:8px">🗑</span></div>`}).join('')||'<p style="padding:12px;color:#888">এখনো বিক্রয় নেই।</p>'}else if(k==='purchases'){body=b.purchases.slice().reverse().map(x=>`<div class="row"><span style="flex:1">${htmlEsc(x.n)} × ${bizEntryQty(x,b.products.find(p=>p.id==x.pid))}<br><small>${dt(x.d)} · ${htmlEsc(x.note||'')}</small></span><b>${bizMoney(x.amt)}</b><span onclick="bizEditEntry('purchase',${x.id})" style="padding:8px">✏️</span><span onclick="bizDeleteEntry('purchase',${x.id})" style="padding:8px">🗑</span></div>`).join('')||'<p style="padding:12px;color:#888">এখনো ক্রয় নেই।</p>'}else if(k==='reports'){const sale=b.sales.reduce((a,x)=>a+(+x.amt||0),0)-b.returns.filter(x=>x.kind==='sale').reduce((a,x)=>a+(+x.amt||0),0),buy=b.purchases.reduce((a,x)=>a+(+x.amt||0),0)-b.returns.filter(x=>x.kind==='purchase').reduce((a,x)=>a+(+x.amt||0),0),profit=b.sales.reduce((a,x)=>a+(+x.profit||0),0)-b.returns.filter(x=>x.kind==='sale').reduce((a,x)=>a+(+x.profit||0),0),due=b.customers.reduce((a,c)=>a+Math.max(0,bizCustomerDue(c.id)),0),credit=b.customers.reduce((a,c)=>a+Math.max(0,-bizCustomerDue(c.id)),0);body=`<div class="g3"><div class="k" style="background:#1a9e4b">বিক্রয়<b>${bizMoney(sale)}</b></div><div class="k" style="background:#185FA5">ক্রয়<b>${bizMoney(buy)}</b></div><div class="k" style="background:#8e24aa">লাভ<b>${bizMoney(profit)}</b></div><div class="k" style="background:#c62828">কাস্টমারের বাকি<b>${bizMoney(due)}</b></div><div class="k" style="background:#185FA5">কাস্টমারের ক্রেডিট<b>${bizMoney(credit)}</b></div></div><p style="padding:10px">এই রিপোর্টে কেবল এই Business মডিউলে এন্ট্রি করা তথ্য অন্তর্ভুক্ত।</p>`}else if(k==='returns'){body=b.returns.slice().reverse().map(x=>`<div class="row"><span style="flex:1"><b>${htmlEsc(x.n)}</b> × ${bizEntryQty(x,b.products.find(p=>p.id==x.pid))}<br><small>${x.kind==='sale'?'বিক্রয় ফেরত':'ক্রয় ফেরত'} · ${dt(x.d)}</small></span><b>${bizMoney(x.amt)}</b></div>`).join('')||'<p style="padding:12px;color:#888">এখনো কোনো রিটার্ন নেই।</p>';}else body='<p style="padding:12px;color:#666">ব্যবসার প্রাথমিক সেটিংস।</p>';const action=k==='returns'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" style="background:#1a9e4b" onclick="bizReturn(\'sale\')">＋ বিক্রয় ফেরত</button><button class="btn" style="background:#185FA5" onclick="bizReturn(\'purchase\')">＋ ক্রয় ফেরত</button></div>':k==='products'?'<button class="btn" style="background:#1a9e4b;margin-top:12px" onclick="bizAddProduct()">＋ নতুন পণ্য</button>':k==='customers'?'<button class="btn" style="background:#1a9e4b;margin-top:12px" onclick="bizAddCustomer()">＋ নতুন কাস্টমার</button>':k==='sales'?'<button class="btn" style="background:#1a9e4b;margin-top:12px" onclick="bizStartSale()">＋ নতুন বিক্রয়</button>':k==='purchases'?'<button class="btn" style="background:#185FA5;margin-top:12px" onclick="bizStock(\'purchase\')">＋ নতুন ক্রয়</button>':'';return[heads[k]||'ব্যবসা','#185FA5',body+action]}
 
@@ -1844,1091 +2431,5 @@ if(typeof COMMON_MORE7!=='undefined')for(var tl in TXN_SEARCH_TR)COMMON_MORE7[tl
 
 R();profileClock();installHomePullRefresh();initFb();
 </script>
-<style id="profile-name-gold-black-refinement">
-/* Profile name: retain pink pill, apply coordinated black-to-gold lettering */
-.home-v2-head .profile-head-name{position:relative;display:inline-flex;align-items:center;justify-content:center;isolation:isolate}
-.home-v2-head .profile-head-name-text{display:inline-block;background:linear-gradient(105deg,#171717 0%,#171717 43%,#b88624 54%,#ffe29a 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
-.home-v2-head .profile-head-user{transform:translate(2px,3px)}
-.home-v2-head .profile-clock b{font-size:22px!important}
-.home-v2-head .home-clock-icon{width:16px;height:16px}
-</style>
-
-<style id="approved-purple-gold-home-header">
-/* Approved purple-magenta + gold home header; isolated to Home header */
-body.home-active #app .home-v2-head{
- display:grid!important;grid-template-columns:minmax(0,1fr) 42px 52px!important;
- grid-template-rows:auto auto!important;align-items:center!important;
- column-gap:12px!important;row-gap:8px!important;
- min-height:112px!important;height:auto!important;padding:10px 13px!important;
- background:linear-gradient(132deg,#21004f 0%,#4b00a6 24%,#a000c8 51%,#4c007f 76%,#170044 100%)!important;
- border-bottom:3px solid #f4c542!important;box-shadow:0 5px 15px #2b075b55!important;
- position:relative!important;overflow:hidden!important;
-}
-body.home-active #app .home-v2-head:before{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
- background:radial-gradient(ellipse at 88% 8%,#ff55e455 0%,transparent 36%),
- linear-gradient(145deg,transparent 52%,#ffcf4a00 65%,#ffcf4a99 82%,#ffdf7b 91%,#ffcf4a00 100%);
-}
-body.home-active #app .home-v2-head:after{
- content:"";position:absolute;width:230px;height:150px;right:-55px;top:-100px;
- border-radius:50%;background:#ffffff10;pointer-events:none;z-index:0;
-}
-body.home-active #app .home-v2-head>*{position:relative;z-index:1}
-body.home-active #app .home-v2-head .profile-clock{grid-column:1/3;grid-row:1;display:block!important;min-width:0!important;flex:none!important}
-body.home-active #app .home-v2-head .home-time-line{display:flex!important;align-items:center!important;gap:8px!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}
-body.home-active #app .home-v2-head .profile-clock b{
- background:transparent!important;color:#fff!important;padding:0!important;border-radius:0!important;
- box-shadow:none!important;font-size:21px!important;line-height:1.2!important;letter-spacing:.2px!important;flex:none!important
-}
-body.home-active #app .home-v2-head .home-clock-icon{width:22px!important;height:22px!important;stroke:#ffe078!important;flex:none!important}
-body.home-active #app .home-v2-head .home-date-divider{width:1px;height:22px;background:#ffffffa8;flex:none!important;margin:0 2px}
-body.home-active #app .home-v2-head .home-date-icon{width:18px;height:18px;fill:none;stroke:#ffe078;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-body.home-active #app .home-v2-head #profileClockDate{display:inline-block!important;font-size:13px!important;font-weight:700!important;color:#fff!important;opacity:1!important;margin:0!important;overflow:hidden;text-overflow:ellipsis}
-body.home-active #app .home-v2-head .profile-head-user{grid-column:1;grid-row:2;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important;max-width:100%!important;padding:0!important;background:transparent!important;transform:none!important}
-body.home-active #app .home-v2-head .profile-head-photo{width:48px!important;height:48px!important;flex:none!important;border:3px solid #ffd54f!important;box-shadow:0 0 0 2px #ffffff66,0 3px 8px #16002c88!important}
-body.home-active #app .home-v2-head .profile-head-name{display:inline-flex!important;align-items:center!important;max-width:100%!important;padding:7px 12px!important;border-radius:10px!important;background:linear-gradient(110deg,#100b1b,#24102d)!important;border:1px solid #d6a83f!important;box-shadow:0 3px 9px #10002099!important;font-size:17px!important;font-weight:900!important;letter-spacing:.2px!important;white-space:nowrap!important}
-body.home-active #app .home-v2-head .profile-head-name-text{background:linear-gradient(100deg,#fff0b4 0%,#ffd34e 45%,#fff1b7 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
-body.home-active #app .home-v2-head .home-notification-button{grid-column:2;grid-row:2;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important}
-body.home-active #app .home-v2-head .home-menu-button{grid-column:3;grid-row:2;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;border:4px solid #ed1c24!important;border-radius:13px!important;background:linear-gradient(145deg,#210b2b,#08030d)!important;color:#fff!important;box-shadow:0 3px 10px #13002088!important;display:grid!important;place-items:center!important}
-body.home-active #app .home-v2-head .home-menu-button svg{width:32px!important;height:32px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-@media(max-width:390px){
- body.home-active #app .home-v2-head{column-gap:7px!important;padding-left:10px!important;padding-right:10px!important}
- body.home-active #app .home-v2-head #profileClockDate{font-size:11px!important}
- body.home-active #app .home-v2-head .profile-head-name{font-size:15px!important;padding:6px 9px!important}
- body.home-active #app .home-v2-head .profile-head-photo{width:43px!important;height:43px!important}
-}
-@media(max-height:700px){body.home-active #app .home-v2-head{min-height:100px!important;padding-top:7px!important;padding-bottom:7px!important;row-gap:5px!important}}
-</style>
-
-<style id="approved-gold-circular-bottom-nav">
-/* Approved bottom navigation: preserve the navy-magenta capsule and make all three icons gold */
-body.home-active #app .home-v2-bottom{
- position:relative!important;display:flex!important;align-items:center!important;justify-content:space-around!important;
- gap:5px!important;margin:5px 8px 9px!important;padding:5px 7px!important;
- min-height:76px!important;height:76px!important;box-sizing:border-box!important;
- border:3px solid #e8b92f!important;border-radius:999px!important;
- background:linear-gradient(108deg,#071b61 0%,#100044 28%,#360044 52%,#850044 78%,#31001f 100%)!important;
- box-shadow:0 3px 10px #18003c55,0 0 0 2px #ffe27a66,0 0 14px #e5b52c55!important;
- overflow:visible!important;
-}
-body.home-active #app .home-v2-bottom:before{
- content:"";position:absolute;inset:3px 5px;border-radius:999px;pointer-events:none;
- background:linear-gradient(145deg,#ffffff12 0%,transparent 38%,#ff4bd31b 72%,transparent 100%);
-}
-body.home-active #app .home-v2-bottom .home-v2-nav{
- position:relative!important;z-index:1!important;flex:1 1 0!important;min-width:0!important;
- height:64px!important;min-height:64px!important;padding:1px 2px!important;margin:0!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
- gap:1px!important;border:0!important;border-radius:0!important;outline:0!important;
- background:transparent!important;color:#fff!important;box-shadow:none!important;font-weight:800!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav svg{
- box-sizing:content-box!important;width:35px!important;height:35px!important;padding:5px!important;
- border:2px solid #e9bd42!important;border-radius:50%!important;
- background:linear-gradient(145deg,#25204e,#090b34)!important;
- fill:none!important;stroke:#ffda62!important;stroke-width:2!important;
- stroke-linecap:round!important;stroke-linejoin:round!important;
- filter:drop-shadow(0 2px 3px #0008)!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav span{
- display:block!important;color:#fff!important;font-size:12px!important;font-weight:900!important;
- line-height:1.1!important;text-shadow:0 1px 3px #000!important;white-space:nowrap!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav.transaction{
- flex:1.15 1 0!important;height:70px!important;min-height:70px!important;
- border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;
- color:#fff!important;font-size:13px!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav.transaction svg{
- width:42px!important;height:42px!important;padding:4px!important;border:3px solid #f2c94c!important;
- border-radius:50%!important;background:linear-gradient(145deg,#b000d9,#480078 72%,#18004a)!important;
- stroke:#ffe17a!important;stroke-width:2.4!important;
- box-shadow:0 0 0 2px #ffffff55,0 3px 8px #0008!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav:active svg{transform:scale(.94)!important}
-@media(max-width:390px){
- body.home-active #app .home-v2-bottom{margin-left:6px!important;margin-right:6px!important;padding-left:4px!important;padding-right:4px!important;gap:2px!important}
- body.home-active #app .home-v2-bottom .home-v2-nav svg{width:32px!important;height:32px!important;padding:4px!important}
- body.home-active #app .home-v2-bottom .home-v2-nav.transaction svg{width:39px!important;height:39px!important}
- body.home-active #app .home-v2-bottom .home-v2-nav span{font-size:11px!important}
-}
-@media(max-height:700px){
- body.home-active #app .home-v2-bottom{height:70px!important;min-height:70px!important;padding-top:3px!important;padding-bottom:3px!important}
- body.home-active #app .home-v2-bottom .home-v2-nav{height:60px!important;min-height:60px!important}
- body.home-active #app .home-v2-bottom .home-v2-nav.transaction{height:64px!important;min-height:64px!important}
-}
-</style>
-
-<style id="home-avatar-menu-theme-fix">
-body.home-active #app .home-v2-head .profile-head-photo{width:62px!important;height:62px!important;border-width:4px!important;box-shadow:0 0 0 3px #ffffff66,0 4px 10px #16002c88!important}
-body.home-active #app .home-v2-head .profile-head-user{gap:12px!important}
-@media(max-width:390px){body.home-active #app .home-v2-head .profile-head-photo{width:54px!important;height:54px!important}}
-#app .hd:has(.menu-header-title){background:linear-gradient(110deg,#170055,#6200a8,#b70fc5)!important;border-bottom:4px solid #e8bd37!important;color:#fff!important;font-weight:900!important;letter-spacing:.5px}
-#app .menu-header-title{display:inline-block;padding:3px 10px;border:1px solid #e9c347;border-radius:12px;background:#130626;color:#fff;font-size:20px;font-weight:900;box-shadow:0 2px 8px #12002b88}
-#app .bd:has(.menu-theme){background:linear-gradient(180deg,#10052c 0%,#10042b 75%,#1b0640 100%)!important;padding:10px 10px 14px!important}
-#app .menu-theme{display:flex;flex-direction:column;gap:12px;padding:4px 0 0}
-#app .menu-theme-list{display:flex;flex-direction:column;gap:9px}
-#app .menu-theme-row{min-height:56px;display:flex;align-items:center;gap:11px;padding:5px 9px;border:2px solid #ffffffb5;border-radius:999px;background:linear-gradient(110deg,var(--m1),var(--m2))!important;box-shadow:0 3px 8px #0005;box-sizing:border-box;color:#fff;cursor:pointer;font-weight:800}
-#app .menu-theme-row:active{transform:scale(.985)}
-#app .menu-theme-icon{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;border:3px solid #e9bd42;background:linear-gradient(145deg,#17102d,#05030c);color:#ffd951;font-size:22px;box-shadow:0 0 0 2px #ffffff45}
-#app .menu-theme-label{font-size:16px;font-weight:900;line-height:1.25;flex:1;min-width:0;color:#fff;text-shadow:0 1px 2px #0005}
-#app .menu-theme-arrow{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#ffffffed;color:var(--m1);font-size:24px;font-weight:900;line-height:1}
-#app .menu-theme-footer{margin-top:4px;border:3px solid #e8bd37;border-radius:20px;padding:16px 12px;text-align:center;background:linear-gradient(135deg,#1c0750 0%,#39006b 42%,#8b00b3 100%);color:#fff;box-shadow:0 3px 10px #0005}
-#app .menu-theme-footer-kicker{font-size:12px;color:#f2e6ff}
-#app .menu-theme-footer-name{font-size:20px;font-weight:900;color:#ffda54;text-shadow:0 1px 4px #0008;margin:3px 0 8px}
-#app .menu-theme-footer-text{font-size:12px;color:#fff;margin-bottom:7px}
-#app .menu-theme-footer a{display:inline-block;color:#73e4ff;text-decoration:none;font-size:14px;font-weight:900}
-#app.dk .bd:has(.menu-theme){background:linear-gradient(180deg,#09051d,#140331)!important}
-@media(max-width:390px){#app .menu-theme-row{min-height:52px;padding:4px 7px;gap:8px}#app .menu-theme-icon{width:40px;height:40px;flex-basis:40px;font-size:20px}#app .menu-theme-label{font-size:14px}#app .menu-theme-arrow{width:31px;height:31px;flex-basis:31px}}
-</style><style id="today-history-contact-search-fix">
-.home-v2-today-card{cursor:pointer!important;border:0!important;text-align:left!important;font-family:inherit!important}
-.home-v2-today-card:focus-visible{outline:2px solid #f3c545!important;outline-offset:2px}
-body.home-active #app .home-v2-contact-rows{max-height:124px!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
-body.home-active #app .home-v2-contact-rows .row{padding:6px 3px!important}
-</style><style id="compact-contact-scroll-and-picker-fix">body.home-active #app .home-v2-contact-rows{max-height:none!important;overflow:visible!important;min-height:0!important}body.home-active #app .home-v2-contact-rows b{font-size:13px!important}body.home-active #app .home-v2-contact-rows small{font-size:10.5px!important}body.home-active #app .home-v2-contact-rows .row{padding:5px 3px!important}#expenseContactRows,#txContactResults,#bizCustomerOptions{max-height:150px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}#expenseContactRows button,#txContactResults button,#bizCustomerOptions button{min-height:34px}#profileCropModal input[type=range]{accent-color:#185FA5}</style><style id="contact-list-sizing-fix">
-body.home-active #app .home-v2-contact-rows{max-height:none!important;overflow:visible!important;min-height:0!important}
-body.home-active #app .home-v2-contact-rows [role=button]{padding:5px 3px!important}
-body.home-active #app .home-v2-contact-rows [role=button]>span:first-child{width:30px!important;height:30px!important;flex:0 0 30px!important;font-size:12px!important}
-body.home-active #app .home-v2-contact-rows [role=button] b{font-size:13px!important}
-body.home-active #app .home-v2-contact-rows [role=button] small{font-size:10.5px!important}
-#expenseContactRows,#txContactResults{max-height:150px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-#profileCropModal input[type=range]{accent-color:#185FA5}
-</style><style id="home-contact-scroll-final-fix">
-body.home-active #app .home-v2-contacts{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:130px!important;overflow:hidden!important}
-body.home-active #app .home-v2-contact-title,body.home-active #app .home-v2-search{flex:0 0 auto!important}
-body.home-active #app #homeContactRows.home-v2-contact-rows{display:block!important;flex:1 1 auto!important;height:0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
-body.home-active #app #homeContactRows.home-v2-contact-rows [role=button]{touch-action:pan-y!important}
-</style><style id="mk-home-shortcuts-approved-v1">/* New home shortcuts: preserve existing palette and layout */ .home-v2-search{gap:5px!important}.home-v2-search input{flex:1 1 auto!important;width:0!important}.home-v2-contact-add{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:2px solid #d7ad3c;background:linear-gradient(145deg,#2875bb,#6b35bf);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #fff7,0 2px 5px #0002;cursor:pointer}.home-v2-contact-add svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.float-community-wrap{position:absolute;z-index:1201;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;min-width:56px}.float-community-ball{width:50px;height:50px;border-radius:50%;border:3px solid #d8ad3d;outline:2px solid #fff;outline-offset:1px;background:linear-gradient(145deg,#2774c8,#1555a5);color:#fff;box-shadow:0 3px 11px #0004,0 0 0 4px #d8ad3d33;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto}.float-community-ball svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.float-community-wrap small{font-size:11px;font-weight:800;line-height:1.2;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}#app.dk .home-v2-contact-add{background:linear-gradient(145deg,#2875bb,#6230aa);color:#fff;border-color:#d8ad3d} </style><style id="mk-home-shortcuts-fix-v2">
-.home-v2-contact-add{width:39px!important;height:39px!important;flex:0 0 39px!important;margin-right:2px!important}
-.float-home-shortcuts{position:absolute;right:17px;bottom:93px;z-index:1201;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.float-community-ball,.float-home-quick-access{width:50px;height:50px;border-radius:50%;border:3px solid #d8ad3d;outline:2px solid #fff;outline-offset:1px;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 3px 11px #0004,0 0 0 4px #d8ad3d33}
-.float-community-ball{background:linear-gradient(145deg,#6825b7,#3b116e)}
-.float-home-quick-access{background:linear-gradient(145deg,#271039,#4d1c82)}
-.float-community-ball svg,.float-home-quick-access svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.home-notification-button{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:3px solid #d5ae3d;outline:2px solid #fff;outline-offset:1px;background:#111;color:#f4d35d;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px #0004;cursor:pointer}
-.home-notification-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.home-notification-button:active,.float-community-ball:active,.float-home-quick-access:active{transform:scale(.95)}
-</style>
-<style id="mk-three-dot-menu-style-v9">
-/* Purple center 38px, black ring 2px, gold ring 3px, outer white ring 2px; vertical black dots */
-#app .mk-three-dot-menu{width:52px;height:52px;box-sizing:border-box;flex:0 0 52px;border-radius:50%;padding:0;border:2px solid #fff;background:#111;box-shadow:0 2px 5px #0004;display:flex;align-items:center;justify-content:center;cursor:pointer}
-#app .mk-three-dot-menu .mk-dot-stack{width:48px;height:48px;box-sizing:border-box;border-radius:50%;background:#b85be8;border:3px solid #D4AF37;box-shadow:inset 0 0 0 2px #111, inset 0 1px 2px #fff8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-#app .mk-three-dot-menu .mk-dot-stack i{display:block;width:7px;height:7px;box-sizing:border-box;flex:0 0 7px;border-radius:50%;background:#111;border:1px solid #fff;box-shadow:0 1px 2px #0006;position:relative;overflow:hidden;z-index:1}
-#app .mk-three-dot-menu:active{transform:scale(.96)}
-#app.dk .mk-three-dot-menu{background:#111;border-color:#fff}
-</style>
-
-<style id="mk-home-float-button-tuning-v1">
-body.home-active #app .home-v2-head .home-notification-button{position:relative!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex-basis:36px!important}
-body.home-active #app .home-v2-head .home-notification-button::after{content:"";position:absolute;right:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#ff2638;box-shadow:0 0 4px #ff2638,0 0 9px #ff2638;animation:mk-notify-pulse 1.15s ease-in-out infinite}
-@keyframes mk-notify-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.48;transform:scale(.84)}}
-body.home-active #app .float-home-shortcuts .float-community-ball,body.home-active #app .float-home-shortcuts .float-home-quick-access{width:44px!important;height:44px!important}
-body.home-active #app .float-home-shortcuts .float-community-ball svg,body.home-active #app .float-home-shortcuts .float-home-quick-access svg{width:23px!important;height:23px!important}
-body.home-active #app .home-v2-contact-add{width:44px!important;height:44px!important;min-width:44px!important;flex-basis:44px!important}
-body.home-active #app .home-v2-contact-add svg{width:24px!important;height:24px!important}
-body.home-active #app #float-ball{z-index:1210!important}
-body.home-active #app #float-ball:active{filter:brightness(.88)}
-</style>
-<style id="mk-quickball-transaction-sheet-guard-v1">
-/* Keep transaction sheet clear of floating shortcut/menu overlays. */
-#app:has(#txn-sheet) #float-ui-root,
-#app:has(#txn-sheet) .float-home-shortcuts{display:none!important;visibility:hidden!important;pointer-events:none!important}
-</style>
-
-<style id="home-screen-size-adjust-2026-11-29">
-/* Corrected, narrowly scoped home sizing changes */
-body.home-active #app .home-v2-head{min-height:87px!important}
-body.home-active #app .home-v2-bottom{padding-bottom:5px!important}
-body.home-active #app .home-v2-contacts{margin-bottom:2px!important}
-body.home-active #app .home-v2-total-label b{font-size:14px!important}
-body.home-active #app .home-v2-total strong{font-size:18px!important}
-body.home-active #app .home-v2-today-card small{font-size:12px!important}
-body.home-active #app .home-v2-today-card b{font-size:18px!important}
-body.home-active #app .home-v2-notice{height:49px!important;min-height:49px!important;max-height:49px!important}
-</style>
-
-
-<style id="home-screen-size-final-override-v2">
-/* Third-pass correction: apply after all legacy and responsive CSS, overriding the conflicting later rules. */
-body.home-active #app > .home-v2-head{height:87px!important;min-height:87px!important;max-height:87px!important;flex:0 0 87px!important;box-sizing:border-box!important}
-body.home-active #app > .home-v2-bottom{height:79px!important;min-height:79px!important;max-height:79px!important;padding:0!important;box-sizing:border-box!important}
-body.home-active #app .home-v2-contacts{margin-bottom:2px!important}
-body.home-active #app .home-v2-total-label b{font-size:13px!important}
-body.home-active #app .home-v2-total strong{font-size:17px!important}
-body.home-active #app .home-v2-today-card small{font-size:10px!important}
-body.home-active #app .home-v2-today-card b{font-size:15px!important}
-body.home-active #app .home-v2-notice{height:37px!important;min-height:37px!important;max-height:37px!important}
-@media(max-height:600px){
- body.home-active #app > .home-v2-head{height:87px!important;min-height:87px!important;max-height:87px!important;flex:0 0 87px!important}
- body.home-active #app .home-v2-notice{height:33px!important;min-height:33px!important;max-height:33px!important}
- body.home-active #app .home-v2-total-label b{font-size:9px!important}
- body.home-active #app .home-v2-total strong{font-size:17px!important}
- body.home-active #app .home-v2-today-card small{font-size:10px!important}
- body.home-active #app .home-v2-today-card b{font-size:15px!important}
-}
-</style>
-
-<style id="mk-home-header-and-summary-repair-final">
-/* Repair the actual two-row Home header after every legacy/responsive rule. */
-body.home-active #app .home-v2-head{
- display:grid!important;
- grid-template-columns:minmax(0,1fr) 42px 52px!important;
- grid-template-rows:auto auto!important;
- align-items:center!important;
- column-gap:10px!important;row-gap:7px!important;
- height:auto!important;min-height:112px!important;max-height:none!important;
- flex:0 0 auto!important;flex-shrink:0!important;
- box-sizing:border-box!important;
- padding:10px 13px!important;
- overflow:visible!important;
- border-top:3px solid #f4c542!important;
- border-bottom:3px solid #f4c542!important;
-}
-body.home-active #app .home-v2-head .profile-clock{
- grid-column:1/3!important;grid-row:1!important;
- display:block!important;min-width:0!important;width:auto!important;
- max-width:100%!important;flex:none!important;overflow:visible!important;
-}
-body.home-active #app .home-v2-head .profile-head-user{
- grid-column:1!important;grid-row:2!important;
- display:flex!important;visibility:visible!important;opacity:1!important;
- min-width:0!important;max-width:100%!important;
- align-items:center!important;justify-content:flex-start!important;
- overflow:visible!important;transform:none!important;
-}
-body.home-active #app .home-v2-head .profile-head-photo{
- display:block!important;visibility:visible!important;opacity:1!important;
- width:48px!important;height:48px!important;min-width:48px!important;
- min-height:48px!important;flex:0 0 48px!important;
-}
-body.home-active #app .home-v2-head .home-notification-button{
- grid-column:2!important;grid-row:2!important;display:flex!important;
- visibility:visible!important;opacity:1!important;
-}
-body.home-active #app .home-v2-head .home-menu-button{
- grid-column:3!important;grid-row:2!important;
- display:grid!important;visibility:visible!important;opacity:1!important;
- width:52px!important;height:52px!important;
- min-width:52px!important;min-height:52px!important;flex:0 0 52px!important;
-}
-body.home-active #app .home-v2-head .home-time-line{
- display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
- min-width:0!important;width:100%!important;overflow:visible!important;
-}
-body.home-active #app .home-v2-body{min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
-body.home-active #app .home-v2-summary{
- height:auto!important;min-height:96px!important;max-height:none!important;
- grid-template-rows:repeat(2,minmax(44px,auto))!important;
-}
-body.home-active #app .home-v2-total{
- height:auto!important;min-height:44px!important;max-height:none!important;
- padding:5px 10px!important;
-}
-body.home-active #app .home-v2-total-label b{font-size:14px!important;line-height:1.2!important}
-body.home-active #app .home-v2-total strong{font-size:19px!important;line-height:1.1!important}
-body.home-active #app .home-v2-today,
-body.home-active #app .home-v2-today-card{
- height:auto!important;min-height:48px!important;max-height:none!important;
-}
-body.home-active #app .home-v2-today-card{padding:5px 8px!important}
-body.home-active #app .home-v2-today-card small{font-size:12px!important}
-body.home-active #app .home-v2-today-card b{font-size:18px!important}
-body.home-active #app .home-v2-notice{
- height:49px!important;min-height:49px!important;max-height:49px!important;
-}
-@media(max-width:390px){
- body.home-active #app .home-v2-head{column-gap:6px!important;padding-left:9px!important;padding-right:9px!important}
- body.home-active #app .home-v2-head .profile-head-photo{width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;flex-basis:43px!important}
-}
-</style>
-
-
-<style id="mk-home-sizing-unified-final-v1">
-/* One final sizing authority: overrides every older desktop/short-screen rule. */
-body.home-active #app > .home-v2-head{
- display:grid!important;
- grid-template-columns:minmax(0,1fr) 42px 52px!important;
- grid-template-rows:auto auto!important;
- align-items:center!important;
- height:111px!important;min-height:111px!important;max-height:111px!important;
- flex:0 0 111px!important;flex-shrink:0!important;
- box-sizing:border-box!important;
- overflow:visible!important;
-}
-body.home-active #app > .home-v2-head .profile-clock{
- grid-column:1/3!important;grid-row:1!important;
- display:block!important;min-width:0!important;max-width:100%!important;
-}
-body.home-active #app > .home-v2-head .profile-head-user{
- grid-column:1!important;grid-row:2!important;
- display:flex!important;visibility:visible!important;opacity:1!important;
- min-width:0!important;align-items:center!important;overflow:visible!important;
-}
-body.home-active #app > .home-v2-head .profile-head-photo{
- display:block!important;visibility:visible!important;opacity:1!important;
- width:48px!important;height:48px!important;min-width:48px!important;
- min-height:48px!important;flex:0 0 48px!important;
-}
-body.home-active #app > .home-v2-head .home-notification-button{
- grid-column:2!important;grid-row:2!important;display:flex!important;
- visibility:visible!important;opacity:1!important;
-}
-body.home-active #app > .home-v2-head .home-menu-button{
- grid-column:3!important;grid-row:2!important;display:grid!important;
- visibility:visible!important;opacity:1!important;
- width:52px!important;height:52px!important;
- min-width:52px!important;min-height:52px!important;flex:0 0 52px!important;
-}
-body.home-active #app > .home-v2-body{
- display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:37px 70px 41px minmax(0,1fr)!important;
- gap:4px!important;
- min-height:0!important;height:0!important;
- flex:1 1 0!important;max-height:none!important;
- overflow:hidden!important;
- padding:4px 7px calc(87px + env(safe-area-inset-bottom,0px))!important;
- box-sizing:border-box!important;
-}
-body.home-active #app .home-v2-notice{
- grid-row:1!important;height:37px!important;min-height:37px!important;max-height:37px!important;
-}
-body.home-active #app .home-v2-summary{
- grid-row:2!important;display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:repeat(2,minmax(0,1fr))!important;
- gap:4px!important;height:70px!important;min-height:70px!important;max-height:70px!important;
-}
-body.home-active #app .home-v2-total{
- height:33px!important;min-height:33px!important;max-height:33px!important;
- box-sizing:border-box!important;padding:3px 8px!important;
-}
-body.home-active #app .home-v2-total-label b{font-size:14px!important;line-height:1.15!important}
-body.home-active #app .home-v2-total strong{font-size:18px!important;line-height:1.05!important}
-body.home-active #app .home-v2-today,
-body.home-active #app .home-v2-today-card{
- height:41px!important;min-height:41px!important;max-height:41px!important;
- box-sizing:border-box!important;
-}
-body.home-active #app .home-v2-today-card{padding:3px 7px!important}
-body.home-active #app .home-v2-today-card small{font-size:12px!important}
-body.home-active #app .home-v2-today-card b{font-size:18px!important}
-body.home-active #app .home-v2-contacts{
- grid-row:4!important;min-height:0!important;height:auto!important;max-height:none!important;
- margin:0 0 2px!important;box-sizing:border-box!important;overflow:hidden!important;
-}
-body.home-active #app > .home-v2-bottom{
- position:fixed!important;left:0!important;right:0!important;bottom:0!important;
- width:100%!important;height:79px!important;min-height:79px!important;max-height:79px!important;
- flex:0 0 79px!important;margin:0!important;box-sizing:border-box!important;
- z-index:1000!important;
-}
-@media(max-width:390px){
- body.home-active #app > .home-v2-head{column-gap:6px!important;padding-left:9px!important;padding-right:9px!important}
- body.home-active #app > .home-v2-head .profile-head-photo{
-  width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;flex-basis:43px!important;
- }
-}
-@media(max-height:600px){
- body.home-active #app > .home-v2-body{
-  grid-template-rows:33px 64px 37px minmax(0,1fr)!important;
-  gap:3px!important;padding:3px 6px calc(83px + env(safe-area-inset-bottom,0px))!important;
- }
- body.home-active #app .home-v2-notice{height:33px!important;min-height:33px!important;max-height:33px!important}
- body.home-active #app .home-v2-summary{
-  height:64px!important;min-height:64px!important;max-height:64px!important;
-  grid-template-rows:repeat(2,minmax(30px,1fr))!important;gap:4px!important;
- }
- body.home-active #app .home-v2-total{height:30px!important;min-height:30px!important;max-height:30px!important;padding:2px 7px!important}
- body.home-active #app .home-v2-total-label b{font-size:11px!important}
- body.home-active #app .home-v2-total strong{font-size:16px!important}
- body.home-active #app .home-v2-today,
- body.home-active #app .home-v2-today-card{height:37px!important;min-height:37px!important;max-height:37px!important}
- body.home-active #app .home-v2-today-card{padding:2px 6px!important}
- body.home-active #app .home-v2-today-card small{font-size:10px!important}
- body.home-active #app .home-v2-today-card b{font-size:15px!important}
- body.home-active #app .home-v2-contacts{grid-template-rows:19px 35px 12px minmax(0,1fr)!important}
- body.home-active #app .home-v2-contact-title{height:19px!important;min-height:19px!important}
- body.home-active #app .home-v2-search-row{height:35px!important;min-height:35px!important}
- body.home-active #app .home-v2-contact-caption{height:12px!important;min-height:12px!important}
-}
-</style>
-
 </body>
-
-<style id="mk-home-social-quickball-refresh-overlap-v1">
-/* After refresh, keep Community/Social and Quick Access above the movable Quick Ball so it cannot hide either shortcut. */
-body.home-active #app .float-home-shortcuts{z-index:1220!important}
-body.home-active #app .float-home-shortcuts .float-community-ball,
-body.home-active #app .float-home-shortcuts .float-home-quick-access{position:relative!important;z-index:1221!important}
-body.home-active #app #float-ball{z-index:1210!important}
-</style>
 </html>
-
-<style id="home-refresh-footer-layout-v3">
-/* Corrected Home layout: the bottom nav is a sibling of the scroll body, not inside it. */
-body.home-active #app{
- display:flex!important;flex-direction:column!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
-}
-body.home-active #app .home-v2-head{flex:0 0 auto!important}
-body.home-active #app .bd.home-v2-body{
- display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;box-sizing:border-box!important;
-}
-body.home-active #app .home-v2-notice,
-body.home-active #app .home-v2-summary,
-body.home-active #app .home-v2-today{flex:0 0 auto!important}
-body.home-active #app .home-v2-contacts{
- display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important;
-}
-body.home-active #app .home-v2-contact-rows{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
-body.home-active #app .home-v2-bottom{
- position:relative!important;flex:0 0 auto!important;min-height:76px!important;height:auto!important;max-height:none!important;
- margin:5px 8px calc(9px + env(safe-area-inset-bottom))!important;padding:5px 7px!important;
- box-sizing:border-box!important;overflow:visible!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav{min-height:64px!important;height:64px!important;margin:0!important}
-body.home-active #app .home-v2-bottom .home-v2-nav.transaction{min-height:64px!important;height:64px!important}
-@media(max-height:560px){
- body.home-active #app .bd.home-v2-body{padding:4px 7px 5px!important}
- body.home-active #app .home-v2-notice{min-height:38px!important;height:38px!important}
- body.home-active #app .home-v2-bottom{min-height:60px!important;margin:3px 5px calc(5px + env(safe-area-inset-bottom))!important;padding:2px 5px!important}
- body.home-active #app .home-v2-bottom .home-v2-nav,
- body.home-active #app .home-v2-bottom .home-v2-nav.transaction{min-height:52px!important;height:52px!important}
-}
-</style>
-
-<style id="home-refresh-fixed-bottom-anchor-v4">
-/* Stable anchor: Home navigation is attached to the app viewport, not normal flow. */
-body.home-active #app{position:relative!important;overflow:hidden!important}
-body.home-active #app .home-v2-head{flex:0 0 auto!important}
-body.home-active #app .bd.home-v2-body{
- flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
- overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;
- padding-bottom:calc(92px + env(safe-area-inset-bottom))!important;
-}
-body.home-active #app .home-v2-contacts{min-height:130px!important;flex:1 1 auto!important;overflow:hidden!important}
-body.home-active #app #homeContactRows.home-v2-contact-rows{
- min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
- overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
-}
-body.home-active #app .home-v2-bottom{
- position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:25!important;
- display:flex!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:76px!important;
- margin:0!important;padding:5px 8px calc(7px + env(safe-area-inset-bottom))!important;
- box-sizing:border-box!important;overflow:visible!important;background:#fff!important;
- border-top:1px solid #d6dfeb!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav{height:60px!important;min-height:60px!important;margin:0!important}
-body.home-active #app .home-v2-bottom .home-v2-nav.transaction{height:64px!important;min-height:64px!important}
-body.home-active #app .home-v2-add-contact{bottom:calc(100px + env(safe-area-inset-bottom))!important}
-@media(max-height:560px){
- body.home-active #app .bd.home-v2-body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
- body.home-active #app .home-v2-bottom{min-height:62px!important;padding:2px 5px calc(4px + env(safe-area-inset-bottom))!important}
- body.home-active #app .home-v2-bottom .home-v2-nav,
- body.home-active #app .home-v2-bottom .home-v2-nav.transaction{height:54px!important;min-height:54px!important}
- body.home-active #app .home-v2-add-contact{bottom:calc(82px + env(safe-area-inset-bottom))!important}
-}
-</style>
-<style id="home-nav-fixed-theme-restored-v5">
-/* Keep Home footer at the viewport bottom across refresh; restore original nav colors. */
-body.home-active #app .home-v2-bottom{
- position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:999!important;
- display:flex!important;align-items:center!important;gap:7px!important;
- width:100%!important;height:auto!important;min-height:76px!important;max-height:none!important;
- margin:0!important;padding:8px 12px calc(10px + env(safe-area-inset-bottom))!important;
- box-sizing:border-box!important;overflow:visible!important;
- background:#fff!important;border-top:1px solid #d6dfeb!important;box-shadow:0 -2px 7px #173b6410!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav{height:54px!important;min-height:54px!important;flex:1 1 0!important;border-radius:15px!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;
- font-weight:800!important;color:#fff!important;border:2px solid #fff!important;outline:1px solid currentColor!important;box-shadow:0 2px 5px #102b5020!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav.ledger{background:#1c5fa5!important;color:#fff!important}
-body.home-active #app .home-v2-bottom .home-v2-nav.transaction{flex:1.2 1 0!important;height:64px!important;min-height:64px!important;border-radius:25px!important;background:#119c55!important;color:#fff!important;font-size:14px!important;outline:2px solid #f2cb37!important}
-body.home-active #app .home-v2-bottom .home-v2-nav.cashbox{background:#108c91!important;color:#fff!important}
-body.home-active #app .home-v2-bottom .home-v2-nav svg{width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-body.home-active #app .home-v2-bottom .home-v2-nav.transaction svg{width:25px!important;height:25px!important}
-body.home-active #app .home-v2-bottom .home-v2-nav span{font-size:13px!important;line-height:1.2!important}
-body.home-active #app .home-v2-bottom .home-v2-nav.transaction span{font-size:14px!important}
-body.home-active #app .bd.home-v2-body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
-body.home-active #app .home-v2-add-contact{bottom:calc(110px + env(safe-area-inset-bottom))!important}
-body.home-active #app.dk .home-v2-bottom{background:#17263c!important;border-color:#3a506a!important;box-shadow:0 -2px 7px #0004!important}
-@media(max-height:560px){
- body.home-active #app .home-v2-bottom{min-height:62px!important;padding:3px 5px calc(5px + env(safe-area-inset-bottom))!important}
- body.home-active #app .home-v2-bottom .home-v2-nav,
- body.home-active #app .home-v2-bottom .home-v2-nav.transaction{height:52px!important;min-height:52px!important}
- body.home-active #app .bd.home-v2-body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
- body.home-active #app .home-v2-add-contact{bottom:calc(88px + env(safe-area-inset-bottom))!important}
-}
-</style>
-<style id="home-contact-nav-layout-v6">
-/* V6: reserve space for fixed footer, keep contact actions above it, restore subtle button gradients */
-body.home-active #app .bd.home-v2-body{
- padding-bottom:calc(150px + env(safe-area-inset-bottom))!important;
-}
-body.home-active #app .home-v2-contacts{
- min-height:175px!important; flex:1 1 auto!important; margin-bottom:4px!important;
-}
-body.home-active #app .home-v2-contact-rows{min-height:45px!important}
-body.home-active #app .home-v2-add-contact{
- position:fixed!important; right:17px!important;
- bottom:calc(98px + env(safe-area-inset-bottom))!important;
- z-index:1001!important; width:49px!important;height:49px!important;
- box-shadow:0 3px 12px #0004!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav.ledger{
- background:linear-gradient(145deg,#2875bb 0%,#1c5fa5 100%)!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav.transaction{
- background:linear-gradient(145deg,#22b96b 0%,#119c55 100%)!important;
-}
-body.home-active #app .home-v2-bottom .home-v2-nav.cashbox{
- background:linear-gradient(145deg,#20a4a9 0%,#108c91 100%)!important;
-}
-body.home-active #app.dk .home-v2-bottom .home-v2-nav.ledger{
- background:linear-gradient(145deg,#2875bb 0%,#1c5fa5 100%)!important;
-}
-body.home-active #app.dk .home-v2-bottom .home-v2-nav.transaction{
- background:linear-gradient(145deg,#22b96b 0%,#119c55 100%)!important;
-}
-body.home-active #app.dk .home-v2-bottom .home-v2-nav.cashbox{
- background:linear-gradient(145deg,#20a4a9 0%,#108c91 100%)!important;
-}
-@media(max-height:560px){
- body.home-active #app .bd.home-v2-body{padding-bottom:calc(122px + env(safe-area-inset-bottom))!important}
- body.home-active #app .home-v2-add-contact{bottom:calc(82px + env(safe-area-inset-bottom))!important}
- body.home-active #app .home-v2-contacts{min-height:140px!important}
-}
-</style>
-
-<style id="home-scroll-up-split-screen-v7">
-/* V7: prevent nested contact list scrolling from trapping gestures in split-screen */
-body.home-active #app{
- overflow:hidden!important;
- height:100dvh!important;min-height:0!important;max-height:100dvh!important;
-}
-body.home-active #app .bd.home-v2-body{
- overflow-x:hidden!important;overflow-y:auto!important;
- -webkit-overflow-scrolling:touch!important;
- touch-action:pan-y!important;
- overscroll-behavior-y:auto!important;
- flex:1 1 auto!important;min-height:0!important;
- padding-bottom:calc(160px + env(safe-area-inset-bottom))!important;
-}
-body.home-active #app .home-v2-contacts{
- flex:0 0 auto!important;min-height:175px!important;
- overflow:visible!important;
-}
-body.home-active #app .home-v2-contact-rows{
- overflow:visible!important;max-height:none!important;min-height:0!important;
- touch-action:pan-y!important;
-}
-@media(max-height:560px){
- body.home-active #app .bd.home-v2-body{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
- body.home-active #app .home-v2-contacts{min-height:140px!important}
-}
-</style>
-
-<style id="home-split-disable-pullrefresh-v8">
-/* In split-screen/short viewport, disable pull-to-refresh and keep natural vertical scrolling */
-@media(max-height:600px){
- body.home-active #app .bd.home-v2-body{
-  touch-action:pan-y!important;
-  overscroll-behavior-y:auto!important;
-  overflow-y:auto!important;
- }
- body.home-active #app{
-  overscroll-behavior-y:auto!important;
- }
-}
-</style>
-
-<style id="home-contact-expand-after-resize-v9">
-/* V9: let contact card expand again when returning from split-screen to a tall viewport */
-@media (min-height:601px){
- body.home-active #app .bd.home-v2-body{display:flex!important;flex-direction:column!important;overflow-y:auto!important;min-height:0!important}
- body.home-active #app .home-v2-contacts{flex:1 1 auto!important;min-height:210px!important;max-height:none!important;overflow:visible!important}
- body.home-active #app .home-v2-contact-rows{display:block!important;flex:0 0 auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
-}
-</style>
-
-<style id="home-contact-visible-count-responsive-v10">
-/* V10: keep contact rows sized to viewport so 2/3/5 rows are visible across split/full screen */
-body.home-active #app .home-v2-contact-rows{flex:0 0 auto!important;overflow-y:auto!important;overflow-x:hidden!important;max-height:215px!important;min-height:0!important}
-@media(max-height:430px){body.home-active #app .home-v2-contact-rows{max-height:86px!important}}
-@media(min-height:431px) and (max-height:600px){body.home-active #app .home-v2-contact-rows{max-height:129px!important}}
-@media(min-height:601px){body.home-active #app .home-v2-contact-rows{max-height:215px!important}}
-</style>
-
-<style id="home-contact-list-height-adjust-v11">
-/* V11: allocate enough actual row height for 2, 3 or 5 contacts; scroll overflow only */
-body.home-active #app .home-v2-contacts{flex:0 0 auto!important;min-height:0!important;overflow:hidden!important}
-body.home-active #app #homeContactRows.home-v2-contact-rows{flex:0 0 auto!important;height:auto!important;max-height:250px!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
-@media(max-height:430px){body.home-active #app #homeContactRows.home-v2-contact-rows{max-height:108px!important}}
-@media(min-height:431px) and (max-height:600px){body.home-active #app #homeContactRows.home-v2-contact-rows{max-height:160px!important}}
-@media(min-height:601px){body.home-active #app #homeContactRows.home-v2-contact-rows{max-height:250px!important}}
-</style>
-
-<style id="mk-bottom-bar-edge-fill-override">
-/* Final cascade override: remove legacy outer frame only; preserve the original capsule, gradient border and glow. */
-body.home-active #app .home-v2-bottom, #app .home-v2-bottom{
- position:fixed!important;left:0!important;right:0!important;bottom:0!important;
- width:100%!important;height:80px!important;min-height:80px!important;max-height:80px!important;
- margin:0!important;padding:0!important;box-sizing:border-box!important;
- display:flex!important;align-items:flex-end!important;justify-content:center!important;
- border:0!important;border-radius:0!important;outline:0!important;
- background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;
- pointer-events:none!important;overflow:visible!important;z-index:1000!important
-}
-body.home-active #app .home-v2-bottom::before,body.home-active #app .home-v2-bottom::after,
-#app .home-v2-bottom::before,#app .home-v2-bottom::after{
- content:none!important;display:none!important;border:0!important;outline:0!important;background:none!important;background-image:none!important;box-shadow:none!important
-}
-body.home-active #app .home-v2-bottom .mk-bar,#app .home-v2-bottom .mk-bar{
- flex:1 1 auto!important;width:auto!important;min-width:0!important;
- height:76px!important;min-height:76px!important;max-height:76px!important;
- margin:0 4px 4px!important;padding:3px!important;box-sizing:border-box!important;
- position:relative!important;z-index:1001!important;pointer-events:auto!important
-}
-body.home-active #app .home-v2-bottom .mk-inner,#app .home-v2-bottom .mk-inner{
- width:100%!important;height:100%!important;box-sizing:border-box!important;
- padding:5px 22px 4px!important;align-items:center!important;pointer-events:auto!important
-}
-body.home-active #app .home-v2-bottom .mk-item,#app .home-v2-bottom .mk-item{
- height:100%!important;min-width:0!important;flex:1!important;justify-content:center!important;
- position:relative!important;z-index:1002!important;pointer-events:auto!important
-}
-body.home-active #app .home-v2-bottom svg,body.home-active #app .home-v2-bottom span,#app .home-v2-bottom svg,#app .home-v2-bottom span{pointer-events:none!important}
-body.home-active #app .home-v2-add-contact,#app .home-v2-add-contact{bottom:90px!important}
-body.home-active #app .bd.home-v2-body{padding-bottom:80px!important}
-</style>
-
-<style id="mk-menu-color-grading-system-v1">
-/* Vertical row-by-row grading. Top row darker; rows become lighter downward. Headers and bottom navigation excluded. */
-#app .bd.mk-theme-green{--mk-base:#1a9e4b;--mk-ink:#16452c;--mk-line:#47C777}
-#app .bd.mk-theme-red{--mk-base:#bd123c;--mk-ink:#5e1727;--mk-line:#ff365c}
-#app .bd.mk-theme-purple{--mk-base:#6b45b1;--mk-ink:#35205e;--mk-line:#9b75dc}
-#app .bd.mk-theme-teal{--mk-base:#007e79;--mk-ink:#164e4a;--mk-line:#16bca5}
-#app .bd.mk-theme-gold{--mk-base:#b78b00;--mk-ink:#5b4700;--mk-line:#f2c62e}
-#app .bd.mk-theme-orange{--mk-base:#d35400;--mk-ink:#663000;--mk-line:#ff8a17}
-#app .bd.mk-theme-blue{--mk-base:#0058d5;--mk-ink:#163d76;--mk-line:#3182ff}
-#app .bd.mk-theme-slate{--mk-base:#43566c;--mk-ink:#26384a;--mk-line:#71879f}
-#app .bd.mk-theme-violet{--mk-base:#5200ad;--mk-ink:#3c1363;--mk-line:#8b39f0}
-#app .bd[class*="mk-theme-"] .row,#app .bd[class*="mk-theme-"] .compact-item{border:1px solid color-mix(in srgb,var(--mk-base) 24%,white);border-radius:9px;margin:4px 0;color:var(--mk-ink)}
-#app .bd[class*="mk-theme-"] .row{padding:9px 7px;background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 84%,white),color-mix(in srgb,var(--mk-base) 76%,white))}
-#app .bd[class*="mk-theme-"] .row:nth-child(2),#app .bd[class*="mk-theme-"] .compact-item:nth-child(2){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 72%,white),color-mix(in srgb,var(--mk-base) 66%,white))}
-#app .bd[class*="mk-theme-"] .row:nth-child(3),#app .bd[class*="mk-theme-"] .compact-item:nth-child(3){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 60%,white),color-mix(in srgb,var(--mk-base) 54%,white))}
-#app .bd[class*="mk-theme-"] .row:nth-child(4),#app .bd[class*="mk-theme-"] .compact-item:nth-child(4){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 48%,white),color-mix(in srgb,var(--mk-base) 42%,white))}
-#app .bd[class*="mk-theme-"] .row:nth-child(5),#app .bd[class*="mk-theme-"] .compact-item:nth-child(5){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 36%,white),color-mix(in srgb,var(--mk-base) 30%,white))}
-#app .bd[class*="mk-theme-"] .row:nth-child(n+6),#app .bd[class*="mk-theme-"] .compact-item:nth-child(n+6){background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 24%,white),color-mix(in srgb,var(--mk-base) 18%,white))}
-#app .bd[class*="mk-theme-"] .compact-icon{background:color-mix(in srgb,var(--mk-base) 12%,white)!important;color:var(--mk-ink)}
-#app .bd[class*="mk-theme-"] .compact-name{border-bottom-color:var(--mk-line)}
-#app .bd[class*="mk-theme-"] .add{border:1px dashed var(--mk-line);background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 45%,white),color-mix(in srgb,var(--mk-base) 30%,white));color:var(--mk-ink);font-weight:800}
-#app .bd[class*="mk-theme-"] .tab{border-bottom-color:var(--mk-line);color:var(--mk-ink)}
-#app .bd[class*="mk-theme-"] .tab.on{background:linear-gradient(180deg,color-mix(in srgb,var(--mk-base) 55%,white),color-mix(in srgb,var(--mk-base) 40%,white));border-bottom-color:var(--mk-base)}
-#app.dk .bd[class*="mk-theme-"] .row,#app.dk .bd[class*="mk-theme-"] .compact-item{color:#edf3fb;border-color:color-mix(in srgb,var(--mk-line) 45%,#334353)}
-#app.dk .bd[class*="mk-theme-"] .add{color:#edf3fb}
-</style>
-
-<style id="mk-ball-settings-touch-fix-v1">
-/* Fix touch interception: bring the Ball settings panel and its controls above floating shortcuts. */
-body.home-active #app .float-panel{position:fixed!important;z-index:15000!important;pointer-events:auto!important;isolation:isolate!important}
-body.home-active #app .float-panel button,body.home-active #app .float-panel input{pointer-events:auto!important;position:relative!important;z-index:15001!important;touch-action:manipulation!important}
-body.home-active #app .float-panel input[type=range]{touch-action:pan-x!important;min-height:28px!important}
-body.home-active #app .float-swatches button{min-width:32px!important;min-height:32px!important}
-</style><style id="mk-home-shortcuts-outside-float-root-v2">body.home-active #app .float-home-shortcuts{position:absolute!important;right:17px!important;bottom:93px!important;z-index:12220!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;pointer-events:none!important}body.home-active #app .float-home-shortcuts .float-community-ball,body.home-active #app .float-home-shortcuts .float-home-quick-access{position:relative!important;z-index:12221!important;pointer-events:auto!important}</style>
-<style id="mk-float-settings-shortcuts-fix-v4">#app .float-home-shortcuts{display:none!important;visibility:hidden!important}body.home-active #app .float-home-shortcuts{display:flex!important;visibility:visible!important;z-index:1201!important}body.home-active #app .float-panel{z-index:15000!important;pointer-events:auto!important}body.home-active #app .float-panel .float-swatches button,body.home-active #app .float-panel input[type=range]{pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:15001!important}body.home-active #app .float-panel input[type=range]{touch-action:pan-x!important}</style>
-
-<style id="mk-final-quickball-notification-fix-v1">
-/* Quick Ball settings: override older forced-purple/opaque rules */
-body.home-active #app #float-ball.float-ball{
- background:var(--float-bg,#185FA5)!important;
- border-color:var(--float-ring,#185FA5)!important;
- opacity:var(--float-opacity,1)!important;
-}
-/* Home-only shortcuts: anchor to viewport so refresh/scroll cannot move them */
-#app .float-home-shortcuts{display:none!important;visibility:hidden!important}
-body.home-active #app .float-home-shortcuts{
- position:fixed!important;right:17px!important;bottom:93px!important;
- display:flex!important;visibility:visible!important;z-index:12220!important;
- flex-direction:column!important;align-items:center!important;gap:8px!important;
- pointer-events:none!important;
-}
-body.home-active #app .float-home-shortcuts .float-community-ball,
-body.home-active #app .float-home-shortcuts .float-home-quick-access{
- position:relative!important;z-index:12221!important;pointer-events:auto!important;
-}
-/* Notification stays normal by default; red alert is only for unread state */
-body.home-active #app .home-notification-button::after{display:none!important;content:none!important}
-body.home-active #app .home-notification-button.unread::after{
- display:block!important;content:""!important;position:absolute!important;right:1px!important;top:1px!important;
- width:8px!important;height:8px!important;border-radius:50%!important;background:#ff2638!important;
- box-shadow:0 0 4px #ff2638,0 0 9px #ff2638!important;animation:mk-notify-pulse 1.15s ease-in-out infinite!important;
-}
-</style>
-<style id="mk-quickball-settings-all-screens-v1">
-/* Apply the user's saved Quick Ball color and opacity on every app screen, not only Home. */
-#app #float-ball.float-ball{
- background:var(--float-bg,#185FA5)!important;
- border-color:var(--float-ring,#185FA5)!important;
- opacity:var(--float-opacity,1)!important;
-}
-</style>
-
-<style id="home-contact-search-gold-border-v1">
-/* Home-only: apply the compact contact search styling with a gold outer border. */
-body.home-active #app .home-v2-search{border:2px solid #d8ad3d!important;box-shadow:0 0 0 1px #d8ad3d22!important;}
-body.home-active #app.dk .home-v2-search{border-color:#d8ad3d!important;}
-</style>
-
-<style id="home-contact-add-square-gold-v2">
-/* Home search Add Contact: match the rounded-square icon used in contact search elsewhere. */
-body.home-active #app .home-v2-contact-add{
- width:39px!important;height:39px!important;flex:0 0 39px!important;
- border-radius:11px!important;border:2px solid #d8ad3d!important;
- background:linear-gradient(145deg,#2875bb,#6230aa)!important;
- color:#fff!important;box-shadow:inset 0 0 0 1px #ffffff44,0 2px 5px #0002!important;
- outline:0!important;
-}
-body.home-active #app .home-v2-contact-add svg{width:22px!important;height:22px!important;stroke:currentColor!important;fill:none!important}
-body.home-active #app.dk .home-v2-contact-add{border-color:#d8ad3d!important;background:linear-gradient(145deg,#2875bb,#6230aa)!important;color:#fff!important}
-</style>
-
-<style id="home-search-add-contact-layout-correction-v1">body.home-active #app .home-v2-search-row{display:flex!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important}body.home-active #app .home-v2-search-row .home-v2-search{flex:1 1 auto!important;width:auto!important;min-width:0!important}body.home-active #app .home-v2-search-row .home-v2-contact-add{width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;margin:0!important;border-radius:11px!important;border:2px solid #d8ad3d!important;background:linear-gradient(145deg,#2875bb,#6230aa)!important;outline:0!important;box-shadow:inset 0 0 0 1px #ffffff44,0 2px 5px #0002!important}body.home-active #app .home-v2-search-row .home-v2-contact-add svg{width:25px!important;height:25px!important;stroke:currentColor!important}</style>
-
-<style id="mk-unified-contact-search-style-v1">
-/* Consistent contact-search field and add-contact control across screens */
-.contact-search-row{display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important}
-.contact-search-row:before{content:"⌕";display:flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;font-size:23px;line-height:1;color:#5145a8!important}
-.contact-search-row input{flex:1 1 auto!important;width:0!important;min-width:0!important;height:40px!important;min-height:40px!important;box-sizing:border-box!important;border:2px solid #d8ad3d!important;border-radius:11px!important;background:#eaf2fc!important;color:#26394e!important;padding:0 10px!important;outline:none!important;box-shadow:inset 0 1px 2px #00000008!important;font-size:13px!important}
-.contact-search-row input::placeholder{color:#64748b!important;opacity:1!important}
-.contact-search-row .contact-search-add{width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;border-radius:11px!important;border:2px solid #d8ad3d!important;background:linear-gradient(145deg,#2875bb,#6230aa)!important;color:#fff!important;padding:7px!important;display:grid!important;place-items:center!important;box-shadow:inset 0 0 0 1px #ffffff44,0 2px 5px #0002!important}
-.contact-search-row .contact-search-add svg{width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-body.home-active #app .home-v2-search{height:40px!important;min-height:40px!important;border-radius:11px!important;background:#eaf2fc!important;border:2px solid #d8ad3d!important}
-body.home-active #app .home-v2-search>span{color:#5145a8!important}
-body.home-active #app .home-v2-search-row .home-v2-contact-add{border-radius:11px!important;border:2px solid #d8ad3d!important}
-#app.dk .contact-search-row input{background:#263e59!important;color:#fff!important}
-#app.dk .contact-search-row input::placeholder{color:#cbd5e1!important}
-body.home-active #app .home-v2-search-row .home-v2-phonebook-import{
- width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- border:2px solid #d8ad3d!important;border-radius:11px!important;
- background:linear-gradient(145deg,#2875bb,#6230aa)!important;color:#fff!important;
- box-shadow:inset 0 0 0 1px #ffffff44,0 2px 5px #0002!important;padding:6px!important;
-}
-body.home-active #app .home-v2-search-row .home-v2-phonebook-import svg{width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-body.home-active #app .home-v2-search-row .home-v2-contact-add{flex:0 0 42px!important}
-</style>
-
-<style id="mk-home-contact-viewport-and-order-fix-v1">
-/* Keep the contact card fully above the fixed bottom menu; scroll the rows inside the card. */
-body.home-active #app .bd.home-v2-body{
- display:flex!important;flex-direction:column!important;flex:1 1 0!important;
- min-height:0!important;height:auto!important;max-height:none!important;
- overflow:hidden!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;
-}
-body.home-active #app .home-v2-notice,
-body.home-active #app .home-v2-summary,
-body.home-active #app .home-v2-today{flex:0 0 auto!important}
-body.home-active #app .home-v2-contacts{
- display:flex!important;flex-direction:column!important;flex:1 1 0!important;
- min-height:0!important;height:auto!important;max-height:none!important;
- overflow:hidden!important;margin-bottom:0!important;
-}
-body.home-active #app .home-v2-contact-title,
-body.home-active #app .home-v2-search-row,
-body.home-active #app .home-v2-contact-caption{flex:0 0 auto!important}
-body.home-active #app #homeContactRows.home-v2-contact-rows{
- display:block!important;flex:1 1 0!important;height:0!important;
- min-height:0!important;max-height:none!important;
- overflow-y:auto!important;overflow-x:hidden!important;
- overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
-}
-</style>
-
-
-<style id="mk-home-contact-grid-final-v2">
-/* V2: remove conflicting legacy flex sizing. The four home sections now occupy a bounded grid;
-   contact rows use the remaining viewport space above the fixed navigation. */
-body.home-active #app .bd.home-v2-body{
- display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:44px 84px 48px minmax(0,1fr)!important;
- align-content:stretch!important;
- align-items:stretch!important;
- gap:5px!important;
- min-height:0!important;height:auto!important;max-height:none!important;
- flex:1 1 0!important;
- overflow:hidden!important;
- padding:5px 8px calc(86px + env(safe-area-inset-bottom))!important;
- box-sizing:border-box!important;
-}
-body.home-active #app .home-v2-notice{
- grid-row:1!important;height:44px!important;min-height:44px!important;max-height:44px!important;
-}
-body.home-active #app .home-v2-summary{
- grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:4px!important;
- min-height:0!important;height:84px!important;max-height:84px!important;
-}
-body.home-active #app .home-v2-total{
- min-height:0!important;height:40px!important;padding:4px 10px!important;border-radius:12px!important;
-}
-body.home-active #app .home-v2-total-icon{width:25px!important;height:25px!important}
-body.home-active #app .home-v2-total-label{gap:0!important}
-body.home-active #app .home-v2-total-label b{font-size:13px!important}
-body.home-active #app .home-v2-total-label small{font-size:9px!important}
-body.home-active #app .home-v2-total strong{font-size:18px!important}
-body.home-active #app .home-v2-today{
- grid-row:3!important;min-height:0!important;height:48px!important;max-height:48px!important;
- gap:6px!important;
-}
-body.home-active #app .home-v2-today-card{
- min-height:0!important;height:48px!important;padding:4px 7px!important;border-radius:11px!important;
-}
-body.home-active #app .home-v2-chart-icon{width:23px!important;height:23px!important}
-body.home-active #app .home-v2-today-card small{font-size:10px!important}
-body.home-active #app .home-v2-today-card b{font-size:15px!important}
-body.home-active #app .home-v2-contacts{
- grid-row:4!important;display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:auto 42px auto minmax(0,1fr)!important;
- gap:2px!important;min-height:0!important;height:auto!important;max-height:none!important;
- flex:none!important;overflow:hidden!important;margin:0!important;padding:5px 7px 4px!important;
-}
-body.home-active #app .home-v2-contact-title{margin:0!important;min-height:21px!important}
-body.home-active #app .home-v2-contact-title b{font-size:13px!important}
-body.home-active #app .home-v2-search-row{min-height:42px!important;height:42px!important}
-body.home-active #app .home-v2-contact-caption{margin:0!important;line-height:13px!important;font-size:9px!important}
-body.home-active #app #homeContactRows.home-v2-contact-rows{
- display:block!important;min-height:0!important;height:auto!important;max-height:none!important;
- flex:none!important;overflow-y:auto!important;overflow-x:hidden!important;
- overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
-}
-body.home-active #app #homeContactRows.home-v2-contact-rows .row{
- min-height:34px!important;padding:2px 2px!important;
-}
-body.home-active #app #homeContactRows.home-v2-contact-rows [role=button]{
- min-height:34px!important;padding:2px 2px!important;
-}
-@media(max-height:700px){
- body.home-active #app .bd.home-v2-body{
-  grid-template-rows:38px 76px 44px minmax(0,1fr)!important;
-  gap:4px!important;padding:4px 7px calc(84px + env(safe-area-inset-bottom))!important;
- }
- body.home-active #app .home-v2-notice{height:38px!important;min-height:38px!important;max-height:38px!important}
- body.home-active #app .home-v2-summary{height:76px!important;max-height:76px!important}
- body.home-active #app .home-v2-total{height:36px!important;padding:3px 8px!important}
- body.home-active #app .home-v2-today,
- body.home-active #app .home-v2-today-card{height:44px!important;max-height:44px!important}
- body.home-active #app .home-v2-contacts{padding:4px 6px 3px!important}
- body.home-active #app .home-v2-contacts{grid-template-rows:auto 40px auto minmax(0,1fr)!important}
- body.home-active #app .home-v2-search-row{height:40px!important;min-height:40px!important}
-}
-@media(max-height:560px){
- body.home-active #app .bd.home-v2-body{
-  grid-template-rows:34px 68px 40px minmax(0,1fr)!important;
-  gap:3px!important;padding:3px 6px calc(78px + env(safe-area-inset-bottom))!important;
- }
- body.home-active #app .home-v2-notice{height:34px!important;min-height:34px!important;max-height:34px!important}
- body.home-active #app .home-v2-summary{height:68px!important;max-height:68px!important}
- body.home-active #app .home-v2-total{height:32px!important;padding:2px 7px!important}
- body.home-active #app .home-v2-today,
- body.home-active #app .home-v2-today-card{height:40px!important;max-height:40px!important}
- body.home-active #app .home-v2-contacts{grid-template-rows:auto 38px auto minmax(0,1fr)!important}
- body.home-active #app .home-v2-search-row{height:38px!important;min-height:38px!important}
-}
-</style>
-
-
-<style id="mk-home-contact-stable-viewport-v3">
-/* Stable Android viewport: avoid the 100dvh expansion that shifts the home panel after refresh. */
-body.home-active,
-body.home-active #app{
- height:100vh!important;
- min-height:100vh!important;
- max-height:100vh!important;
- overflow:hidden!important;
-}
-body.home-active #app{
- display:flex!important;
- flex-direction:column!important;
- flex:0 0 100vh!important;
- position:relative!important;
- box-sizing:border-box!important;
-}
-body.home-active #app > .home-v2-head{flex:0 0 auto!important;min-height:0!important}
-body.home-active #app > .home-v2-body{
- display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:36px 68px 40px minmax(0,1fr)!important;
- flex:1 1 0!important;
- height:0!important;
- min-height:0!important;
- max-height:none!important;
- align-content:stretch!important;
- align-items:stretch!important;
- gap:4px!important;
- padding:4px 7px calc(88px + env(safe-area-inset-bottom,0px))!important;
- margin:0!important;
- overflow:hidden!important;
- box-sizing:border-box!important;
-}
-body.home-active #app .home-v2-notice{
- grid-row:1!important;
- height:36px!important;min-height:36px!important;max-height:36px!important;
-}
-body.home-active #app .home-v2-summary{
- grid-row:2!important;
- display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:repeat(2,minmax(0,1fr))!important;
- gap:3px!important;
- height:68px!important;min-height:0!important;max-height:68px!important;
-}
-body.home-active #app .home-v2-total{
- height:32px!important;min-height:32px!important;max-height:32px!important;
- padding:2px 8px!important;border-radius:10px!important;
-}
-body.home-active #app .home-v2-total-icon{width:22px!important;height:22px!important}
-body.home-active #app .home-v2-total-label{gap:0!important}
-body.home-active #app .home-v2-total-label b{font-size:12px!important}
-body.home-active #app .home-v2-total-label small{font-size:8px!important}
-body.home-active #app .home-v2-total strong{font-size:16px!important}
-body.home-active #app .home-v2-today{
- grid-row:3!important;
- height:40px!important;min-height:40px!important;max-height:40px!important;
- gap:5px!important;
-}
-body.home-active #app .home-v2-today-card{
- height:40px!important;min-height:40px!important;max-height:40px!important;
- padding:3px 6px!important;border-radius:9px!important;
-}
-body.home-active #app .home-v2-chart-icon{width:21px!important;height:21px!important}
-body.home-active #app .home-v2-today-card small{font-size:9px!important}
-body.home-active #app .home-v2-today-card b{font-size:14px!important}
-body.home-active #app .home-v2-contacts{
- grid-row:4!important;
- display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:21px 38px 13px minmax(0,1fr)!important;
- gap:2px!important;
- min-width:0!important;min-height:0!important;
- height:auto!important;max-height:none!important;
- flex:none!important;
- overflow:hidden!important;
- margin:0!important;padding:4px 6px 3px!important;
- box-sizing:border-box!important;
-}
-body.home-active #app .home-v2-contact-title{
- display:flex!important;align-items:center!important;
- min-height:21px!important;height:21px!important;
- margin:0!important;
-}
-body.home-active #app .home-v2-contact-title b{font-size:12px!important}
-body.home-active #app .home-v2-search-row{
- display:flex!important;align-items:center!important;
- min-height:38px!important;height:38px!important;max-height:38px!important;
- margin:0!important;
-}
-body.home-active #app .home-v2-search{height:34px!important;min-height:34px!important}
-body.home-active #app .home-v2-search input{height:30px!important;min-height:30px!important;padding-top:3px!important;padding-bottom:3px!important}
-body.home-active #app .home-v2-contact-add{width:34px!important;height:34px!important;min-height:34px!important}
-body.home-active #app .home-v2-contact-caption{
- min-height:13px!important;height:13px!important;
- margin:0!important;line-height:13px!important;font-size:9px!important;
-}
-body.home-active #app #homeContactRows.home-v2-contact-rows{
- display:block!important;
- width:100%!important;height:100%!important;
- min-height:0!important;max-height:none!important;
- flex:none!important;
- overflow-x:hidden!important;overflow-y:auto!important;
- overscroll-behavior-y:contain!important;
- -webkit-overflow-scrolling:touch!important;
- touch-action:pan-y!important;
- padding:0 2px 8px!important;
- scroll-padding-bottom:8px!important;
- box-sizing:border-box!important;
-}
-body.home-active #app #homeContactRows.home-v2-contact-rows [role="button"]{
- min-height:34px!important;
- padding:3px 3px!important;
-}
-body.home-active #app > .home-v2-bottom{
- position:fixed!important;left:0!important;right:0!important;bottom:0!important;
- width:100%!important;height:80px!important;min-height:80px!important;max-height:80px!important;
- flex:none!important;margin:0!important;padding:0!important;
- z-index:1000!important;box-sizing:border-box!important;
-}
-@supports (height:100svh){
- body.home-active,
- body.home-active #app{
-  height:100svh!important;
-  min-height:100svh!important;
-  max-height:100svh!important;
- }
- body.home-active #app{flex-basis:100svh!important}
-}
-@media(max-height:600px){
- body.home-active #app > .home-v2-body{
-  grid-template-rows:32px 62px 36px minmax(0,1fr)!important;
-  gap:3px!important;
-  padding:3px 6px calc(84px + env(safe-area-inset-bottom,0px))!important;
- }
- body.home-active #app .home-v2-notice{height:32px!important;min-height:32px!important;max-height:32px!important}
- body.home-active #app .home-v2-summary{height:62px!important;max-height:62px!important}
- body.home-active #app .home-v2-total{height:29px!important;min-height:29px!important;max-height:29px!important}
- body.home-active #app .home-v2-today,
- body.home-active #app .home-v2-today-card{height:36px!important;min-height:36px!important;max-height:36px!important}
- body.home-active #app .home-v2-contacts{grid-template-rows:19px 35px 12px minmax(0,1fr)!important}
- body.home-active #app .home-v2-contact-title{height:19px!important;min-height:19px!important}
- body.home-active #app .home-v2-search-row{height:35px!important;min-height:35px!important}
- body.home-active #app .home-v2-contact-caption{height:12px!important;min-height:12px!important}
-}
-</style>
-
-<style id="mk-final-ledger-date-contrast-audit">
-/* White text is set in the generated ledger-card markup itself as well as here. */
-#app .ledger-summary .k,
-#app .ledger-summary .k *,
-#app .ledger-summary .k b{
- color:#fff!important;
- -webkit-text-fill-color:#fff!important;
- opacity:1!important;
-}
-/* Restore the approved compact header: clock left, date right, one single row. */
-body.home-active #app .home-v2-head .profile-clock{
- grid-column:1/3!important;grid-row:1!important;display:block!important;
- min-width:0!important;width:auto!important;max-width:100%!important;flex:none!important;
-}
-body.home-active #app .home-v2-head .home-time-line{
- display:flex!important;flex-direction:row!important;align-items:center!important;
- flex-wrap:nowrap!important;gap:5px!important;
- min-width:0!important;width:100%!important;max-width:100%!important;
- white-space:nowrap!important;overflow:hidden!important;
-}
-body.home-active #app .home-v2-head .home-clock-icon{
- width:17px!important;height:17px!important;flex:0 0 17px!important;
-}
-body.home-active #app .home-v2-head .profile-clock b{
- font-size:21px!important;line-height:1.2!important;flex:0 0 auto!important;
-}
-body.home-active #app .home-v2-head .home-date-divider{
- display:block!important;width:1px!important;height:16px!important;
- flex:0 0 1px!important;margin:0 1px!important;
-}
-body.home-active #app .home-v2-head .home-date-icon{
- display:block!important;width:14px!important;height:14px!important;
- flex:0 0 14px!important;
-}
-body.home-active #app .home-v2-head #profileClockDate{
- display:inline-block!important;flex:0 1 auto!important;
- width:auto!important;min-width:0!important;max-width:100%!important;
- margin:0!important;padding:0!important;
- font-size:9px!important;line-height:1.15!important;font-weight:700!important;
- color:#fff!important;-webkit-text-fill-color:#fff!important;
- white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
-}
-</style>
-
