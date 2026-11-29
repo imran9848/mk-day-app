@@ -1,9 +1,11 @@
-# mkc-v91 (on top of v90, GitHub main = mkc-v89)
-Upload index.html and sw.js to main, then reload the app twice.
+# mkc-v92 (on top of v91 and v90; GitHub main = mkc-v89)
+Upload index.html and sw.js to main, then reload the app twice. This file contains everything from v90, v91 and v92.
 
-- আয় form: the separate "আয়ের ধরন" (সাধারণ/ব্যবসা) box is gone.
-- Box 1 = আয়ের উৎস, ব্যবসা listed first, সাধারণ and the rest below. Box 2 = ধরন of that উৎস (expense form keeps "পণ্য"). Box 3 (পণ্য / ব্র্যান্ড) appears only for ব্যবসা.
-- The hidden transaction kind is now set from the উৎস (ব্যবসা -> ব্যবসা, else সাধারণ), so saving works without the old box and business stock/sales keep working.
-- ★ next to each item in the list popup = default (source and ধরন). Form opens with the default selected. Tap ★ again to clear.
-- v90 features unchanged (contact edit/delete, monthly report, hide/unhide, colours).
-Tests: 17 new + 28 earlier checks passed (jsdom).
+v92:
+- ব্যবসা form: top row = আয়ের উৎস | ধরন | পণ্য বাছো (new box, only for ব্যবসা).
+- পণ্য বাছো popup: default product list for the chosen ব্যবসার ধরন (9 to 20 products per type, from the existing ব্যবসার বিস্তারিত lists, "অন্যান্য" left out), plus products already in the central list, search, tick, "＋ যোগ" for a new name.
+- Only ticked products show as rows (no more চাল/ডিম under every type). Switching ধরন clears the ticks.
+- Rows: কেজি / গ্রাম / টাকা tags (লিটার / মিলি / টাকা for liquids, পিস / টাকা for pieces) instead of একক; tap a tag and type inside the row.
+- Existing product with the same name is reused; if its unit is একক, stock 0 and no sales/purchases, the unit is set from the name (কেজি/লিটার/পিস).
+- New products get price 0 and stock 0 (selling needs stock first, as before).
+Tests: 19 + 17 + 28 jsdom checks passed.
