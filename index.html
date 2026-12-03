@@ -219,7 +219,7 @@ body.home-active #app{background:#e7eef8}
 .home-menu-button{width:42px;height:42px;flex:none;border:1px solid #ffffffa8;border-radius:50%;background:#ffffff20;color:#fff;display:grid;place-items:center}
 .home-menu-button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .home-v2-body{background:#e7eef8;padding:10px 12px 12px!important;touch-action:pan-y!important}
-.home-v2-notice{border-radius:12px;box-shadow:0 2px 7px #163b661b}
+.home-v2-notice{border-radius:12px;box-shadow:0 2px 7px #163b661b}.home-v2-notice>img{object-fit:fill!important}
 .home-v2-notice .home-notice-manage{width:29px;height:29px;right:5px;top:5px}
 .home-v2-summary{flex-direction:column}
 .home-v2-total{border:0;border-radius:17px;padding:8px 13px;text-align:left;color:#fff;box-shadow:0 3px 6px #102b5026}
@@ -1598,7 +1598,7 @@ return['','#185FA5',`<div class="hd profile-home-head home-v2-head">
 <button type="button" class="home-notification-button" onclick="toast('নোটিফিকেশন শীঘ্রই আসছে')" aria-label="নোটিফিকেশন"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button type="button" class="home-menu-button" onclick="go('menu')" aria-label="Grid মেনু খুলুন"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"></rect><rect x="14" y="3" width="7" height="7" rx="1.4"></rect><rect x="3" y="14" width="7" height="7" rx="1.4"></rect><rect x="14" y="14" width="7" height="7" rx="1.4"></rect></svg></button>
 </div>
 <div class="bd nos home-v2-body"><div id="pull-refresh-indicator" aria-live="polite"><span class="pull-icon">↻</span><span class="pull-text">রিফ্রেশ করতে টানুন</span></div>
-<div class="home-notice home-v2-notice" role="status" aria-label="${notice}"><img id="homeNoticeImage" src="banner-warning.svg" alt="${notice}"><button class="home-notice-manage" type="button" onclick="manageHomeAds()" aria-label="বিজ্ঞাপনের ছবি যোগ বা পরিবর্তন করুন">＋</button><span class="home-notice-dots" id="homeNoticeDots"><i class="on"></i></span></div>
+<div class="home-notice home-v2-notice" role="status" aria-label="${notice}"><img id="homeNoticeImage" src="banner-welcome.svg" alt="এম কে ডে-তে স্বাগতম! সহজে রাখুন প্রতিদিনের হিসাব"><button class="home-notice-manage" type="button" onclick="manageHomeAds()" aria-label="বিজ্ঞাপনের ছবি যোগ বা পরিবর্তন করুন">＋</button><span class="home-notice-dots" id="homeNoticeDots"><i class="on"></i></span></div>
 <div class="home-v2-summary">
 <button class="home-v2-total receive" onclick="go('pl','L')"><span class="home-v2-total-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span><span class="home-v2-total-label"><b>মোট পাবো</b><small>ধার / বাকি</small></span><strong>${tk(receive)}</strong></button>
 <button class="home-v2-total payable" onclick="go('pl','B')"><span class="home-v2-total-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M8 17h9V8"></path></svg></span><span class="home-v2-total-label"><b>মোট দেবো</b><small>ধার / লোন</small></span><strong>${tk(pay)}</strong></button>
