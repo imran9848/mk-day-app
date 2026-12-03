@@ -18,7 +18,7 @@
  <path d="M117 66 L140 76 L135 87 L112 77Z" fill="#ffcb35" stroke="#fff" stroke-width="2"/>
 </g>
 <g font-family="Noto Sans Bengali, sans-serif" text-anchor="middle" filter="url(#shadow)">
- <text x="795" y="48" font-size="43" font-weight="900" fill="#ffe33b" stroke="#5b2c00" stroke-width="1.2" paint-order="stroke">এম কে ডে-তে স্বাগতম!</text>
- <text x="795" y="83" font-size="29" font-weight="800" fill="#ffffff">সহজে রাখুন প্রতিদিনের হিসাব</text>
+ <text x="795" y="52" font-size="54" font-weight="900" fill="#ffe33b" stroke="#4a2100" stroke-width="1.9" paint-order="stroke">এম কে ডে-তে স্বাগতম!</text>
+ <text x="795" y="94" font-size="36" font-weight="900" fill="#ffffff" stroke="#24104f" stroke-width=".7" paint-order="stroke">সহজে রাখুন প্রতিদিনের হিসাব</text>
 </g>
 </svg>
