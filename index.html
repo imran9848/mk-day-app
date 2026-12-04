@@ -2374,7 +2374,7 @@ function saveLoanTransaction(t){
   if(principal>loanOutstanding(l))return toast('পরিশোধের আসল টাকা বকেয়ার চেয়ে বেশি');
   if(interest>loanInterestOutstanding(l))return toast('সুদের টাকা বকেয়া সুদের চেয়ে বেশি');
   if(count>0&&l.installments>0&&count>l.installments-l.paidInstallments)return toast('কিস্তির সংখ্যা বাকি কিস্তির চেয়ে বেশি');
-  l.paidPrincipal=(+l.paidPrincipal||0)+principal;l.paidInterest=(+l.paidInterest||0)+interest;l.paidInstallments=(+l.paidInstallments||0)+(count||((principal||interest)?1:0));l.status=loanTotalOutstanding(l)<=0?'closed':'open';
+  l.paidPrincipal=(+l.paidPrincipal||0)+principal;l.paidInterest=(+l.paidInterest||0)+interest;l.paidInstallments=(+l.paidInstallments||0)+(count||(l.installments>0&&l.paidInstallments<l.installments?1:0));l.status=loanTotalOutstanding(l)<=0?'closed':'open';
   const rid=Date.now();if(principal)D.tx.push({id:rid,t:'e',c:'ধার / লোন',s:'আসল পরিশোধ',m:principal,n:'পরিশোধ: '+l.name,loanFlow:'principal_repay',loanId:id,cr:false,pd:0,d:dd});
   if(interest)D.tx.push({id:rid+1,t:'e',c:'সুদ',s:'সুদ পরিশোধ',m:interest,n:'লোন: '+l.name,loanInterest:true,loanId:id,cr:false,pd:0,d:dd});
   if(loanTotalOutstanding(l)<=0)l.status='closed';
