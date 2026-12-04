@@ -2545,7 +2545,7 @@ function homeContactFocus(){const cap=document.querySelector('.home-v2-contact-c
 function homeContactRows(q){
  const z=(q||'').trim().toLocaleLowerCase(),L=ensureContacts(),last={},viewed=D.homeContactViewed||{};
  (D.tx||[]).forEach(x=>{const id=x.contactId!=null?x.contactId:x.sp;if(id!=null)last[id]=Math.max(last[id]||0,+x.d||0)});
- const A=L.filter(p=>!z||((p.n||'')+' '+(p.ph||'')).toLocaleLowerCase().includes(z)).sort((a,b)=>{const at=+a.createdAt||(+a.id||0),bt=+b.createdAt||(+b.id||0),av=Math.max(+viewed[String(a.id)]||0,+last[a.id]||0,at),bv=Math.max(+viewed[String(b.id)]||0,+last[b.id]||0,bt);return bv-av||bt-at||String(a.n||'').localeCompare(String(b.n||''),'bn')});
+ const A=L.filter(p=>!z||((p.nickname||'')+' '+(p.n||'')+' '+(p.ph||'')).toLocaleLowerCase().includes(z)).sort((a,b)=>{const at=+a.createdAt||(+a.id||0),bt=+b.createdAt||(+b.id||0),av=Math.max(+viewed[String(a.id)]||0,+last[a.id]||0,at),bv=Math.max(+viewed[String(b.id)]||0,+last[b.id]||0,bt);return bv-av||bt-at||String(a.n||'').localeCompare(String(b.n||''),'bn')});
  return A.map((p,i)=>'<div role="button" tabindex="0" aria-label="'+htmlEsc(p.nickname||p.n)+'-এর হিসাব খুলুন" onclick="homeMarkViewed('+p.id+');selP='+p.id+';go(&quot;contact&quot;,'+p.id+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();homeMarkViewed('+p.id+');selP='+p.id+';go(&quot;contact&quot;,'+p.id+')}" style="display:flex;align-items:center;gap:9px;padding:10px 4px;border-bottom:1px solid #edf0f2;cursor:pointer"><span style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:'+CL[i%8]+'22;color:'+CL[i%8]+';display:flex;align-items:center;justify-content:center;font-weight:800">'+htmlEsc((p.nickname||p.n||'?')[0])+'</span><span class="mkq-contact-text" style="min-width:0;flex:1"><b class="mkq-contact-nick">'+htmlEsc(p.nickname||p.n||'')+'</b>'+(p.nickname?'<small class="mkq-contact-original">'+htmlEsc(p.n||'')+'</small>':'')+'</span><span class="mkq-contact-right">'+mkqAmt(p.id)+'<small class="mkq-contact-date">'+(last[p.id]?'সর্বশেষ '+htmlEsc(dt(last[p.id])):'লেনদেন নেই')+'</small></span><span aria-hidden="true" style="color:#185FA5;font-size:20px;padding:0 5px">›</span></div>').join('')||'<p style="padding:12px;color:#777;text-align:center">কোনো কন্টাক্ট পাওয়া যায়নি। নতুন কন্টাক্ট যোগ করুন।</p>'
 }
 
@@ -2611,7 +2611,7 @@ function contactRows(q){
  var L=ensureContacts().map((p,i)=>({p:p,i:i,s:cSums(p)})).filter(o=>(!z||((o.p.nickname||'')+' '+(o.p.n||'')+' '+(o.p.ph||'')).toLocaleLowerCase().includes(z))&&(contactF==='all'||(contactF==='pay'&&o.s.pay>0)||(contactF==='rec'&&o.s.rec>0)||(contactF==='nonum'&&!has(o.p))));
  L.sort((x,y)=>Math.max(y.s.pay,y.s.rec)-Math.max(x.s.pay,x.s.rec));
  return L.map(o=>{var p=o.p,net=o.s.rec-o.s.pay,c=CL[o.i%8];
-  var txs=cTx(p.id),latest=txs.length?(+txs[0].d||0):0;return '<div class="lp-row" onclick="go(\'contact\','+p.id+')"><span class="lp-av" style="background:'+c+'33;color:'+c+'">'+htmlEsc((p.nickname||p.n||'?')[0])+'</span><span class="lp-nm">'+(p.nickname?'<b class="lp-nick">'+htmlEsc(p.nickname)+'</b><small class="lp-original">'+htmlEsc(p.n)+'</small>':'<b>'+htmlEsc(p.n)+'</b>')+'<small class="lp-phone">'+htmlEsc(has(p)?p.ph:'নম্বর নেই')+'</small></span>'+
+  var txs=cTx(p.id),latest=txs.length?(+txs[0].d||0):0;return '<div class="lp-row" onclick="go(\'contact\','+p.id+')"><span class="lp-av" style="background:'+c+'33;color:'+c+'">'+htmlEsc((p.nickname||p.n||'?')[0])+'</span><span class="lp-nm">'+(p.nickname?'<b class="lp-nick">'+htmlEsc(p.nickname)+'</b><small class="lp-original">'+htmlEsc(p.n)+'</small>':'<b>'+htmlEsc(p.n)+'</b>')+'</span>'+
   (net<0?'<span class="lp-am"><b class="xr">'+tk(-net)+'</b><small class="xr">দেবো</small><small class="lp-last-date">'+(latest?'সর্বশেষ '+htmlEsc(dt(latest)):'লেনদেন নেই')+'</small></span>':net>0?'<span class="lp-am"><b class="xg">'+tk(net)+'</b><small class="xg">পাবো</small><small class="lp-last-date">'+(latest?'সর্বশেষ '+htmlEsc(dt(latest)):'লেনদেন নেই')+'</small></span>':'<span class="lp-am"><small style="color:#888780">বাকি নেই</small><small class="lp-last-date">'+(latest?'সর্বশেষ '+htmlEsc(dt(latest)):'লেনদেন নেই')+'</small></span>')+
   (has(p)?'<a class="lp-call" href="tel:'+htmlEsc(p.ph)+'" onclick="event.stopPropagation()" aria-label="কল">'+LP_PH+'</a>':'')+'</div>'}).join('')||'<p style="padding:14px;color:#777">কোনো কন্টাক্ট পাওয়া যায়নি।</p>'}
 
@@ -2659,12 +2659,12 @@ document.body.appendChild(o);document.getElementById('mkBanDone').onclick=functi
 
 /* MK contact nickname UI v1 — scoped to contact rows and edit dialog */
 (function(){if(document.getElementById('mk-contact-nickname-style'))return;var st=document.createElement('style');st.id='mk-contact-nickname-style';st.textContent=`
-#app .lp-nm .lp-nick{display:block;font-size:15px;font-weight:800;line-height:1.18;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--c-ink,#1F1B2E)}
+#app .lp-nm .lp-nick{display:block;font-size:15px;font-weight:800;line-height:1.18;white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--c-ink,#1F1B2E)}
 #app .lp-nm .lp-original{display:block;font-size:12px;line-height:1.2;color:var(--c-mut,#6B6880);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app .lp-nm .lp-phone{display:block;font-size:11px;color:var(--c-mut,#6B6880)}
 #app .lp-am .lp-last-date{display:block;font-size:10px;line-height:1.15;color:var(--c-mut,#6B6880);white-space:nowrap;margin-top:2px}
 #app .mkq-contact-text{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-#app .mkq-contact-nick{font-size:15px;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#app .mkq-contact-nick{font-size:15px;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 #app .mkq-contact-original{font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app .mkq-contact-right{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:42%}
 #app .mkq-contact-date{font-size:10px;line-height:1.15;color:#8a8a8a;white-space:nowrap}
