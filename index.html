@@ -2592,9 +2592,24 @@ function cIsLoanBorrow(x){return !!(x&&x.t==='i'&&(x.loanDebt===true||x.c==='ধ
 function cDebtDir(x){return cIsLoanBorrow(x)?'e':x.t}
 function cDue(x){return cIsLoanBorrow(x)?Math.max(0,(+x.m||0)-(+x.loanPaid||0)):(x.cr?Math.max(0,(+x.m||0)-(+x.pd||0)):0)}
 var cPayExpand=0,msgTab='all',msgSelected=[],msgIndex=0,msgText='আসসালামু আলাইকুম {নাম}, আপনার কাছে বাকি {বাকি} টাকা আছে। অনুগ্রহ করে পরিশোধ করবেন।';
+function cEditSettlement(sid){
+ var st=(D.contactSettlements||[]).find(v=>String(v.id)===String(sid));if(!st)return toast('সমন্বয়ের তথ্য পাওয়া যায়নি');
+ var getList=ids=>(ids||[]).map(id=>(D.tx||[]).find(x=>String(x.id)===String(id))).filter(Boolean);
+ var rec=getList(st.receivableIds),pay=getList(st.payableIds),date=new Date((+st.date||Date.now())-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),o=document.createElement('div');
+ function capacity(list){return list.reduce((sum,x)=>{var a=cIsLoanBorrow(x)?(x.loanPays||[]):(x.pays||[]),other=a.filter(v=>v.settlementId!==sid).reduce((n,v)=>n+(+v.m||0),0);return sum+Math.max(0,(+x.m||0)-other)},0)}
+ var max=Math.min(capacity(rec),capacity(pay));o.className='ov';o.style.alignItems='flex-end';
+ o.innerHTML='<div class="md" style="border-radius:20px 20px 0 0;max-width:480px"><h3>সমন্বয় এডিট</h3><small>আগের সমন্বয়: '+tk(st.amount)+'</small><label>সমন্বয়ের পরিমাণ</label><input id="cesAmount" type="number" min="0.01" step="any" value="'+(+st.amount||0)+'"><small>সর্বোচ্চ: '+tk(max)+'</small><label>তারিখ</label><input id="cesDate" type="date" value="'+date+'"><div id="cesError" style="color:#c62828;min-height:18px;font-size:12px"></div><div style="display:flex;gap:8px"><button class="btn" id="cesCancel" style="background:#888">বাতিল</button><button class="btn" id="cesSave" style="background:#534AB7">সংরক্ষণ</button></div></div>';
+ $('#app').appendChild(o);var q=id=>o.querySelector('#'+id);q('cesCancel').onclick=()=>o.remove();q('cesSave').onclick=function(){
+  var amount=+q('cesAmount').value,d=q('cesDate').value;if(!amount||amount<=0||amount>max){q('cesError').textContent='সমন্বয়ের পরিমাণ সর্বোচ্চ '+tk(max)+' হতে পারবে';return}if(!d){q('cesError').textContent='তারিখ নির্বাচন করুন';return}
+  var stamp=new Date(d+'T12:00:00').getTime();
+  function rebuild(list){var left=amount;list.slice().sort((a,b)=>(+a.d||0)-(+b.d||0)).forEach(x=>{var arr=cIsLoanBorrow(x)?(x.loanPays=x.loanPays||[]):(x.pays=x.pays||[]),other=arr.filter(v=>v.settlementId!==sid).reduce((n,v)=>n+(+v.m||0),0),room=Math.max(0,(+x.m||0)-other),z=Math.min(room,left);arr=arr.filter(v=>v.settlementId!==sid);if(z>0)arr.push({m:z,d:stamp,method:'সমন্বয়',settlementId:sid});if(cIsLoanBorrow(x)){x.loanPays=arr;x.loanPaid=arr.reduce((n,v)=>n+(+v.m||0),0)}else{x.pays=arr;x.pd=arr.reduce((n,v)=>n+(+v.m||0),0)}left-=z});return left}
+  if(rebuild(rec)>0.000001||rebuild(pay)>0.000001){q('cesError').textContent='লেনদেনের বাকি বদলে গেছে; সমন্বয় করা যাচ্ছে না';return}
+  st.amount=amount;st.date=stamp;st.editedAt=Date.now();st.editCount=(+st.editCount||0)+1;save();o.remove();R()
+ };
+}
 function cEditPay(txId,index){
  var x=(D.tx||[]).find(t=>t.id==txId),loan=cIsLoanBorrow(x),arr=x?(loan?x.loanPays:x.pays):null;if(!x||!Array.isArray(arr)||!arr[index])return;
- var a=arr[index],date=new Date((+a.d||Date.now())-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),o=document.createElement('div');o.className='ov';o.style.alignItems='flex-end';
+ var a=arr[index];if(a.settlementId)return cEditSettlement(a.settlementId);var date=new Date((+a.d||Date.now())-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),o=document.createElement('div');o.className='ov';o.style.alignItems='flex-end';
  o.innerHTML='<div class="md" style="border-radius:20px 20px 0 0;max-width:480px"><h3>পরিশোধ এডিট</h3><small>আগের টাকা: '+tk(a.m)+'</small><input id="cepAmount" type="number" min="0.01" step="any" value="'+(+a.m||0)+'" style="font-size:23px;padding:13px"><label>তারিখ</label><input id="cepDate" type="date" value="'+date+'"><div id="cepError" style="color:#c62828;font-size:12px;min-height:18px"></div><div style="display:flex;gap:8px"><button class="btn" id="cepCancel" style="background:#888">বাতিল</button><button class="btn" id="cepSave" style="background:#185FA5">সংরক্ষণ</button></div></div>';
  $('#app').appendChild(o);var q=id=>o.querySelector('#'+id);q('cepCancel').onclick=()=>o.remove();q('cepSave').onclick=function(){var m=+q('cepAmount').value,d=q('cepDate').value,other=arr.reduce((v,p,i)=>v+(i===index?0:(+p.m||0)),0),max=Math.max(0,(+x.m||0)-other);if(!m||m<=0){q('cepError').textContent='সঠিক টাকার পরিমাণ লিখুন';return}if(m>max){q('cepError').textContent='এই পরিশোধ সর্বোচ্চ '+tk(max)+' হতে পারবে';return}if(!d){q('cepError').textContent='তারিখ নির্বাচন করুন';return}var old=+a.m||0;a.m=m;a.d=new Date(d+'T12:00:00').getTime();a.editCount=(+a.editCount||0)+1;a.editedAt=Date.now();if(loan)x.loanPaid=Math.max(0,(+x.loanPaid||0)-old+m);else x.pd=Math.max(0,(+x.pd||0)-old+m);save();o.remove();R()};
 }
