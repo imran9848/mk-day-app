@@ -1473,6 +1473,83 @@ body.home-active #app .home-v2-bottom .mk-bar{
 #app .float-calc-window .float-calc-display{flex:0 0 auto!important;min-height:34px!important;padding:6px!important;margin:0 0 5px!important;font-size:clamp(16px,5cqh,24px)!important;line-height:1.2!important}
 #app .float-calc-window .float-calc-grid{display:grid!important;flex:1 1 0!important;min-height:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;gap:4px!important}
 #app .float-calc-window .float-calc-grid button{width:100%!important;height:100%!important;min-height:0!important;padding:0!important;font-size:clamp(13px,4.2cqh,23px)!important;line-height:1!important;border-radius:8px!important}
+</style><style id="mk-quickball-grip-spacing-v2">
+/* Quick Ball menu: trim unused space below action icons and give the panel more room on the right */
+#app .float-menu{
+ box-sizing:border-box!important;
+ width:min(var(--float-menu-width,196px),calc(100% - 12px))!important;
+ padding:5px 5px 1px!important;
+ gap:2px!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+}
+#app .float-menu.expanded{width:min(var(--float-menu-width,212px),calc(100% - 12px))!important}
+#app .float-menu .float-menu-controls{
+ flex:0 0 auto!important;
+ margin-top:3px!important;
+ padding:5px 2px 0!important;
+ gap:8px!important;
+ justify-content:center!important;
+ align-items:center!important;
+}
+#app .float-menu .float-menu-controls button{
+ flex:0 0 38px!important;
+ width:38px!important;
+ height:36px!important;
+ min-height:36px!important;
+ padding:0!important;
+}
+#app .float-menu .float-menu-controls small{display:none!important}
+#app .float-menu-resize-handle{
+ position:absolute!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:2px!important;
+ transform:translateX(-50%)!important;
+ width:54px!important;
+ height:12px!important;
+ min-width:54px!important;
+ min-height:12px!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ cursor:ns-resize!important;
+ touch-action:none!important;
+}
+#app .float-menu-resize-handle:after{
+ content:''!important;
+ position:absolute!important;
+ left:50%!important;
+ top:4px!important;
+ transform:translateX(-50%)!important;
+ width:34px!important;
+ height:4px!important;
+ border-radius:4px!important;
+ background:#d7b84a!important;
+ box-shadow:none!important;
+}
+#app .float-calc-resize-handle.bottom,
+#app .float-page-resize-handle{
+ width:60px!important;
+ height:13px!important;
+ min-height:13px!important;
+ bottom:1px!important;
+ border-radius:0!important;
+ background:transparent!important;
+}
+#app .float-calc-resize-handle.bottom:after,
+#app .float-page-resize-handle:after{
+ top:4px!important;
+ width:42px!important;
+ height:4px!important;
+ border-radius:4px!important;
+ background:#4d83b5!important;
+ box-shadow:none!important;
+}
+#app.dk .float-calc-resize-handle.bottom:after,
+#app.dk .float-page-resize-handle:after{background:#a9cbed!important}
 </style></head><body><!-- MK Bottom Bar SVG gradient definition (exactly as supplied) -->
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#F7C531"/><stop offset="1" stop-color="#B97C00"/></linearGradient></defs></svg><div id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2839,7 +2916,7 @@ window.addEventListener('appinstalled',function(){if(document.getElementById('mk
 
 
 function floatMenuResizeStart(e){const m=document.querySelector('.float-menu'),a=document.getElementById('app');if(!m||!a)return;const r=m.getBoundingClientRect();floatMenuResize={x:e.clientX,y:e.clientY,w:r.width,h:r.height};e.preventDefault();e.stopPropagation();window.addEventListener('pointermove',floatMenuResizeMove);window.addEventListener('pointerup',floatMenuResizeEnd,{once:true})}
-function floatMenuResizeMove(e){if(!floatMenuResize)return;const a=document.getElementById('app'),m=document.querySelector('.float-menu');if(!a||!m)return;const maxW=Math.max(120,a.clientWidth-12),maxH=Math.max(160,a.clientHeight-12),minW=Math.min(150,maxW),minH=Math.min(160,maxH);floatMenuW=Math.max(minW,Math.min(maxW,floatMenuResize.w+e.clientX-floatMenuResize.x));floatMenuH=Math.max(minH,Math.min(maxH,floatMenuResize.h+e.clientY-floatMenuResize.y));m.style.width=floatMenuW+'px';m.style.height=floatMenuH+'px'}
+function floatMenuResizeMove(e){if(!floatMenuResize)return;const a=document.getElementById('app'),m=document.querySelector('.float-menu');if(!a||!m)return;const maxW=Math.max(120,a.clientWidth-12),maxH=Math.max(160,a.clientHeight-12),minW=Math.min(150,maxW),minH=Math.min(160,maxH);floatMenuW=Math.max(Math.min(170,maxW),Math.min(maxW,floatMenuResize.w+e.clientX-floatMenuResize.x));floatMenuH=Math.max(minH,Math.min(maxH,floatMenuResize.h+e.clientY-floatMenuResize.y));m.style.width=floatMenuW+'px';m.style.height=floatMenuH+'px'}
 function floatMenuResizeEnd(){window.removeEventListener('pointermove',floatMenuResizeMove);floatMenuResize=null;ensureFloat();D.float.menuW=floatMenuW;D.float.menuH=floatMenuH;save();renderFloatUI()}
 </script>
 </body>
