@@ -1845,7 +1845,7 @@ const P={
 home(){
 const hu=U||(!authResolved&&D.userProfile&&D.userProfile.phone);
 const now=new Date(),dayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),today=t=>D.tx.filter(x=>x.t===t&&!x.loanFlow&&x.d>=dayStart).reduce((v,x)=>v+(+x.m||0),0);
-const receive=pb('L'),pay=pb('B'),inc=today('i'),exp=today('e');
+const receive=pb('L'),pay=pb('B')+(D.loans||[]).reduce((sum,l)=>sum+loanTotalOutstanding(l),0),inc=today('i'),exp=today('e');
 const notice='৩০ নভেম্বর পর্যন্ত ডেটা পরিবর্তন বা মুছে যেতে পারে। চাইলে আপনি ব্যাকআপ রাখতে পারেন।';
 ensureContacts();
 return['','#185FA5',`<div class="hd profile-home-head home-v2-head">
