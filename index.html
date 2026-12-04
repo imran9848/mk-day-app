@@ -2426,7 +2426,7 @@ function editTx(id){{const __x=D.tx.find(y=>y.id==id);if(__x&&(__x.bizSales||__x
   const m=+v.m,isLoanDebt=x.t==='i'&&(()=>{const q=(v.cs||current).split('~');return decodeURIComponent(q[0]||'')==='ধার, ঋণ নিলাম'})(),paid=isLoanDebt?(+x.loanPaid||0):(+x.pd||0);if(!m||m<paid)return toast('টাকার পরিমাণ ঠিক নেই; প্রাপ্ত/পরিশোধিত টাকার চেয়ে কম হতে পারবে না');
   const pair=(v.cs||current).split('~'),c=decodeURIComponent(pair[0]||''),sub=decodeURIComponent(pair[1]||'');
   if(!c)return toast('উৎস / খাত নির্বাচন করুন');
-  const contactValue=v.contact?Number(v.contact):(x.contactId||x.sp?Number(x.contactId||x.sp):null);if(isLoanDebt&&!contactValue)return toast('ধার নেওয়ার হিসাবের জন্য কন্টাক্ট নির্বাচন করুন');
+  const contactValue=v.contact?Number(v.contact):null;if(isLoanDebt&&!contactValue)return toast('ধার নেওয়ার হিসাবের জন্য কন্টাক্ট নির্বাচন করুন');
   if(v.date&&!/^\d{4}-\d{2}-\d{2}$/.test(v.date))return toast('তারিখ YYYY-MM-DD ফরম্যাটে লিখুন');
   x.m=m;x.c=c;x.s=sub;x.loanDebt=isLoanDebt;x.n=v.n||'';if(c&&c!=='সাধারণ')delete x.inc;x.detail=(v.detail||'').trim()||undefined;
   if(x.t==='i')x.kind=v.kind||'সাধারণ';
