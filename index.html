@@ -1430,6 +1430,55 @@ body.home-active #app .home-v2-bottom .mk-bar{
 #app .float-page-window > .float-page-resize-handle.float-calc-resize-handle.bottom:after{content:''!important;position:absolute!important;left:50%!important;top:5px!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;width:36px!important;height:8px!important;border:0!important;border-radius:0!important;background:repeating-linear-gradient(to bottom,#4d83b5 0 1.5px,transparent 1.5px 3px)!important;box-shadow:none!important}
 #app .float-page-window > .float-page-resize-handle span{display:none!important}
 #app .float-page-window.maximized > .float-page-resize-handle{display:none!important}
+</style><style id="mk-quickball-compact-grip-v1">
+/* Compact "এখন মনে থাকবে" popup: fixed design size, independent of global app text zoom. */
+#app .float-page-window{
+ box-sizing:border-box!important;
+ width:min(222px,calc(100% - 28px))!important;
+ height:min(270px,calc(100% - 28px))!important;
+ min-width:0!important;min-height:0!important;
+ max-width:calc(100% - 12px)!important;max-height:calc(100% - 12px)!important;
+ overflow:hidden!important;font-size:11px!important;--z:1!important
+}
+#app .float-page-window .float-window-head{
+ min-height:28px!important;height:28px!important;padding:3px 6px!important;gap:4px!important;font-size:11px!important
+}
+#app .float-page-window .float-window-head button{
+ width:22px!important;height:21px!important;min-width:22px!important;min-height:21px!important;padding:0!important;font-size:13px!important
+}
+#app .float-page-window .float-window-body{
+ box-sizing:border-box!important;flex:1 1 0!important;min-height:0!important;max-height:none!important;
+ overflow:auto!important;padding:5px!important;font-size:10px!important;line-height:1.2!important;zoom:1!important
+}
+#app .float-page-window .todo-tabs{gap:3px!important;margin:0 0 4px!important}
+#app .float-page-window .todo-tabs .tab{font-size:10px!important;padding:4px 3px!important;line-height:1.1!important}
+#app .float-page-window .todo-entry{margin:4px 0 5px!important;padding:3px!important;gap:3px!important;border-width:1px!important;border-radius:7px!important}
+#app .float-page-window .todo-entry input{height:26px!important;min-height:26px!important;font-size:11px!important;padding:0 4px!important}
+#app .float-page-window .todo-entry-save,#app .float-page-window .todo-entry-clear{width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;flex-basis:23px!important;font-size:15px!important}
+#app .float-page-window .todo-entry-save svg{width:15px!important;height:15px!important}
+#app .float-page-window .todo-task-row{min-height:29px!important;margin:3px 0!important;padding:4px 5px!important;gap:5px!important;border-radius:7px!important}
+#app .float-page-window .todo-task-text{font-size:10.5px!important;line-height:1.15!important;font-weight:500!important}
+#app .float-page-window .todo-task-check{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;flex-basis:17px!important;font-size:11px!important;border-width:1px!important}
+#app .float-page-window .todo-empty{font-size:10px!important;padding:6px!important}
+#app .float-page-resize-handle{
+ position:absolute!important;left:50%!important;right:auto!important;bottom:0!important;
+ transform:translateX(-50%)!important;width:72%!important;height:18px!important;
+ min-width:0!important;min-height:18px!important;padding:0!important;border:0!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ display:block!important;touch-action:none!important;cursor:ns-resize!important;z-index:8!important
+}
+#app .float-page-resize-handle span{display:none!important}
+#app .float-page-resize-handle:before{content:none!important;display:none!important}
+#app .float-page-resize-handle:after{
+ content:''!important;position:absolute!important;left:50%!important;right:auto!important;top:5px!important;bottom:auto!important;
+ transform:translateX(-50%)!important;width:42px!important;height:8px!important;border:0!important;border-radius:4px!important;
+ background:repeating-linear-gradient(to bottom,#4d83b5 0 1.2px,transparent 1.2px 2.6px)!important;
+ box-shadow:none!important
+}
+#app .float-page-window.maximized .float-page-resize-handle{display:none!important}
+@media(max-width:380px){
+ #app .float-page-window{width:min(222px,calc(100% - 28px))!important;height:min(270px,calc(100% - 28px))!important}
+}
 </style></head><body><!-- MK Bottom Bar SVG gradient definition (exactly as supplied) -->
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#F7C531"/><stop offset="1" stop-color="#B97C00"/></linearGradient></defs></svg><div id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
