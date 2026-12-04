@@ -1866,7 +1866,7 @@ P.bizlist=function(k){const b=ensureBiz(),heads={products:'পণ্যের �
 const GR=[['#ef5350','#c62828'],['#ff8a50','#e64a19'],['#ba68c8','#7b1fa2'],['#f06292','#ad1457'],['#66bb6a','#2e7d32'],['#26c6da','#00838f'],['#42a5f5','#1565c0'],['#d4e157','#7cb342']],CI=['💵','🧾','🤝','📉','💰','📥','🏦','📈'];
 function cd([l,f,g],i){return`<div class="k" style="background:linear-gradient(135deg,${GR[i][0]},${GR[i][1]});font-size:12.5px;padding:8px 2px" onclick="${g?`go(${g.map(x=>typeof x=='string'?`'${x}'`:x).join(',')})`:''}"><div style="font-size:17px">${CI[i]}</div>${l}<b style="font-size:16px">${tk(f())}</b></div>`}
 
-let floatMenuOpen=false,floatMenuX=null,floatMenuY=null,floatMenuDrag=null,floatMenuW=320,floatMenuH=0,floatMenuResize=null,floatPageX=null,floatPageY=null,floatPageDrag=null,floatCalcOpen=false,floatCalcMin=false,floatCalcMax=false,floatCalcX=null,floatCalcY=null,floatCalcW=246,floatCalcH=300,floatCalcDrag=null,floatCalcResize=null,floatSettingsOpen=false,floatPickOpen=false,floatEditMode=false,floatDeleteMode=false,floatDrag=null,floatMoved=false;
+let floatMenuOpen=false,floatMenuX=null,floatMenuY=null,floatMenuDrag=null,floatMenuW=340,floatMenuH=0,floatMenuResize=null,floatPageX=null,floatPageY=null,floatPageDrag=null,floatCalcOpen=false,floatCalcMin=false,floatCalcMax=false,floatCalcX=null,floatCalcY=null,floatCalcW=246,floatCalcH=300,floatCalcDrag=null,floatCalcResize=null,floatSettingsOpen=false,floatPickOpen=false,floatEditMode=false,floatDeleteMode=false,floatDrag=null,floatMoved=false;
 let floatToggleGuard=false,floatActionGuard=false;
 const FLOAT_DEFS={
 todo:{label:'এখন মনে থাকবে',icon:'📝',run:"go('td')"},
