@@ -2348,8 +2348,8 @@ function txTypeChanged(t,val){
   const loans=(D.loans||[]).filter(l=>loanTotalOutstanding(l)>0);
   p.style.display='block';p.innerHTML='<div class="tn-card" style="display:block;padding:10px;margin:8px 0"><b>ধার / লোন পরিশোধ</b><label>কাকে পরিশোধ করবেন</label><select id="loanSelect" onchange="loanSelectChanged()"><option value="">লোন নির্বাচন করুন</option>'+loans.map(l=>'<option value="'+l.id+'">'+htmlEsc(l.name)+' · আসল '+tk(loanOutstanding(l))+' + সুদ '+tk(loanInterestOutstanding(l))+'</option>').join('')+'</select><div id="loanInfo" style="font-size:12px;color:#475569;margin:6px 0"></div><label>আসল টাকা পরিশোধ</label><input id="loanPrincipalPay" type="number" min="0" step="0.01" placeholder="আসল টাকা" oninput="loanRepayTotal()"><label>সুদ পরিশোধ</label><input id="loanInterestPay" type="number" min="0" step="0.01" placeholder="সুদ" oninput="loanRepayTotal()"><label>এবার কতটি কিস্তি পরিশোধ করছেন? (ঐচ্ছিক)</label><input id="loanInstallmentNo" type="number" min="1" step="1" placeholder="যেমন ১"></div>';
   if(!loans.length)p.innerHTML+='<small style="color:#b91c1c">পরিশোধের জন্য কোনো বকেয়া লোন পাওয়া যায়নি।</small>';
- }else{p.style.display='none';p.innerHTML='';const contact=$('#txContactSearch')?.closest('.tx-contact');if(contact)contact.style.display='';const bz=$('#txBzBlock');if(bz)bz.style.display='';fillBusinessDetails();return}
- const a=$('#txContactSearch')?.closest('.tx-contact');if(a)a.style.display='none';
+ }else{p.style.display='none';p.innerHTML='';const contact=$('#txContactSearch')?.closest('.tx-contact');if(contact)contact.style.display='';const selected=$('#txContactSelected');if(selected)selected.style.display='';const biz=$('#txBizPanel');if(biz)biz.style.display='';const bz=$('#txBzBlock');if(bz)bz.style.display='';fillBusinessDetails();return}
+ const a=$('#txContactSearch')?.closest('.tx-contact');if(a)a.style.display='none';const selected=$('#txContactSelected');if(selected)selected.style.display='none';const biz=$('#txBizPanel');if(biz)biz.style.display='none';
  const bz=$('#txBzBlock');if(bz)bz.style.display='none';
  const bd=$('#bizDetailCard');if(bd)bd.style.display='none';
 }
