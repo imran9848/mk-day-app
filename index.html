@@ -2770,7 +2770,7 @@ function mkWizDraw(){var o=document.getElementById('mkWiz');if(!o||!mkW)return;v
 if(k==='who'){h='<h3 style="margin:0 0 4px">আপনি কে?</h3><p style="color:#64748b;margin:0 0 12px;font-size:14px">একাধিক বাছা যায়। এর ওপর নির্ভর করে পরের ধাপ আসবে।</p>';mkWizTypes().forEach(function(x,i){cur.push(x[0]);h+=mkWizChip(mkW.types.indexOf(x[0])>=0,x[1],'mkWizPick('+i+')')})}
 else if(k==='inc'){var L=mkWizIncList();h='<h3 style="margin:0 0 4px">আপনার আয় কোথা থেকে আসে?</h3><p style="color:#64748b;margin:0 0 12px;font-size:14px">যেগুলো আসে সব বাছুন। এগুলো আয়ের স্ক্রিনে সবার আগে থাকবে।</p>';L.forEach(function(n,i){cur.push(n);h+=mkWizChip(mkW.inc.indexOf(n)>=0,n,'mkWizPick('+i+')')});h+='<div style="display:flex;gap:6px;margin-top:6px"><input id="mkWizIn" placeholder="নিজে যোগ করুন" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px"><button type="button" onclick="mkWizAdd()" style="border:0;border-radius:10px;padding:0 16px;background:#6a1b9a;color:#fff;font-size:15px">＋</button></div>'}
 else if(k==='bt'){h='<h3 style="margin:0 0 4px">কী ব্যবসা করেন?</h3><p style="color:#64748b;margin:0 0 12px;font-size:14px">একাধিক বাছা যায়।</p>';mkWizBizTypes().forEach(function(n,i){cur.push(n);h+=mkWizChip(mkW.bt.indexOf(n)>=0,n,'mkWizPick('+i+')')})}
-else if(k.indexOf('pr:')===0){var ty=k.slice(3),L2=mkWizProdList(ty),sel=mkW.pr[ty]||[];h='<h3 style="margin:0 0 4px">'+htmlEsc(ty)+': কোন কোন পণ্য?</h3><p style="color:#64748b;margin:0 0 8px;font-size:14px">যেগুলো বেচেন বাছুন। এগুলো আপনার পণ্যের তালিকায় যোগ হবে।</p><div style="margin-bottom:10px"><button type="button" onclick="mkWizAll(1)" style="border:0;background:none;color:#185FA5;font-size:14px;padding:4px 8px 4px 0">সব বাছো</button><button type="button" onclick="mkWizAll(0)" style="border:0;background:none;color:#a32d2d;font-size:14px;padding:4px 8px">সব বাদ</button></div>';L2.forEach(function(n,i){cur.push(n);h+=mkWizChip(sel.indexOf(n)>=0,n,'mkWizPick('+i+')')});h+='<div style="display:flex;gap:6px;margin-top:6px"><input id="mkWizIn" placeholder="নিজের পণ্য যোগ করুন" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px"><button type="button" onclick="mkWizAdd()" style="border:0;border-radius:10px;padding:0 16px;background:#6a1b9a;color:#fff;font-size:15px">＋</button></div>'}
+else if(k.indexOf('pr:')===0){var ty=k.slice(3),L2=mkWizProdList(ty),sel=mkW.pr[ty]||[];h='<h3 style="margin:0 0 4px">'+htmlEsc(ty)+': কোন কোন পণ্য?</h3><p style="color:#64748b;margin:0 0 8px;font-size:14px">যেগুলো বেচেন বাছুন। এগুলো আপনার পণ্যের তালিকায় যোগ হবে।</p><div style="margin-bottom:10px"><button type="button" onclick="mkWizAll(1)" style="border:0;background:none;color:#185FA5;font-size:14px;padding:4px 8px 4px 0">সব বাছো</button><button type="button" onclick="mkWizAll(0)" style="border:0;background:none;color:#a32d2d;font-size:14px;padding:4px 8px">সব বাদ</button></div>';h+=mkWizGroupHtml(L2,sel,cur);h+='<div style="display:flex;gap:6px;margin-top:6px"><input id="mkWizIn" placeholder="নিজের পণ্য যোগ করুন" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px"><button type="button" onclick="mkWizAdd()" style="border:0;border-radius:10px;padding:0 16px;background:#6a1b9a;color:#fff;font-size:15px">＋</button></div>'}
 else{var nm=mkWizTypes().filter(function(x){return mkW.types.indexOf(x[0])>=0}).map(function(x){return x[1]}).join(', ');h='<h3 style="margin:0 0 8px">সব ঠিক আছে?</h3><div style="background:#f1f5f9;color:#1f2937;border-radius:12px;padding:12px;line-height:1.8;font-size:15px"><div>আপনি: <b>'+htmlEsc(nm||'—')+'</b></div>'+(mkW.inc.length?'<div>আয়ের উৎস: <b>'+htmlEsc(mkW.inc.join(', '))+'</b></div>':'')+(mkW.bt.length&&mkW.types.indexOf('business')>=0?mkW.bt.map(function(t){var c=(mkW.pr[t]||[]).length;return '<div>'+htmlEsc(t)+': <b>'+bn(c)+'টি পণ্য</b></div>'}).join(''):'')+'</div><p style="color:#64748b;font-size:13px;margin-top:10px">কিছুই মুছবে না। পরে প্রোফাইল থেকে আবার সেটআপ খুলে বদলানো যাবে।</p>'}
 mkW.cur=cur;var last=mkW.i===st.length-1;
 o.innerHTML='<div style="padding:16px 16px 90px"><div style="font-size:13px;color:#64748b;margin-bottom:8px">সেটআপ · ধাপ '+bn(mkW.i+1)+' / '+bn(st.length)+'</div>'+h+'</div><div style="position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px;background:'+(document.getElementById('app')&&document.getElementById('app').classList.contains('dk')?'#0f172a':'#fff')+';border-top:1px solid #e2e8f0"><button type="button" onclick="'+(mkW.i===0?'mkWizClose()':'mkWizGo(-1)')+'" style="flex:1;border:0;border-radius:12px;padding:14px;font-size:15px;background:#9aa4b2;color:#fff">'+(mkW.i===0?'বন্ধ করো':'‹ পেছনে')+'</button><button type="button" onclick="'+(last?'mkWizApply()':'mkWizGo(1)')+'" style="flex:2;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:600;background:'+(last?'#2e7d32':'#185FA5')+';color:#fff">'+(last?'✔ সেভ করো':'পরের ধাপ ›')+'</button></div>'}
@@ -3201,6 +3201,74 @@ window.cEditSheet=function(id){
   return r;
 };
 
+})();
+</script>
+<script id="mk-patch-dec10-p3">
+(function(){
+'use strict';
+function $q(s,r){return (r||document).querySelector(s)}
+function curLt(){try{return lt==='B'?'B':'L'}catch(e){return 'L'}}
+function setLt(v){try{lt=v}catch(e){window.lt=v}}
+
+/* ---------- profile: "আপনি একজন ..." and re-setup confirmation ---------- */
+var _mtb=window.mkTypeBox;
+window.mkTypeBox=function(p){
+  var h=_mtb.apply(this,arguments);
+  try{
+    var t=Array.isArray(p.types)?p.types:[],names=MK_TYPES.filter(function(x){return t.indexOf(x[0])>=0}).map(function(x){return x[1]});
+    if(names.length){
+      h=h.replace(/আপনি কে\?[\s\S]*?<\/small>/,'আপনি একজন '+names.join(', '));
+    }
+  }catch(e){console.error(e)}
+  return h;
+};
+var _mwo=window.mkWizOpen;
+window.mkWizOpen=function(force){
+  var pf=D.userProfile||{};
+  if(force!==true&&Array.isArray(pf.types)&&pf.types.length){
+    var names=MK_TYPES.filter(function(x){return pf.types.indexOf(x[0])>=0}).map(function(x){return x[1]});
+    var o=document.createElement('div');o.className='ov';o.id='mkWizAsk';o.style.zIndex='9500';
+    o.innerHTML='<div class="md"><h3 style="margin-bottom:6px">আগেই সেটআপ করা আছে</h3><p style="margin:6px 0 12px;font-size:14px">আপনি '+htmlEsc(names.join(', '))+' বেছেছেন। আবার নতুন করে বাছাই করবেন?</p><div style="display:flex;gap:8px"><button class="btn" style="background:#999" id="mkwa_n">না</button><button class="btn" style="background:#1a5fd0" id="mkwa_y">হ্যাঁ</button></div></div>';
+    (document.getElementById('app')||document.body).appendChild(o);
+    document.getElementById('mkwa_n').onclick=function(){o.remove()};
+    document.getElementById('mkwa_y').onclick=function(){o.remove();_mwo.call(window)};
+    return;
+  }
+  return _mwo.apply(this,arguments);
+};
+
+/* ---------- setup step 3: grouped product list ---------- */
+var GROUPS=[['চাল',/চাল/],['ডাল',/ডাল|ছোলা/],['তেল ও ঘি',/তেল|ঘি|বনস্পতি|পামঅয়েল/],['আটা-ময়দা',/আটা|ময়দা/]];
+window.mkWizGroupHtml=function(L2,sel,cur){
+  var gs=[],used={};
+  GROUPS.forEach(function(g){
+    var it=L2.filter(function(n){return g[1].test(n)&&!used[n]});
+    if(it.length>1){it.forEach(function(n){used[n]=1});gs.push({n:g[0],it:it})}
+  });
+  var rest=L2.filter(function(n){return !used[n]});
+  if(!gs.length){return L2.map(function(n,i){cur.push(n);return mkWizChip(sel.indexOf(n)>=0,n,'mkWizPick('+i+')')}).join('')}
+  if(rest.length)gs.push({n:'অন্যান্য',it:rest});
+  mkW.gnames=gs.map(function(g){return g.it});
+  var ga=(mkW.ga>=0&&mkW.ga<gs.length)?mkW.ga:0;mkW.ga=ga;
+  var left=gs.map(function(g,gi){
+    var c=g.it.filter(function(n){return sel.indexOf(n)>=0}).length,all=c===g.it.length,mark=all?'✓':(c?'–':'');
+    return '<div onclick="mkWizGrpOpen('+gi+')" style="display:flex;align-items:center;gap:6px;padding:11px 8px;border-bottom:1px solid #e2e8f0;'+(gi===ga?'background:#e6f1fb;font-weight:700':'')+'"><span onclick="event.stopPropagation();mkWizGrpSel('+gi+')" style="width:20px;height:20px;flex:0 0 20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;'+(c?'background:#185FA5;color:#fff':'border:1.5px solid #94a3b8')+'">'+mark+'</span><span style="flex:1;min-width:0;font-size:14px">'+htmlEsc(g.n)+'</span><small style="color:#64748b">'+bn(c)+'/'+bn(g.it.length)+'</small></div>';
+  }).join('');
+  var right='<div style="display:flex;align-items:center;margin-bottom:6px"><b style="flex:1;font-size:14px">'+htmlEsc(gs[ga].n)+'-এর পণ্য</b><button type="button" onclick="mkWizGrpSel('+ga+')" style="border:0;background:none;color:#185FA5;font-size:13px">গ্রুপ সব ✓</button></div>';
+  gs[ga].it.forEach(function(n){
+    var idx=cur.length;cur.push(n);var on=sel.indexOf(n)>=0;
+    right+='<div onclick="mkWizPick('+idx+')" style="display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #f1f5f9;font-size:14px"><span style="width:20px;height:20px;flex:0 0 20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;'+(on?'background:#185FA5;color:#fff':'border:1.5px solid #94a3b8')+'">'+(on?'✓':'')+'</span>'+htmlEsc(n)+'</div>';
+  });
+  return '<div style="display:flex;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:10px"><div style="width:42%;border-right:1px solid #e2e8f0;max-height:60vh;overflow:auto">'+left+'</div><div style="flex:1;padding:8px;max-height:60vh;overflow:auto">'+right+'</div></div>';
+};
+window.mkWizGrpOpen=function(i){mkW.ga=i;mkWizDraw()};
+window.mkWizGrpSel=function(i){
+  var k=mkWizSteps()[mkW.i];if(k.indexOf('pr:')!==0)return;
+  var ty=k.slice(3),a=mkW.pr[ty]=mkW.pr[ty]||[],it=(mkW.gnames||[])[i]||[];
+  var all=it.every(function(n){return a.indexOf(n)>=0});
+  it.forEach(function(n){var j=a.indexOf(n);if(all){if(j>=0)a.splice(j,1)}else if(j<0)a.push(n)});
+  mkWizDraw();
+};
 })();
 </script>
 </body>
