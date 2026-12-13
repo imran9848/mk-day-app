@@ -2549,12 +2549,12 @@ async function importPhoneContacts(){
 
 let expenseContactQ='';
 function expenseContactPick(id){const p=ensureContacts().find(x=>String(x.id)===String(id));if(!p)return;selP=Number(p.id);txContactId=String(p.id);const s=document.getElementById('expenseContactSearch');if(s)s.value=p.n||'';const r=document.getElementById('expenseContactRows');if(r)r.innerHTML='<button type="button" onclick="expenseContactPick('+Number(p.id)+')" style="display:flex;align-items:center;gap:8px;width:100%;padding:8px;border:1px solid #1a9e4b;border-radius:9px;background:#e8f5e9;color:#1B5E20;text-align:left"><b>✓ নির্বাচিত: '+htmlEsc(p.n)+'</b><small>'+htmlEsc(p.ph||'')+'</small></button>';toast('কন্টাক্ট নির্বাচিত হয়েছে')}
-function expenseContactRows(q){const z=(q||'').trim().toLocaleLowerCase(),L=ensureContacts(),last={};(D.tx||[]).forEach(x=>{if(x.t!=='e')return;const id=x.contactId!=null?x.contactId:x.sp;if(id==null)return;if(!last[id]||(+x.d||0)>(+last[id].d||0))last[id]=x});const A=L.filter(p=>!z||((p.nickname||'')+' '+(p.n||'')+' '+(p.ph||'')).toLocaleLowerCase().includes(z)).sort((a,b)=>(last[b.id]?.d||0)-(last[a.id]?.d||0));const shown=z?A.slice(0,40):A.filter(p=>last[p.id]).slice(0,8);return shown.map((p,i)=>{const x=last[p.id];return '<button type="button" onclick="expenseContactPick('+Number(p.id)+')" style="display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:6px 3px;border:0;border-bottom:1px solid #edf0f2;background:transparent;color:inherit;cursor:pointer"><span style="width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:'+CL[i%8]+'22;color:'+CL[i%8]+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px">'+htmlEsc((p.n||'?')[0])+'</span><span style="min-width:0;flex:1"><b style="font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+htmlEsc(p.n)+'</b><small style="font-size:10px;color:#64748b">'+htmlEsc(x?(x.s||x.c||'ব্যয়'):(p.ph||'কন্টাক্ট'))+'</small></span>'+(x?'<b style="font-size:11px;color:#c62828;white-space:nowrap">'+tk(x.m)+'</b>':'<small>'+htmlEsc(p.ph||'')+'</small>')+'<span style="color:#185FA5">›</span></button>'}).join('')||'<p style="padding:8px;color:#777;font-size:12px">কোনো কন্টাক্ট পাওয়া যায়নি।</p>'}
+function expenseContactRows(q){const z=(q||'').trim().toLocaleLowerCase(),L=ensureContacts().filter(c=>!c.lk),last={};(D.tx||[]).forEach(x=>{if(x.t!=='e')return;const id=x.contactId!=null?x.contactId:x.sp;if(id==null)return;if(!last[id]||(+x.d||0)>(+last[id].d||0))last[id]=x});const A=L.filter(p=>!z||((p.nickname||'')+' '+(p.n||'')+' '+(p.ph||'')).toLocaleLowerCase().includes(z)).sort((a,b)=>(last[b.id]?.d||0)-(last[a.id]?.d||0));const shown=z?A.slice(0,40):A.filter(p=>last[p.id]).slice(0,8);return shown.map((p,i)=>{const x=last[p.id];return '<button type="button" onclick="expenseContactPick('+Number(p.id)+')" style="display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:6px 3px;border:0;border-bottom:1px solid #edf0f2;background:transparent;color:inherit;cursor:pointer"><span style="width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:'+CL[i%8]+'22;color:'+CL[i%8]+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px">'+htmlEsc((p.n||'?')[0])+'</span><span style="min-width:0;flex:1"><b style="font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+htmlEsc(p.n)+'</b><small style="font-size:10px;color:#64748b">'+htmlEsc(x?(x.s||x.c||'ব্যয়'):(p.ph||'কন্টাক্ট'))+'</small></span>'+(x?'<b style="font-size:11px;color:#c62828;white-space:nowrap">'+tk(x.m)+'</b>':'<small>'+htmlEsc(p.ph||'')+'</small>')+'<span style="color:#185FA5">›</span></button>'}).join('')||'<p style="padding:8px;color:#777;font-size:12px">কোনো কন্টাক্ট পাওয়া যায়নি।</p>'}
 let homeQ='';
 function homeMarkViewed(id){const p=ensureContacts().find(x=>String(x.id)===String(id));if(!p)return;D.homeContactViewed=D.homeContactViewed||{};D.homeContactViewed[String(p.id)]=Date.now();save()}
 function homeContactFocus(){const cap=document.querySelector('.home-v2-contact-caption');if(cap)cap.textContent=homeQ?'সার্চের ফলাফল':'সকল কন্টাক্ট';const e=document.getElementById('homeContactRows');if(e)e.innerHTML=homeContactRows(homeQ)}
 function homeContactRows(q){
- const z=(q||'').trim().toLocaleLowerCase(),L=ensureContacts(),last={},viewed=D.homeContactViewed||{};
+ const z=(q||'').trim().toLocaleLowerCase(),L=ensureContacts().filter(c=>!c.lk),last={},viewed=D.homeContactViewed||{};
  (D.tx||[]).forEach(x=>{const id=x.contactId!=null?x.contactId:x.sp;if(id!=null)last[id]=Math.max(last[id]||0,+x.d||0)});
  const A=L.filter(p=>!z||((p.nickname||'')+' '+(p.n||'')+' '+(p.ph||'')).toLocaleLowerCase().includes(z)).sort((a,b)=>{const at=+a.createdAt||(+a.id||0),bt=+b.createdAt||(+b.id||0),av=Math.max(+viewed[String(a.id)]||0,+last[a.id]||0,at),bv=Math.max(+viewed[String(b.id)]||0,+last[b.id]||0,bt);return bv-av||bt-at||String(a.n||'').localeCompare(String(b.n||''),'bn')});
  return A.map((p,i)=>'<div role="button" tabindex="0" aria-label="'+htmlEsc(p.nickname||p.n)+'-এর হিসাব খুলুন" onclick="homeMarkViewed('+p.id+');selP='+p.id+';go(&quot;contact&quot;,'+p.id+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();homeMarkViewed('+p.id+');selP='+p.id+';go(&quot;contact&quot;,'+p.id+')}" style="display:flex;align-items:center;gap:9px;padding:10px 4px;border-bottom:1px solid #edf0f2;cursor:pointer"><span style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:'+CL[i%8]+'22;color:'+CL[i%8]+';display:flex;align-items:center;justify-content:center;font-weight:800">'+htmlEsc((p.nickname||p.n||'?')[0])+'</span><span class="mkq-contact-text'+(p.nickname?' mkq-has-orig':'')+'" style="min-width:0;flex:1"><b class="mkq-contact-nick'+((p.nickname||p.n||'').length>18?' mkq-long':'')+'">'+htmlEsc(p.nickname||p.n||'')+'</b>'+(p.nickname?'<small class="mkq-contact-original">'+htmlEsc(p.n||'')+'</small>':'')+'</span><span class="mkq-contact-right">'+mkqAmt(p.id)+'<small class="mkq-contact-date">'+(last[p.id]?'সর্বশেষ '+htmlEsc(dt(last[p.id])):'লেনদেন নেই')+'</small></span><span aria-hidden="true" style="color:#185FA5;font-size:20px;padding:0 5px">›</span></div>').join('')||'<p style="padding:12px;color:#777;text-align:center">কোনো কন্টাক্ট পাওয়া যায়নি। নতুন কন্টাক্ট যোগ করুন।</p>'
@@ -2623,7 +2623,7 @@ function cSums(p){var T=cTx(p.id);return{rec:T.filter(x=>cDebtDir(x)==='i').redu
 var LP_PH='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
 function contactRows(q){
  var z=(q||'').trim().toLocaleLowerCase(),has=p=>cPhone(p)&&cPhone(p)!=='0';
- var L=ensureContacts().map((p,i)=>({p:p,i:i,s:cSums(p)})).filter(o=>(!z||((o.p.nickname||'')+' '+(o.p.n||'')+' '+(o.p.ph||'')).toLocaleLowerCase().includes(z))&&(contactF==='all'||(contactF==='pay'&&o.s.pay>0)||(contactF==='rec'&&o.s.rec>0)||(contactF==='nonum'&&!has(o.p))));
+ var L=ensureContacts().filter(c=>!c.lk).map((p,i)=>({p:p,i:i,s:cSums(p)})).filter(o=>(!z||((o.p.nickname||'')+' '+(o.p.n||'')+' '+(o.p.ph||'')).toLocaleLowerCase().includes(z))&&(contactF==='all'||(contactF==='pay'&&o.s.pay>0)||(contactF==='rec'&&o.s.rec>0)||(contactF==='nonum'&&!has(o.p))));
  L.sort((x,y)=>Math.max(y.s.pay,y.s.rec)-Math.max(x.s.pay,x.s.rec));
  return L.map(o=>{var p=o.p,net=o.s.rec-o.s.pay,c=CL[o.i%8];
   var txs=cTx(p.id),latest=txs.length?(+txs[0].d||0):0;return '<div class="lp-row" onclick="go(\'contact\','+p.id+')"><span class="lp-av" style="background:'+c+'33;color:'+c+'">'+htmlEsc((p.nickname||p.n||'?')[0])+'</span><span class="lp-nm">'+(p.nickname?'<b class="lp-nick">'+htmlEsc(p.nickname)+'</b><small class="lp-original">'+htmlEsc(p.n)+'</small>':'<b>'+htmlEsc(p.n)+'</b>')+'</span>'+
@@ -3106,6 +3106,99 @@ var _pw=window.pw;
 window.pw=function(cb){
   try{if(typeof floatMenuOpen!=='undefined'&&floatMenuOpen){floatMenuOpen=false;floatPickOpen=false;floatEditMode=false;floatDeleteMode=false;renderFloatUI()}}catch(e){}
   return _pw.call(this,cb);
+};
+
+})();
+</script>
+<script id="mk-patch-dec10-p2">
+(function(){
+'use strict';
+function $q(s,r){return (r||document).querySelector(s)}
+function curLt(){try{return lt==='B'?'B':'L'}catch(e){return 'L'}}
+function setLt(v){try{lt=v}catch(e){window.lt=v}}
+
+/* ---------- locker (হিসাব লকার) ---------- */
+window.mkLkAll=false;
+window.mkLkNext=false;
+window.mkLkSet=function(tab,n){D.lkShow=D.lkShow||{};D.lkShow[tab]=n;window.mkLkAll=false;save();R()};
+window.mkLkTx=function(){window.mkLkNext=true;startTx(curLt()==='B'?'e':'i')};
+window.mkLkToggle=function(id,on){
+  var p=ensureContacts().find(function(x){return x.id==id});if(!p)return;
+  var run=function(){
+    cEachCopy(p,function(e){if(on)e.lk=1;else delete e.lk});
+    D.vd=D.contacts;save();cCloseDlg();
+    toast(on?'লকারে নেওয়া হয়েছে':'লকার থেকে সরানো হয়েছে');
+    try{back()}catch(e){R()}
+  };
+  if(on)pw(run);else run();
+};
+function lkName(c){return c.nickname||c.n||''}
+P.lk=function(){
+  window.mkLkNext=false;
+  var tab=curLt(),key=tab==='L'?'rec':'pay',items=[];
+  ensureContacts().forEach(function(c){
+    if(!c.lk)return;var S=cSums(c);
+    items.push({id:c.id,name:lkName(c),sub:((c.nickname?c.n+' ':'')+(c.ph||'')).trim(),amt:S[key],old:false});
+  });
+  (D.p||[]).filter(function(p){return p.f&&p.k===tab}).forEach(function(p){
+    items.push({id:p.id,name:p.n,sub:((p.ph||'')+' '+(p.ad||'')).trim(),amt:bal(p),old:true});
+  });
+  var A=items.filter(function(i){return i.amt>0}).sort(tab==='L'?function(a,b){return b.amt-a.amt}:function(a,b){return a.amt-b.amt});
+  var Z=items.filter(function(i){return i.amt<=0});
+  var n=D.lkShow&&D.lkShow[tab];n=(n==null)?(tab==='B'?1:0):+n;
+  var all=window.mkLkAll||n===0||A.length<=n,shown=all?A:A.slice(0,n),hidden=A.length-shown.length;
+  var tot=A.reduce(function(s,i){return s+i.amt},0),c=tab==='L'?'#1B5E20':'#B71C1C';
+  var row=function(i,amt){
+    var h=i.old?"go('pp',"+i.id+")":"selP="+i.id+";go('contact',"+i.id+")";
+    return '<div class="row" onclick="'+h+'"><span style="min-width:0;flex:1"><b>'+htmlEsc(i.name)+'</b><br><small>'+htmlEsc(i.sub)+'</small></span>'+(amt?'<b>'+tk(i.amt)+'</b>':'<i style="color:#8a8a8a;font-size:20px;font-style:normal">›</i>')+'</div>';
+  };
+  var head='<div style="background:#e3eefb;border-radius:8px;padding:8px;margin-bottom:8px">🔒 হিসাব ফ্রিজের ভিতরে আছে</div><div style="display:flex"><div class="tab '+(tab==='L'?'on':'')+'" onclick="lt=\'L\';mkLkAll=false;R()">ক. আয়</div><div class="tab '+(tab==='B'?'on':'')+'" onclick="lt=\'B\';mkLkAll=false;R()">খ. ব্যয়</div></div>';
+  var cnt='<div class="mk-lk-cnt"><span>একসাথে দেখাবে:</span>'+[1,2,10,0].map(function(v){return '<button type="button" class="'+(n===v?'on':'')+'" onclick="mkLkSet(\''+tab+'\','+v+')">'+(v?bn(v)+' জন':'সবাই')+'</button>'}).join('')+'</div>';
+  var tb=tab==='L'?'<div class="k" style="background:'+c+';margin:8px 0;font-size:13px">মোট পাবো<b>'+tk(tot)+'</b></div>':'';
+  var body=shown.map(function(i){return row(i,tab==='L')}).join('');
+  if(hidden>0)body+='<button type="button" class="mk-lk-more" onclick="mkLkAll=true;R()">সব দেখুন ('+bn(hidden)+' জন আরও)</button>';
+  else if(window.mkLkAll&&A.length>n&&n>0)body+='<button type="button" class="mk-lk-more" onclick="mkLkAll=false;R()">কম দেখান</button>';
+  var zh=Z.length?'<div style="font-size:11px;color:#64748b;margin:14px 0 4px">নতুন / বাকি নেই · চাপলে লেনদেন যোগ করা যাবে</div>'+Z.map(function(i){return row(i,false)}).join(''):'';
+  var add='<button type="button" class="mk-lk-add" onclick="mkLkTx()">+ লেনদেন</button>';
+  return ['হিসাব লকার 🔒','#0f8a9d',head+tb+cnt+add+(body||(Z.length?'':'<p>লকার খালি</p>'))+zh];
+};
+
+/* new transaction made from locker -> contact goes into locker */
+var _svTx=window.svTx;
+window.svTx=function(){
+  var before=new Set((D.tx||[]).map(function(x){return x.id}));
+  var r=_svTx.apply(this,arguments);
+  try{
+    if(window.mkLkNext){
+      (D.tx||[]).forEach(function(x){
+        if(before.has(x.id))return;
+        var cid=x.contactId!=null?x.contactId:x.sp;
+        if(cid==null)return;
+        var p=ensureContacts().find(function(c){return c.id==cid});
+        if(p){cEachCopy(p,function(e){e.lk=1});D.vd=D.contacts;save()}
+      });
+      window.mkLkNext=false;
+      try{R()}catch(e){}
+    }
+  }catch(e){console.error(e)}
+  return r;
+};
+
+/* contact edit sheet: delete (left) + locker (right) icons */
+var _ces=window.cEditSheet;
+window.cEditSheet=function(id){
+  var r=_ces.apply(this,arguments);
+  try{
+    var p=ensureContacts().find(function(x){return x.id==id}),d=document.getElementById('cd_d');
+    if(p&&d){
+      var row=document.createElement('div');row.className='mk-cd-icons';
+      row.innerHTML='<button type="button" id="mkcd_del"><span style="background:#f8d7da">🗑</span>ডিলিট</button><button type="button" id="mkcd_lk"><span style="background:#fff3c4">'+(p.lk?'↩':'🔒')+'</span>'+(p.lk?'লকার থেকে সরাও':'লকার')+'</button>';
+      d.parentNode.replaceChild(row,d);
+      document.getElementById('mkcd_del').onclick=function(){cAskDelete(id)};
+      document.getElementById('mkcd_lk').onclick=function(){mkLkToggle(id,!p.lk)};
+    }
+  }catch(e){console.error(e)}
+  return r;
 };
 
 })();
