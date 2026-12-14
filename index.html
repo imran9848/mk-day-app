@@ -3271,5 +3271,254 @@ window.mkWizGrpSel=function(i){
 };
 })();
 </script>
+<script id="mk-patch-dec14-c1">
+(function(){
+'use strict';
+/* ===== কোড ১: ক্যালকুলেটর (ওজন মাপন, শতকরা), বল বাটনের সীমা, লকার পপআপের মাপ ও জন সংখ্যা ===== */
+var W_U=[['গ্রাম',1],['কেজি',1000],['মণ',40000]],C_U=[['পিস',1],['হালি',4],['ডজন',12]];
+function units(){var a=[];W_U.forEach(function(u){a.push({n:u[0],k:'w',f:u[1]})});C_U.forEach(function(u){a.push({n:u[0],k:'c',f:u[1]})});((typeof D!=='undefined'&&D&&D.calcUnits)||[]).forEach(function(u){if(u&&u.n&&+u.f>0)a.push({n:u.n,k:u.k==='c'?'c':'w',f:+u.f,c:1})});return a}
+function uf(n){return units().filter(function(u){return u.n===n})[0]}
+function defU(k){return k==='c'?'পিস':'গ্রাম'}
+var M=window.mkCalc={mode:'calc',pick:null,add:null,wt:{dir:'q2p',rate:'',rateU:'কেজি',qty:'',qtyU:'কেজি',money:'',resU:'গ্রাম',f:'rate'},pc:{kind:'only',base:'',pct:'',f:'base'}};
+function num(s){var x=parseFloat(s);return isFinite(x)?x:0}
+function fmt(n){n=Math.round(n*100)/100;try{return bn(n)}catch(e){return String(n)}}
+function ev(e){try{if(!e)return null;var x=+Function('return '+e.replace(/×/g,'*').replace(/÷/g,'/').replace(/%/g,'/100'))();return isFinite(x)?String(+x.toFixed(6)):null}catch(z){return null}}
+function cur(){return M.mode==='wt'?M.wt:M.pc}
+function fields(){if(M.mode==='wt')return M.wt.dir==='q2p'?['rate','qty']:['rate','money'];return['base','pct']}
+
+function wtRes(){
+  var w=M.wt,R=uf(w.rateU),rate=num(w.rate);
+  if(!R)return{main:'—',sub:''};
+  if(w.dir==='q2p'){
+    var Q=uf(w.qtyU);if(!Q||Q.k!==R.k)return{main:'একক মিলছে না',sub:''};
+    var q=num(w.qty),price=rate*q*Q.f/R.f;
+    return{main:'৳ '+fmt(price),sub:'৳'+fmt(rate)+' / '+R.n+' · '+fmt(q)+' '+Q.n};
+  }
+  var X=uf(w.resU);if(!X||X.k!==R.k)return{main:'একক মিলছে না',sub:''};
+  if(!rate)return{main:'0 '+X.n,sub:''};
+  var base=num(w.money)*R.f/rate,sub='৳'+fmt(rate)+' / '+R.n+' · ৳'+fmt(num(w.money));
+  if(R.k==='w'&&X.n!=='কেজি'&&base>=1000)sub+=' · = '+fmt(base/1000)+' কেজি';
+  return{main:fmt(base/X.f)+' '+X.n,sub:sub};
+}
+function pcRes(){
+  var p=M.pc,b=num(p.base),pc=num(p.pct),x=b*pc/100;
+  if(p.kind==='profit')return{main:'মোট ৳ '+fmt(b+x),sub:'লাভ ৳'+fmt(x)+' ('+fmt(pc)+'%)'};
+  if(p.kind==='loss')return{main:'মোট ৳ '+fmt(b-x),sub:'ক্ষতি ৳'+fmt(x)+' ('+fmt(pc)+'%)'};
+  return{main:'৳ '+fmt(x),sub:'৳'+fmt(b)+'-এর '+fmt(pc)+'%'};
+}
+function disp(main,sub){return '<div class="mkc-disp"><div class="mkc-sub">'+(sub||'&nbsp;')+'</div><div class="mkc-main">'+main+'</div></div>'}
+function fld(label,key,val,unit,target,pre){
+  var on=cur().f===key;
+  return '<div class="mkc-l">'+label+'</div><div class="mkc-fr"><div class="mkc-f'+(on?' on':'')+'" onclick="mkcF(\''+key+'\')">'+(val===''?'<i>0</i>':(pre||'')+val)+'</div>'+(unit?'<div class="mkc-u" onclick="mkcPick(\''+target+'\')">'+unit+' ▾</div>':'')+'</div>';
+}
+function keysCalc(){
+  var K=['C','⌫','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','.','='];
+  return '<div class="mkc-grid">'+K.map(function(k){
+    var c=(k==='C'||k==='=')?['#d32f2f','#fff']:k==='5'?['#6aa84f','#fff']:/\d|\./.test(k)?['#fb8c00','#fff']:['#FFD600','#222'];
+    return '<button class="kb" style="background:'+c[0]+';color:'+c[1]+';'+(k==='0'?'grid-column:span 2':'')+'" onclick="mkcKey(\''+k+'\')">'+k+'</button>';
+  }).join('')+'</div>';
+}
+function keysNum(){
+  var rows=[['7','8','9','⌫'],['4','5','6','C'],['1','2','3','.']];
+  var h='<div class="mkc-grid">';
+  rows.forEach(function(r){r.forEach(function(k){
+    var c=(k==='C')?['#d32f2f','#fff']:(k==='⌫'||k==='.')?['#FFD600','#222']:['#fb8c00','#fff'];
+    h+='<button class="kb" style="background:'+c[0]+';color:'+c[1]+'" onclick="mkcKey(\''+k+'\')">'+k+'</button>';
+  })});
+  h+='<button class="kb" style="background:#fb8c00;color:#fff;grid-column:span 2" onclick="mkcKey(\'0\')">0</button><button class="kb" style="background:#1565c0;color:#fff;grid-column:span 2;font-size:15px" onclick="mkcKey(\'NEXT\')">পরের ঘর →</button></div>';
+  return h;
+}
+function pickHTML(){
+  if(!M.pick)return '';
+  if(M.add){
+    var a=M.add;
+    return '<div class="mkc-pick"><b>নিজের একক যোগ</b><div class="mkc-l">একক-এর নাম (যেমন: গোটা, বস্তা)</div><input class="mkc-in" value="'+(a.n||'')+'" oninput="mkCalc.add.n=this.value" placeholder="নাম"><div class="mkc-l">১ এককে কত '+(a.k==='c'?'পিস':'গ্রাম')+'</div><input class="mkc-in" type="number" inputmode="decimal" value="'+(a.f||'')+'" oninput="mkCalc.add.f=this.value" placeholder="যেমন: 50"><div class="mkc-tabs" style="margin-top:8px"><span class="'+(a.k==='w'?'on':'')+'" onclick="mkCalc.add.k=\'w\';R()">ওজন (গ্রাম)</span><span class="'+(a.k==='c'?'on':'')+'" onclick="mkCalc.add.k=\'c\';R()">সংখ্যা (পিস)</span></div><div class="mkc-tabs"><span onclick="mkcAddSave()" class="on">সংরক্ষণ</span><span onclick="mkCalc.add=null;R()">বাতিল</span></div></div>';
+  }
+  var w=M.wt,R0=uf(w.rateU),list=units().filter(function(u){return M.pick==='rateU'?true:(R0?u.k===R0.k:true)});
+  return '<div class="mkc-pick"><b>একক বাছাই</b>'+list.map(function(u){
+    var sel=(w[M.pick]===u.n);
+    return '<div class="mkc-pi'+(sel?' on':'')+'" onclick="mkcSet(\''+u.n.replace(/\'/g,'')+'\')">'+(sel?'☑ ':'☐ ')+u.n+(u.k==='c'&&u.f>1?' ('+fmt(u.f)+' পিস)':'')+(u.n==='মণ'?' (৪০ কেজি)':'')+'</div>';
+  }).join('')+'<div class="mkc-pi add" onclick="mkCalc.add={n:\'\',f:\'\',k:\''+(R0?R0.k:'w')+'\'};R()">+ নিজের একক যোগ</div><div class="mkc-pi" onclick="mkCalc.pick=null;R()">✕ বন্ধ</div></div>';
+}
+function calcHTML(ctx){
+  var h='<div class="mkc mkc-'+ctx+'">';
+  if(M.mode==='calc'){
+    h+='<div class="mkc-chips"><span onclick="mkcMode(\'pc\')">শতকরা</span><span onclick="mkcMode(\'wt\')">ওজন মাপন</span></div>';
+    var ex=(typeof ce==='string'?ce:''),v=(/[+\-×÷%]/.test(ex.replace(/^-/,'')))?ev(ex):null;
+    h+=v!==null?disp(v,ex):disp(ex||'0','');
+    h+='<div class="mkc-fill"></div>'+keysCalc();
+  }else if(M.mode==='wt'){
+    var w=M.wt,r=wtRes();
+    h+='<div class="mkc-chips"><span class="back" onclick="mkcMode(\'calc\')">← ক্যালকুলেটর</span><b class="mkc-t">ওজন মাপন</b></div>';
+    h+='<div class="mkc-tabs"><span class="'+(w.dir==='p2q'?'on':'')+'" onclick="mkcTab(\'p2q\')">টাকা → পরিমাণ</span><span class="'+(w.dir==='q2p'?'on':'')+'" onclick="mkcTab(\'q2p\')">পরিমাণ → টাকা</span></div>';
+    h+=fld('দর (১ এককের দাম)','rate',w.rate,'১ '+w.rateU,'rateU','৳ ');
+    if(w.dir==='q2p')h+=fld('কত কিনলাম','qty',w.qty,w.qtyU,'qtyU');
+    else h+=fld('কত টাকার কিনলাম','money',w.money,'','', '৳ ')+'<div class="mkc-l">ফল দেখাও</div><div class="mkc-fr"><div class="mkc-u" onclick="mkcPick(\'resU\')">'+w.resU+' ▾</div></div>';
+    h+=disp(r.main,r.sub)+'<div class="mkc-fill"></div>'+keysNum();
+  }else{
+    var p=M.pc,q=pcRes();
+    h+='<div class="mkc-chips"><span class="back" onclick="mkcMode(\'calc\')">← ক্যালকুলেটর</span><b class="mkc-t">শতকরা</b></div>';
+    h+='<div class="mkc-tabs">'+[['only','শুধু %'],['profit','লাভ'],['loss','ক্ষতি']].map(function(t){return '<span class="'+(p.kind===t[0]?'on':'')+'" onclick="mkcTab(\''+t[0]+'\')">'+t[1]+'</span>'}).join('')+'</div>';
+    h+=fld('কত টাকার','base',p.base,'','', '৳ ')+fld('কত %','pct',p.pct,'','')+disp(q.main,q.sub)+'<div class="mkc-fill"></div>'+keysNum();
+  }
+  return h+pickHTML()+'</div>';
+}
+window.mkcMode=function(m){M.mode=m;M.pick=null;M.add=null;if(m==='wt')M.wt.f='rate';if(m==='pc')M.pc.f='base';R()};
+window.mkcF=function(k){cur().f=k;R()};
+window.mkcTab=function(v){if(M.mode==='wt'){M.wt.dir=v;M.wt.f='rate'}else{M.pc.kind=v}R()};
+window.mkcPick=function(t){M.pick=t;M.add=null;R()};
+window.mkcSet=function(n){
+  var w=M.wt,u=uf(n);if(!u){M.pick=null;R();return}
+  w[M.pick]=n;
+  if(M.pick==='rateU'){var q=uf(w.qtyU),x=uf(w.resU);if(!q||q.k!==u.k)w.qtyU=u.k==='c'?'পিস':'কেজি';if(!x||x.k!==u.k)w.resU=defU(u.k)}
+  M.pick=null;R();
+};
+window.mkcAddSave=function(){
+  var a=M.add;if(!a)return;var n=String(a.n||'').trim(),f=parseFloat(a.f);
+  if(!n||!(f>0)){try{toast('নাম আর সংখ্যা দিন')}catch(e){}return}
+  if(uf(n)){try{toast('এই নামের একক আছে')}catch(e){}return}
+  D.calcUnits=D.calcUnits||[];D.calcUnits.push({n:n,k:a.k==='c'?'c':'w',f:f});save();
+  M.wt[M.pick]=n;M.add=null;M.pick=null;R();
+};
+window.mkcKey=function(k){
+  if(M.mode==='calc'){kk(k);return}
+  var o=cur();
+  if(k==='NEXT'){var fl=fields(),i=fl.indexOf(o.f);o.f=fl[(i+1)%fl.length];R();return}
+  var v=String(o[o.f]||'');
+  if(k==='C')v='';
+  else if(k==='⌫')v=v.slice(0,-1);
+  else if(k==='.'){if(v.indexOf('.')<0)v=(v||'0')+'.'}
+  else if(/^\d$/.test(k)){if(v.length<10)v+=k}
+  o[o.f]=v;R();
+};
+/* কীবোর্ড চাপলে আসল ক্যালকুলেটর পেজ */
+P.calc=function(){return['ক্যালকুলেটর','#5f6b7a',calcHTML('page')]};
+
+/* ===== বল বাটনের সীমা: নিচের বার ও উপরের বারের ভেতরে ঢুকবে না ===== */
+function limits(){
+  var a=document.getElementById('app');if(!a)return null;
+  var ar=a.getBoundingClientRect(),bot=a.clientHeight,top=4;
+  ['.home-v2-bottom','.lp-nav'].forEach(function(sel){
+    var e=a.querySelector(sel);
+    if(e&&e.getClientRects().length){var r=e.getBoundingClientRect();if(r.height>0){var t=r.top-ar.top;if(t>a.clientHeight*.4&&t<bot)bot=t}}
+  });
+  var hd=null;for(var ci=0;ci<a.children.length;ci++){if(a.children[ci].classList&&a.children[ci].classList.contains('hd')){hd=a.children[ci];break}}
+  if(hd){var r2=hd.getBoundingClientRect();top=Math.max(top,r2.bottom-ar.top+2)}
+  return{top:top,bot:bot};
+}
+function clampBall(){
+  try{
+    var L=limits(),b=document.getElementById('float-ball');
+    if(!L||!b||typeof D==='undefined'||!D||!D.float)return;
+    var s=b.offsetHeight||42,y=Math.max(L.top,Math.min(L.bot-s-4,+D.float.y||0));
+    if(y!==D.float.y){D.float.y=y;b.style.top=y+'px'}
+  }catch(e){}
+}
+var _fm=window.floatMove;
+if(typeof _fm==='function')window.floatMove=function(e){var r=_fm.apply(this,arguments);clampBall();return r};
+
+/* ===== বল উইন্ডো: প্রথম খোলা পেজ মনে রেখে একই মাপ রাখা ===== */
+var _ofp=window.openFloatPage;
+if(typeof _ofp==='function')window.openFloatPage=function(r){window.mkFloatFirst=r&&r[0];return _ofp.apply(this,arguments)};
+var _cfp=window.closeFloatPage;
+if(typeof _cfp==='function')window.closeFloatPage=function(){window.mkFloatFirst=null;return _cfp.apply(this,arguments)};
+
+/* ===== renderFloatUI: ক্যালকুলেটর উইন্ডো, লকার মাপ, বল সীমা ===== */
+var _rfu2=window.renderFloatUI;
+window.renderFloatUI=function(){
+  var r=_rfu2.apply(this,arguments);
+  try{
+    var cw=document.querySelector('.float-calc-window');
+    if(cw){
+      var bd=cw.querySelector('.float-window-body');if(bd)bd.innerHTML=calcHTML('float');
+      var mn=cw.querySelector('.float-window-head button[onclick*="floatCalcMin"]');if(mn)mn.remove();
+      var mx=cw.querySelector('.float-window-head button[onclick*="floatCalcMax"]');
+      if(mx)mx.textContent=cw.classList.contains('maximized')?'⤡':'⛶';
+    }
+    var mi=document.querySelector('.float-mini-window:not(.float-page-mini)');if(mi)mi.remove();
+    try{if(typeof floatCalcMin!=='undefined')floatCalcMin=false}catch(e){}
+    var pw=document.querySelector('.float-page-window');
+    if(pw&&window.mkFloatFirst==='lk')pw.classList.add('float-lk');
+  }catch(e){console.error(e)}
+  clampBall();
+  return r;
+};
+try{if(typeof floatCalcW!=='undefined'){floatCalcW=Math.max(floatCalcW,272);floatCalcH=Math.max(floatCalcH,372)}}catch(e){}
+
+/* ===== লকার: একসাথে দেখাবে ১ / ৩ / সব / কাস্টম ===== */
+window.mkLkCu=false;
+window.mkLkCuToggle=function(){window.mkLkCu=!window.mkLkCu;R()};
+window.mkLkCuOk=function(tab){
+  var i=document.getElementById('mkLkCuI'),v=i?parseInt(i.value,10):0;
+  if(!(v>0)){try{toast('কত জন লিখুন')}catch(e){}return}
+  window.mkLkCu=false;mkLkSet(tab,v);
+};
+var _plk=P.lk;
+if(typeof _plk==='function')P.lk=function(){
+  var r=_plk.apply(this,arguments);
+  try{
+    var tab='L';try{tab=(lt==='B')?'B':'L'}catch(e){}
+    var n=D.lkShow&&D.lkShow[tab];n=(n==null)?(tab==='B'?1:0):+n;
+    var pre=[1,3,0],isCu=pre.indexOf(n)<0;
+    var chips=pre.map(function(v){return '<button type="button" class="'+(n===v?'on':'')+'" onclick="mkLkSet(\''+tab+'\','+v+')">'+(v?bn(v)+' জন':'সব')+'</button>'}).join('');
+    chips+='<button type="button" class="'+(isCu?'on':'')+'" onclick="mkLkCuToggle()">'+(isCu?bn(n)+' জন ✎':'কাস্টম')+'</button>';
+    var html='<div class="mk-lk-cnt"><span>একসাথে দেখাবে:</span>'+chips+'</div>';
+    if(window.mkLkCu)html+='<div class="mk-lk-cnt"><input id="mkLkCuI" type="number" inputmode="numeric" min="1" placeholder="কত জন" style="width:90px;border:1px solid #b8c4d0;border-radius:8px;padding:4px 6px"><button type="button" class="on" onclick="mkLkCuOk(\''+tab+'\')">ঠিক আছে</button></div>';
+    if(r&&typeof r[2]==='string')r[2]=r[2].replace(/<div class="mk-lk-cnt">[\s\S]*?<\/div>/,html);
+  }catch(e){console.error(e)}
+  return r;
+};
+
+/* ===== CSS ===== */
+var st=document.createElement('style');
+st.textContent=[
+'.mkc{display:flex;flex-direction:column;position:relative;min-width:0}',
+'.mkc-page{min-height:calc(100dvh - 170px)}',
+'.mkc-chips{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}',
+'.mkc-chips span{background:#2e7d32;color:#fff;border-radius:14px;padding:5px 13px;font-size:13px;font-weight:700}',
+'.mkc-chips span.back{background:#1565c0}',
+'.mkc-t{font-size:14px;color:#334}',
+'.mkc-disp{background:#1a1033;border:2px solid #e6b800;border-radius:14px;padding:8px 14px;text-align:right;color:#fff;margin:6px 0 8px}',
+'.mkc-sub{font-size:13px;color:#b9a8e6;min-height:18px;word-break:break-all}',
+'.mkc-main{font-size:34px;font-weight:700;line-height:1.15;word-break:break-all}',
+'.mkc-fill{flex:1;min-height:6px}',
+'.mkc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}',
+'.mkc-grid button{border:0!important;border-radius:12px;font-weight:700;font-size:22px;padding:15px 0;min-height:0}',
+'.mkc-tabs{display:flex;gap:6px;margin-bottom:6px}',
+'.mkc-tabs span{flex:1;text-align:center;padding:7px 2px;border-radius:14px;background:#e5eaf0;color:#334;font-size:13px;font-weight:700}',
+'.mkc-tabs span.on{background:#2e7d32;color:#fff}',
+'.mkc-l{font-size:12px;color:#5b6b7b;margin:6px 0 2px}',
+'.mkc-fr{display:flex;gap:6px}',
+'.mkc-f{flex:1;border:1.5px solid #b8c4d0;border-radius:10px;padding:9px 10px;font-size:20px;font-weight:700;background:#fff;color:#102a43;min-height:24px}',
+'.mkc-f.on{border-color:#e6b800;box-shadow:0 0 0 2px #e6b80044}',
+'.mkc-f i{color:#9aa7b4;font-style:normal;font-weight:400}',
+'.mkc-u{background:#e8f0fb;border-radius:10px;padding:0 12px;display:flex;align-items:center;font-size:14px;font-weight:700;color:#1e3a5f;white-space:nowrap;min-height:40px}',
+'.mkc-pick{position:absolute;left:0;right:0;top:0;bottom:0;background:#fffffff5;z-index:5;border-radius:12px;padding:8px;overflow:auto}',
+'.mkc-pi{padding:11px 8px;border-bottom:1px solid #e5eaf0;font-size:15px;color:#102a43}',
+'.mkc-pi.on{background:#e3f5e8;color:#1b6e36;font-weight:700}',
+'.mkc-pi.add{color:#1565c0;font-weight:700}',
+'.mkc-in{width:100%;box-sizing:border-box;border:1.5px solid #b8c4d0;border-radius:10px;padding:9px;font-size:16px}',
+'.mkc-float .mkc-main{font-size:24px}',
+'.mkc-float .mkc-disp{padding:5px 10px;margin:4px 0 6px}',
+'.mkc-float .mkc-sub{font-size:11px;min-height:14px}',
+'.mkc-float .mkc-grid{gap:4px}',
+'.mkc-float .mkc-grid button{padding:8px 0;font-size:16px;border-radius:8px}',
+'.mkc-float .mkc-chips span{padding:3px 10px;font-size:11px}',
+'.mkc-float .mkc-f{padding:6px 8px;font-size:16px}',
+'.mkc-float .mkc-u{min-height:32px;font-size:12px;padding:0 8px}',
+'.mkc-float .mkc-tabs span{font-size:11px;padding:5px 1px}',
+'.mkc-float .mkc-l{margin:4px 0 1px;font-size:11px}',
+'#app.dk .mkc-f{background:#1f2c3a;color:#fff;border-color:#49627d}',
+'#app.dk .mkc-u{background:#2c3e54;color:#e8f0fb}',
+'#app.dk .mkc-tabs span{background:#2c3e54;color:#e8f0fb}',
+'#app.dk .mkc-tabs span.on{background:#2e7d32;color:#fff}',
+'#app.dk .mkc-pick{background:#1b2633f5;color:#fff}',
+'#app.dk .mkc-pi{color:#e8f0fb;border-color:#2c3e54}',
+'#app.dk .mkc-l,#app.dk .mkc-t{color:#b6c4d4}',
+'#app .float-calc-window .float-window-body{overflow:auto}'
+].join('\n');
+document.head.appendChild(st);
+})();
+</script>
 </body>
 </html>
