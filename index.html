@@ -3520,5 +3520,148 @@ st.textContent=[
 document.head.appendChild(st);
 })();
 </script>
+<script id="mk-patch-dec14-c2">
+(function(){
+'use strict';
+/* ===== কোড ২: প্রোফাইল (রেজিস্টার/সেভ, আপনি একজন), গ্রুপ করা পণ্যের তালিকা, কুইক অ্যাক্সেসের ডিফল্ট ===== */
+
+/* ---------- ১. প্রোফাইল পেজ ---------- */
+function isReg(p){return !!(p&&p.phone&&typeof U!=='undefined'&&U&&U.email)}
+
+/* "আপনি একজন" বাক্স: বাছাই তালিকা (টিক বাক্স) + OK + বাছাইয়ের পরের সারাংশ */
+function typeNames(p){var t=Array.isArray(p.types)?p.types:[];var n=MK_TYPES.filter(function(x){return t.indexOf(x[0])>=0}).map(function(x){return x[1]});if(p.showAll)n.push('সব ফিচার');return n}
+function typeBox(p){
+  var t=Array.isArray(p.types)?p.types:[],names=typeNames(p);
+  var row=function(inner,top){return '<label style="display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:16px;'+(top?'border-top:1px solid #e2e8f0;':'')+'cursor:pointer">'+inner+'</label>'};
+  var list=MK_TYPES.map(function(x,i){return row('<input type="checkbox" class="mk-type-cb" value="'+x[0]+'" '+(t.indexOf(x[0])>=0?'checked':'')+' onchange="mkTypeChanged()" style="width:22px;height:22px"><span>'+x[1]+'</span>',i>0)}).join('')
+    +row('<input type="checkbox" id="mkShowAll" '+(p.showAll?'checked':'')+' onchange="mkTypeChanged()" style="width:22px;height:22px"><span>সব ফিচার দেখাও</span>',true)
+    +'<div style="padding:10px 14px;border-top:1px solid #e2e8f0"><button type="button" onclick="mkTypeOk()" style="width:100%;border:0;border-radius:10px;padding:12px;font-size:16px;font-weight:600;background:#2e7d32;color:#fff">OK</button></div>';
+  return '<div id="mkTypeWrap" style="margin:18px 0 10px;border-top:1px solid #e2e8f0;padding-top:12px">'
+    +'<div class="profile-label">আপনি একজন</div>'
+    +'<div id="mkTypeBtn" class="profile-input" onclick="mkTypeToggle(event)" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:4px"><span id="mkTypeSum">'+htmlEsc(names.length?names.join(', '):'বাছাই করুন')+'</span><span id="mkTypeArrow" style="font-size:15px">'+(names.length?'✎ বদলান':'▾')+'</span></div>'
+    +'<div id="mkTypeList" style="display:none;border:1px solid #cbd5e1;border-radius:10px;background:var(--panel,#fff);overflow:hidden">'+list+'</div>'
+    +'<button type="button" onclick="mkWizOpen()" style="width:100%;border:0;border-radius:12px;padding:14px 10px;margin-top:10px;background:#6a1b9a;color:#fff;font-size:15px;font-weight:600;line-height:1.4">🧭 অ্যাপের পূর্ণ শক্তি পেতে ধাপে ধাপে সেটআপ করুন</button>'
+    +'</div>';
+}
+window.mkTypeChanged=function(){var s=document.getElementById('mkTypeSum');if(s)s.textContent=mkTypeSummary();var tb=document.getElementById('mkTypeBtn');if(tb)tb.style.border=''};
+window.mkTypeOpen=function(on){var l=document.getElementById('mkTypeList'),a=document.getElementById('mkTypeArrow');if(!l)return;l.style.display=on?'block':'none';if(a){var any=document.querySelectorAll('.mk-type-cb:checked').length||(document.getElementById('mkShowAll')&&document.getElementById('mkShowAll').checked);a.textContent=on?'▴':(any?'✎ বদলান':'▾')}};
+window.mkTypeOk=function(){
+  var types=[].slice.call(document.querySelectorAll('.mk-type-cb:checked')).map(function(x){return x.value}),sa=document.getElementById('mkShowAll'),all=!!(sa&&sa.checked);
+  if(!types.length&&!all){return toast('অন্তত একটা বাছুন')}
+  var p=D.userProfile=D.userProfile||{};p.types=types;p.showAll=all;save();
+  try{mkqSyncTypeDefaults()}catch(e){console.error(e)}
+  var s=document.getElementById('mkTypeSum');if(s)s.textContent=mkTypeSummary();
+  mkTypeOpen(false);
+};
+document.addEventListener('click',function(e){var w=document.getElementById('mkTypeWrap');if(w&&!w.contains(e.target)){var l=document.getElementById('mkTypeList');if(l&&l.style.display!=='none')mkTypeOpen(false)}});
+
+function readFields(){var g=function(i){return (document.getElementById(i)?.value||'').trim()};return{name:g('profileName'),shopName:g('profileShopName'),address:g('profileAddress'),phone:g('profilePhone')}}
+
+/* প্রথমবার: শুধু "রেজিস্টার"। রেজিস্টার হয়ে গেলে এডিটে "সেভ" */
+window.mkRegister=function(){
+  var f=readFields();if(!f.phone)return toast('ফোন নম্বর বাধ্যতামূলক');
+  var p=D.userProfile=D.userProfile||{};p.name=f.name;p.shopName=f.shopName;p.address=f.address;p.phone=f.phone;
+  var types=[].slice.call(document.querySelectorAll('.mk-type-cb:checked')).map(function(x){return x.value});if(types.length)p.types=types;
+  save();
+  if(U&&U.email){p.email=U.email;save();try{push()}catch(e){}toast('রেজিস্টার হয়েছে। জিমেইল যাচাই হয়ে গেছে');R();return}
+  toast('তথ্য ফোনে রাখা হয়েছে। এবার জিমেইল দিয়ে যাচাই করুন');
+  setTimeout(function(){try{login()}catch(e){}},700);
+};
+var _origProfile=P.profile;
+P.profile=function(){
+  var p=D.userProfile||(D.userProfile={}),realBox=window.mkTypeBox,r;
+  window.mkTypeBox=function(){return ''};
+  try{r=_origProfile.apply(this,arguments)}finally{window.mkTypeBox=realBox}
+  if(Array.isArray(r)&&typeof r[2]==='string'){
+    var reg=isReg(p),btn=reg
+      ?'<button class="btn" style="background:#1B5E20" onclick="saveUserProfile()">সেভ</button>'
+      :'<button class="btn" style="background:#1565c0" onclick="mkRegister()">রেজিস্টার</button>';
+    var re=/<button class="btn" style="background:#1B5E20" onclick="saveUserProfile\(\)">[^<]*<\/button>/;
+    r[2]=re.test(r[2])?r[2].replace(re,function(){return btn+typeBox(p)}):r[2]+btn+typeBox(p);
+    /* "বাধ্যতামূলক" লেখা ফোন ও Gmail-এ থাকুক, আপনি কে-তে নয় */
+  }
+  return r;
+};
+var _origSave=window.saveUserProfile;
+window.saveUserProfile=function(){
+  var types=[].slice.call(document.querySelectorAll('.mk-type-cb:checked')).map(function(x){return x.value}),sa=document.getElementById('mkShowAll');
+  var f=readFields();
+  if(!f.phone)return toast('ফোন নম্বর বাধ্যতামূলক');
+  if(!types.length&&!(sa&&sa.checked)){var p0=D.userProfile||{};if(!(Array.isArray(p0.types)&&p0.types.length)&&!p0.showAll){mkTypeOpen(true);var tb=document.getElementById('mkTypeBtn');if(tb){tb.style.border='2px solid #dc2626';try{tb.scrollIntoView({block:'center'})}catch(e){}}return toast('আপনি একজন — অন্তত একটা বাছুন')}}
+  var r=_origSave.apply(this,arguments);
+  try{mkqSyncTypeDefaults()}catch(e){console.error(e)}
+  return r;
+};
+
+/* ---------- ২. সেটআপে গ্রুপ করা পণ্যের তালিকা (বাইরে আনা / গ্রুপে ফেরানো) ---------- */
+var G2=[
+ ['গরিলা গ্লাস',/গরিলা|[০-৯0-9]+\s*D(?![a-zA-Z])|ফুল ক(ভার|ার্ভ)|প্রাইভেসি|ম্যাট|UV/i],
+ ['চার্জার ও কেবল',/চার্জার|কেবল|অ্যাডাপ্টার|USB/i],
+ ['ইয়ারফোন ও স্পিকার',/ইয়ারফোন|ইয়ারবাড|হেডফোন|স্পিকার|নেকব্যান্ড/],
+ ['মেমোরি কার্ড',/মেমোরি কার্ড|পেন ড্রাইভ/],
+ ['ব্যাটারি',/ব্যাটারি/],
+ ['ডিসপ্লে',/ডিসপ্লে/],
+ ['চাল',/চাল/],
+ ['ডাল',/ডাল|ছোলা/],
+ ['তেল ও ঘি',/তেল|ঘি|বনস্পতি|পামঅয়েল/],
+ ['আটা-ময়দা',/আটা|ময়দা/],
+ ['শার্ট',/শার্ট/],
+ ['প্যান্ট ও ট্রাউজার',/প্যান্ট|ট্রাউজার/],
+ ['শাড়ি',/শাড়ি/],
+ ['জুতা ও স্যান্ডেল',/জুতা|স্যান্ডেল|চপ্পল|স্লিপার|শু$/]
+];
+var sq=function(on){return '<span style="width:20px;height:20px;flex:0 0 20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;'+(on?'background:#185FA5;color:#fff':'border:1.5px solid #94a3b8')+'">'+(on?'✓':'')+'</span>'};
+window.mkWizGroupHtml=function(L2,sel,cur){
+  var out=(mkW.out=mkW.out||[]),gs=[],used={};
+  G2.forEach(function(g){
+    var it=L2.filter(function(n){return g[1].test(n)&&!used[n]&&out.indexOf(n)<0});
+    if(it.length>1){it.forEach(function(n){used[n]=1});gs.push({n:g[0],it:it})}
+  });
+  var singles=L2.filter(function(n){return !used[n]});
+  mkW.gnames=gs.map(function(g){return g.it});
+  var ga=(mkW.ga>=0&&mkW.ga<gs.length)?mkW.ga:0;mkW.ga=ga;
+  var left='';
+  gs.forEach(function(g,gi){
+    var c=g.it.filter(function(n){return sel.indexOf(n)>=0}).length,all=c===g.it.length,mark=all?'✓':(c?'–':'');
+    left+='<div onclick="mkWizGrpOpen('+gi+')" style="display:flex;align-items:center;gap:6px;padding:11px 8px;border-bottom:1px solid #e2e8f0;'+(gi===ga?'background:#e6f1fb;font-weight:700':'')+'"><span onclick="event.stopPropagation();mkWizGrpSel('+gi+')" style="width:20px;height:20px;flex:0 0 20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;'+(c?'background:#185FA5;color:#fff':'border:1.5px solid #94a3b8')+'">'+mark+'</span><span style="flex:1;min-width:0;font-size:14px">'+htmlEsc(g.n)+' ›</span><small style="color:#64748b">'+bn(c)+'/'+bn(g.it.length)+'</small></div>';
+  });
+  singles.forEach(function(n){
+    var idx=cur.length;cur.push(n);var on=sel.indexOf(n)>=0,pulled=out.indexOf(n)>=0;
+    left+='<div onclick="mkWizPick('+idx+')" style="display:flex;align-items:center;gap:6px;padding:10px 8px;border-bottom:1px solid #f1f5f9;font-size:14px">'+sq(on)+'<span style="flex:1;min-width:0">'+htmlEsc(n)+'</span>'+(pulled?'<button type="button" title="গ্রুপে ফেরাও" onclick="event.stopPropagation();mkWizPut(\''+idx+'\')" style="border:0;background:#e2e8f0;border-radius:6px;padding:2px 6px;font-size:13px">↙</button>':'')+'</div>';
+  });
+  if(!gs.length){return L2.map(function(n){var i=cur.length;cur.push(n);return mkWizChip(sel.indexOf(n)>=0,n,'mkWizPick('+i+')')}).join('')}
+  var right='<div style="display:flex;align-items:center;margin-bottom:6px"><b style="flex:1;font-size:14px">'+htmlEsc(gs[ga].n)+'</b><button type="button" onclick="mkWizGrpSel('+ga+')" style="border:0;background:none;color:#185FA5;font-size:13px">সব বাছো</button></div>';
+  gs[ga].it.forEach(function(n){
+    var idx=cur.length;cur.push(n);var on=sel.indexOf(n)>=0;
+    right+='<div onclick="mkWizPick('+idx+')" style="display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #f1f5f9;font-size:14px">'+sq(on)+'<span style="flex:1;min-width:0">'+htmlEsc(n)+'</span><button type="button" title="বাইরে আনো" onclick="event.stopPropagation();mkWizTake(\''+idx+'\')" style="border:0;background:#e2e8f0;border-radius:6px;padding:2px 6px;font-size:13px">↗</button></div>';
+  });
+  right+='<div style="font-size:12px;color:#64748b;margin-top:8px">↗ চাপলে জিনিসটা গ্রুপ থেকে বাইরে আসবে, বাইরের তালিকায় ↙ চাপলে আবার গ্রুপে ফিরবে</div>';
+  return '<div style="display:flex;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:10px"><div style="width:44%;border-right:1px solid #e2e8f0;max-height:60vh;overflow:auto">'+left+'</div><div style="flex:1;padding:8px;max-height:60vh;overflow:auto">'+right+'</div></div>';
+};
+window.mkWizTake=function(i){var v=(mkW.cur||[])[+i];if(v==null)return;mkW.out=mkW.out||[];if(mkW.out.indexOf(v)<0)mkW.out.push(v);mkWizDraw()};
+window.mkWizPut=function(i){var v=(mkW.cur||[])[+i];if(v==null)return;mkW.out=(mkW.out||[]).filter(function(n){return n!==v});mkWizDraw()};
+
+/* ---------- ৩. কুইক অ্যাক্সেসের ডিফল্ট (আপনি একজন অনুযায়ী) ---------- */
+var TYPE_ADD={business:['sale','stock','buy'],student:['todo'],job:['mrep']};
+window.mkqSyncTypeDefaults=function(){
+  var p=D.userProfile||{},t=Array.isArray(p.types)?p.types:[],q=D.quick;
+  if(!q||!q.custom||!Array.isArray(q.items))return;
+  D.quickSeen=Array.isArray(D.quickSeen)?D.quickSeen:[];
+  var it=q.items.slice(),ch=false,sn=false;
+  t.forEach(function(ty){
+    if(D.quickSeen.indexOf(ty)>=0)return;
+    D.quickSeen.push(ty);sn=true;
+    (TYPE_ADD[ty]||[]).forEach(function(k){if(MKQ_ACT[k]&&it.indexOf(k)<0){it.push(k);ch=true}});
+  });
+  if(ch)D.quick={custom:true,items:it,pins:q.pins};
+  if(ch||sn)save();
+};
+var _qo=window.mkqOpen;
+if(typeof _qo==='function')window.mkqOpen=function(){try{mkqSyncTypeDefaults()}catch(e){console.error(e)}return _qo.apply(this,arguments)};
+var _wa=window.mkWizApply;
+if(typeof _wa==='function')window.mkWizApply=function(){var r=_wa.apply(this,arguments);try{mkqSyncTypeDefaults()}catch(e){console.error(e)}return r};
+setTimeout(function(){try{mkqSyncTypeDefaults()}catch(e){}},1200);
+})();
+</script>
 </body>
 </html>
