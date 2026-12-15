@@ -2768,7 +2768,7 @@ function mkWizClose(){var o=document.getElementById('mkWiz');if(o)o.remove()}
 function mkWizChip(on,l,f){return '<button type="button" onclick="'+f+'" style="border:0;border-radius:18px;padding:10px 14px;font-size:15px;margin:0 8px 8px 0;background:'+(on?'#185FA5':'#e5e7eb')+';color:'+(on?'#fff':'#334155')+'">'+(on?'✔ ':'')+htmlEsc(l)+'</button>'}
 function mkWizDraw(){var o=document.getElementById('mkWiz');if(!o||!mkW)return;var st=mkWizSteps();if(mkW.i>=st.length)mkW.i=st.length-1;var k=st[mkW.i],h='',cur=[];
 if(k==='who'){h='<h3 style="margin:0 0 4px">আপনি কে?</h3><p style="color:#64748b;margin:0 0 12px;font-size:14px">একাধিক বাছা যায়। এর ওপর নির্ভর করে পরের ধাপ আসবে।</p>';mkWizTypes().forEach(function(x,i){cur.push(x[0]);h+=mkWizChip(mkW.types.indexOf(x[0])>=0,x[1],'mkWizPick('+i+')')})}
-else if(k==='inc'){var L=mkWizIncList();h='<h3 style="margin:0 0 4px">আপনার আয় কোথা থেকে আসে?</h3><p style="color:#64748b;margin:0 0 12px;font-size:14px">যেগুলো আসে সব বাছুন। এগুলো আয়ের স্ক্রিনে সবার আগে থাকবে।</p>';L.forEach(function(n,i){cur.push(n);h+=mkWizChip(mkW.inc.indexOf(n)>=0,n,'mkWizPick('+i+')')});h+='<div style="display:flex;gap:6px;margin-top:6px"><input id="mkWizIn" placeholder="নিজে যোগ করুন" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px"><button type="button" onclick="mkWizAdd()" style="border:0;border-radius:10px;padding:0 16px;background:#6a1b9a;color:#fff;font-size:15px">＋</button></div>'}
+else if(k==='inc'){var L=mkWizIncList();h='<h3 style="margin:0 0 4px">আপনার আয় কোথা থেকে আসে?</h3><p style="color:#64748b;margin:0 0 12px;font-size:14px">যেগুলো আসে সব বাছুন। এগুলো আয়ের স্ক্রিনে সবার আগে থাকবে।</p>';h+=window.mkWizIncHtml(L,mkW.inc,cur);h+='<div style="display:flex;gap:6px;margin-top:6px"><input id="mkWizIn" placeholder="নিজে যোগ করুন" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px"><button type="button" onclick="mkWizAdd()" style="border:0;border-radius:10px;padding:0 16px;background:#6a1b9a;color:#fff;font-size:15px">＋</button></div>'}
 else if(k==='bt'){h='<h3 style="margin:0 0 4px">কী ব্যবসা করেন?</h3><p style="color:#64748b;margin:0 0 12px;font-size:14px">একাধিক বাছা যায়।</p>';mkWizBizTypes().forEach(function(n,i){cur.push(n);h+=mkWizChip(mkW.bt.indexOf(n)>=0,n,'mkWizPick('+i+')')})}
 else if(k.indexOf('pr:')===0){var ty=k.slice(3),L2=mkWizProdList(ty),sel=mkW.pr[ty]||[];h='<h3 style="margin:0 0 4px">'+htmlEsc(ty)+': কোন কোন পণ্য?</h3><p style="color:#64748b;margin:0 0 8px;font-size:14px">যেগুলো বেচেন বাছুন। এগুলো আপনার পণ্যের তালিকায় যোগ হবে।</p><div style="margin-bottom:10px"><button type="button" onclick="mkWizAll(1)" style="border:0;background:none;color:#185FA5;font-size:14px;padding:4px 8px 4px 0">সব বাছো</button><button type="button" onclick="mkWizAll(0)" style="border:0;background:none;color:#a32d2d;font-size:14px;padding:4px 8px">সব বাদ</button></div>';h+=mkWizGroupHtml(L2,sel,cur);h+='<div style="display:flex;gap:6px;margin-top:6px"><input id="mkWizIn" placeholder="নিজের পণ্য যোগ করুন" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px"><button type="button" onclick="mkWizAdd()" style="border:0;border-radius:10px;padding:0 16px;background:#6a1b9a;color:#fff;font-size:15px">＋</button></div>'}
 else{var nm=mkWizTypes().filter(function(x){return mkW.types.indexOf(x[0])>=0}).map(function(x){return x[1]}).join(', ');h='<h3 style="margin:0 0 8px">সব ঠিক আছে?</h3><div style="background:#f1f5f9;color:#1f2937;border-radius:12px;padding:12px;line-height:1.8;font-size:15px"><div>আপনি: <b>'+htmlEsc(nm||'—')+'</b></div>'+(mkW.inc.length?'<div>আয়ের উৎস: <b>'+htmlEsc(mkW.inc.join(', '))+'</b></div>':'')+(mkW.bt.length&&mkW.types.indexOf('business')>=0?mkW.bt.map(function(t){var c=(mkW.pr[t]||[]).length;return '<div>'+htmlEsc(t)+': <b>'+bn(c)+'টি পণ্য</b></div>'}).join(''):'')+'</div><p style="color:#64748b;font-size:13px;margin-top:10px">কিছুই মুছবে না। পরে প্রোফাইল থেকে আবার সেটআপ খুলে বদলানো যাবে।</p>'}
@@ -3343,13 +3343,13 @@ function pickHTML(){
 function calcHTML(ctx){
   var h='<div class="mkc mkc-'+ctx+'">';
   if(M.mode==='calc'){
-    h+='<div class="mkc-chips"><span onclick="mkcMode(\'pc\')">শতকরা</span><span onclick="mkcMode(\'wt\')">ওজন মাপন</span></div>';
+    h+='<div class="mkc-chips"><span onclick="mkcMode(\'pc\')">শতকরা হিসাব</span><span onclick="mkcMode(\'wt\')">ওজন ও পরিমাপ</span></div>';
     var ex=(typeof ce==='string'?ce:''),v=(/[+\-×÷%]/.test(ex.replace(/^-/,'')))?ev(ex):null;
     h+=v!==null?disp(v,ex):disp(ex||'0','');
     h+='<div class="mkc-fill"></div>'+keysCalc();
   }else if(M.mode==='wt'){
     var w=M.wt,r=wtRes();
-    h+='<div class="mkc-chips"><span class="back" onclick="mkcMode(\'calc\')">← ক্যালকুলেটর</span><b class="mkc-t">ওজন মাপন</b></div>';
+    h+='<div class="mkc-chips"><span class="back" onclick="mkcMode(\'calc\')">← ক্যালকুলেটর</span><b class="mkc-t">ওজন ও পরিমাপ</b></div>';
     h+='<div class="mkc-tabs"><span class="'+(w.dir==='p2q'?'on':'')+'" onclick="mkcTab(\'p2q\')">টাকা → পরিমাণ</span><span class="'+(w.dir==='q2p'?'on':'')+'" onclick="mkcTab(\'q2p\')">পরিমাণ → টাকা</span></div>';
     h+=fld('দর (১ এককের দাম)','rate',w.rate,'১ '+w.rateU,'rateU','৳ ');
     if(w.dir==='q2p')h+=fld('কত কিনলাম','qty',w.qty,w.qtyU,'qtyU');
@@ -3357,7 +3357,7 @@ function calcHTML(ctx){
     h+=disp(r.main,r.sub)+'<div class="mkc-fill"></div>'+keysNum();
   }else{
     var p=M.pc,q=pcRes();
-    h+='<div class="mkc-chips"><span class="back" onclick="mkcMode(\'calc\')">← ক্যালকুলেটর</span><b class="mkc-t">শতকরা</b></div>';
+    h+='<div class="mkc-chips"><span class="back" onclick="mkcMode(\'calc\')">← ক্যালকুলেটর</span><b class="mkc-t">শতকরা হিসাব</b></div>';
     h+='<div class="mkc-tabs">'+[['only','শুধু %'],['profit','লাভ'],['loss','ক্ষতি']].map(function(t){return '<span class="'+(p.kind===t[0]?'on':'')+'" onclick="mkcTab(\''+t[0]+'\')">'+t[1]+'</span>'}).join('')+'</div>';
     h+=fld('কত টাকার','base',p.base,'','', '৳ ')+fld('কত %','pct',p.pct,'','')+disp(q.main,q.sub)+'<div class="mkc-fill"></div>'+keysNum();
   }
@@ -3786,6 +3786,137 @@ if(typeof _ttc==='function')window.txTypeChanged=function(t,val){
   try{var p=$('#loanPanel');if(!(p&&p.querySelector&&p.querySelector('#loanPlanMode')))restoreAm()}catch(e){console.error(e)}
   return r;
 };
+})();
+</script>
+<script id="mk-patch-dec15-p1">
+(function(){
+'use strict';
+/* ===== ভাগ ১: সেটআপ — আয় ও পণ্যের গ্রুপ (সব ব্যবসায় একই নিয়ম) ===== */
+if(typeof MK_INC_SRC!=='undefined'){
+  MK_INC_SRC.job=['বেতন','ওভারটাইম','বোনাস','ভাতা','কমিশন','ইনসেনটিভ','ফ্রিল্যান্সিং','প্রাইভেট টিউশন','অনলাইন আয়','ভাড়া থেকে আয়','ব্যবসা থেকে আয়','পুরোনো পণ্য বিক্রি','উপহার','অন্যান্য'];
+  MK_INC_SRC.student=['পিতামাতা','প্রাইভেট টিউশন','বৃত্তি / উপবৃত্তি','খণ্ডকালীন কাজ','ফ্রিল্যান্সিং','আত্মীয়স্বজন','উপহার','ছোট ব্যবসা','অন্যান্য'];
+}
+var INC_RULES=[
+ ['বেতন',/^(বেতন|ওভারটাইম|বোনাস|ভাতা|কমিশন|ইনসেনটিভ)$/],
+ ['ব্যবসা',/ব্যবসা|পুরোনো পণ্য/],
+ ['অতিরিক্ত আয়',/ফ্রিল্যান্সিং|খণ্ডকালীন|টিউশন|অনলাইন|ইউটিউব/],
+ ['ভাড়া',/ভাড়া/],
+ ['উপহার ও সাহায্য',/উপহার|আত্মী|পিতামাতা|বৃত্তি|রেমিট্যান্স/]
+];
+/* ব্যবসার ধরন অনুযায়ী গ্রুপের নিয়ম: প্রথম যেটা মিলবে সেই গ্রুপে যাবে */
+var MKG={
+'মুদি ও খাদ্য ব্যবসা':[['চাল',/চাল/],['ডাল',/ডাল|^ছোলা$/],['তেল ও ঘি',/তেল|ঘি|বনস্পতি|পামঅয়েল/],['আটা, ময়দা ও সুজি',/আটা|ময়দা|সুজি/],['দুধ ও ডিম',/দুধ|ডিম|মিল্ক/],['চিনি, লবণ ও গুড়',/চিনি|লবণ|^গুড়$/],['মসলা',/মসলা|গুঁ|জিরা|এলাচ|দারুচিনি|লবঙ্গ|তেজপাতা|পাঁচ|মেথি|কালোজিরা|শুকনা মরিচ|^সরিষা$/],['চা ও কফি',/চা পাতা|কফি|^চা ও/],['নুডলস, সেমাই ও মুড়ি',/নুডলস|সেমাই|পাস্তা|মু.{1,2}ি|চি.{1,2}া|খই/],['বিস্কুট ও স্ন্যাকস',/বিস্কুট|চানাচুর|চিপস|স্ন্যাকস|পাউরুটি/],['সস, আচার ও জ্যাম',/সস|কেচাপ|আচার|জেলি|জ্যাম|মধু/],['পানীয়',/পানীয়|জুস|পানির বোতল/],['শিশুখাদ্য ও ডায়াপার',/শিশু|বেবি|ডা.{1,2}াপার/],['সাবান ও ক্লিনার',/সাবান|ডিটারজেন্ট|শ্যাম্পু|টুথপেস্ট|হ্যান্ডওয়াশ|ক্লিনার|মশার|টিস্যু|ম্যাচ|মোমবাতি/]],
+'পোশাক ব্যবসা':[['শিশুদের পোশাক',/শিশু|বাচ্চা|বেবি|স্কুল ড্রেস/],['শার্ট ও গেঞ্জি',/শার্ট|পোলো|গেঞ্জি/],['প্যান্ট ও জিন্স',/প্যান্ট|জিন্স|ট্রাউজার|শর্টস|থ্রি-কোয়ার্টার/],['পাঞ্জাবি ও লুঙ্গি',/পাঞ্জাবি|ফতুয়া|পা.{1,2}জামা|লুঙ্গি/],['শাড়ি',/শাড়ি|জামদানি/],['থ্রি-পিস ও কুর্তি',/থ্রি-পিস|সালোয়ার|কুর্তি|টপস|লেগিংস|ওড়না/],['বোরকা ও হিজাব',/বোরকা|হিজাব|স্কার্ফ/],['শীতের পোশাক',/শীত|জ্যাকেট|সোয়েটার|হুডি|কোট|ব্লেজার/],['কাপড় ও চাদর',/কাপড়|ফ্যাব্রিক|চাদর|তোয়ালে|গামছা|রুমাল/],['অন্তর্বাস, মোজা ও বেল্ট',/অন্তর্বাস|মোজা|বেল্ট|টুপি/]],
+'জুতা ব্যবসা':[['শিশুদের জুতা',/শিশু|বাচ্চা/],['স্যান্ডেল ও স্লিপার',/স্যান্ডেল|স্লিপার|চপ্পল/],['স্পোর্টস জুতা',/স্পোর্টস|কেডস|রানিং|ফুটবল|পাম্প/],['ফরমাল ও ক্যাজুয়াল',/ফরমাল|ক্যাজুয়াল|লোফার|অক্সফোর্ড|পুরুষদের|স্কুল জুতা/],['মহিলাদের জুতা',/মহিলাদের|হিল|ফ্ল্যাট/],['বুট',/বুট|সেফটি/],['জুতার আনুষঙ্গিক',/আনুষঙ্গিক|সোল|ফিতা|পলিশ|ব্রাশ|ইনসোল/]],
+'ইলেকট্রনিক্স ব্যবসা':[['টিভি ও সাউন্ড',/টিভি|সাউন্ড|থিয়েটার|স্পিকার/],['ফ্রিজ ও এসি',/ফ্রিজ|রেফ্রিজারেটর|এসি|কুলার/],['ফ্যান',/ফ্যান/],['রান্নাঘরের যন্ত্র',/রাইস কুকার|মাইক্রোওয়েভ|ব্লেন্ডার|জুসার|চুলা|কেটলি|ওভেন/],['ইস্ত্রি ও ড্রায়ার',/ইস্ত্রি|আ.{1,2}রন|ড্রায়ার/],['ওয়াশিং মেশিন ও ক্লিনার',/ও.{1,2}াশিং|ভ্যাকু/],['পানি ও হিটার',/ও.{1,2}াটার/],['লাইট ও বাল্ব',/লাইট|বাল্ব|টিউব/],['আইপিএস ও ব্যাটারি',/আইপিএস|ব্যাটারি|স্ট্যাবিলাইজার/],['তার, সুইচ ও সকেট',/তার|সুইচ|সকেট|এক্সটেনশন/],['কম্পিউটার',/ল্যাপটপ|ডেস্কটপ|মনিটর|কিবোর্ড|মাউস|প্রিন্টার|রাউটার/],['সিসি ক্যামেরা',/ক্যামেরা/]],
+'মোবাইল ফোন বিক্রয়':[['Samsung',/^Samsung/],['iPhone ও Apple',/iPhone|Apple/],['Xiaomi, Redmi ও POCO',/Xiaomi|Redmi|POCO/],['OPPO, vivo ও Realme',/OPPO|vivo|Vivo|Realme/],['Infinix, Tecno ও itel',/Infinix|Tecno|itel/],['Walton ও Symphony',/Walton|Symphony/],['কিপ্যাড ও ফিচার ফোন',/কিপ্যাড|ফিচার/],['ট্যাব ও স্মার্টওয়াচ',/ট্যাব|স্মার্ট/],['রিফারবিশড ও ইউজড',/রিফারবিশড|ইউজড/]],
+'মোবাইল এক্সেসরিজ ও পার্টস':[['ফোনের পার্টস',/^(চার্জিং পোর্ট|চার্জিং ফ্লেক্স|ব্যাক ডোর|ব্যাক প্যানেল|ফ্রেম|রি.{1,2}ার|রিসিভার|মাইক|ফ্রন্ট ক্যামেরা|ব্যাক ক্যামেরা|ভাইব্রেটর|পাওয়ার বাটন ফ্লেক্স|ভলিউম ফ্লেক্স|ফিঙ্গারপ্রিন্ট সেন্সর|আইসি|সিম সকেট|হেডফোন জ্যাক)$/],['সার্ভিস টুলস',/সোল্ডারিং|স্ক্রু সেট|টুল কিট|সিম ইজেক্টর/],['ডিসপ্লে ও টাচ',/ডিসপ্লে|^টাচ/],['ব্যাটারি',/ব্যাটারি/],['পাওয়ার ব্যাংক',/পাওয়ার ব্যাংক/],['স্ক্রিন প্রটেক্টর',/প্রটেক্টর|গ্লাস|হাইড্রোজেল|ব্যাক স্কিন/],['মোবাইল কভার',/কভার|কেস|পপ সকেট/],['চার্জার ও কেবল',/চার্জার|কেবল|অ্যাডাপ্টার|OTG/],['ইয়ারফোন ও স্পিকার',/ই.{1,2}ার|হেডফোন|নেকব্যান্ড|স্পিকার|মাইক/],['মেমোরি কার্ড',/মেমোরি|পেন ড্রাইভ|কার্ড রিডার/],['স্ট্যান্ড ও সেলফি',/স্ট্যান্ড|সেলফি|ট্রাইপড|রিং লাইট|হোল্ডার/],['সিম',/SIM|সিম|স্মার্টওয়াচ/]],
+'মোবাইল সার্ভিসিং':[['ডিসপ্লে ও ব্যাটারি',/ডিসপ্লে|ব্যাটারি/],['চার্জিং ও পাওয়ার',/চার্জিং|পাওয়ার|কানেক্টর/],['সফটওয়্যার ও নেটওয়ার্ক',/সফটও|নেটওয়ার্ক/],['স্পিকার, মাইক ও ক্যামেরা',/স্পিকার|মাইক|ক্যামেরা/],['বোর্ড ও পানি',/বোর্ড|পানি/]],
+'দর্জি ও পোশাক তৈরি':[['শার্ট ও প্যান্ট',/শার্ট|প্যান্ট/],['পাঞ্জাবি ও পায়জামা',/পাঞ্জাবি|পা.{1,2}জামা/],['মহিলাদের পোশাক',/ব্লাউজ|সালোয়ার|থ্রি-পিস|বোরকা/],['ইউনিফর্ম ও রিপেয়ার',/ইউনিফর্ম|ছোট-বড়|রিপেয়ার/]],
+'কসমেটিকস ও সৌন্দর্য পণ্য':[['শেভিং ও গ্রুমিং',/শেভিং|রেজার|আফটার|ট্রিমার/],['সুগন্ধি',/পারফিউম|আতর|ডিওডোরেন্ট|বডি স্প্রে/],['বডি কেয়ার',/বডি|হ্যান্ড ক্রিম|লোশন|সাবান/],['হেয়ার কেয়ার',/হেয়ার|শ্যাম্পু|কন্ডিশনার|চিরুনি|ক্লিপ|ব্যান্ড|মেহেদি/],['মেকআপ',/মেকআপ|লিপস্টিক|লিপ বাম|কাজল|আইলাইনার|মাসকারা|ফাউন্ডেশন|কম্প্যাক্ট|নেইল|আ.{1,2}না/],['ফেস কেয়ার',/ফেস|ক্রিম|ময়েশ্চারাইজার|টোনার|সিরাম|সানস্ক্রিন|স্কিন কেয়ার/],['স্যানিটারি ও টিস্যু',/স্যানিটারি|টিস্যু|কটন/]],
+'হার্ডওয়্যার ও নির্মাণ সামগ্রী':[['পেরেক, স্ক্রু ও নাট',/^(পেরেক|স্ক্রু|নাট-বোল্ট|ওয়াশার)$|^ও.{1,2}াশার$/],['তালা, চাবি ও কব্জা',/তালা|চাবি|কব্জা|ছিটকিনি|হাতল/],['হাতিয়ার (টুলস)',/হাতুড়ি|প্লায়ার্স|ড্রিল|হ্যাকস|করাত|রাঁদা|বাটালি|স্প্যানার|রেঞ্চ|ড্রাইভার|মাপার|লেভেল|কোদাল|শাবল|কু.{1,2}াল|কাঁচি|সিলিকন গান/],['রং ও পুটি',/রং|রঙ|ব্রাশ|প্রাইমার|পুটি|রোলার/],['সিমেন্ট, বালি ও রড',/সিমেন্ট|বালি|বালু|রড|ইট|পাথর|টিন/],['পাইপ ও স্যানিটারি',/পাইপ|ফিটিংস|ট্যাপ|শাওয়ার|কমোড|বেসিন|টাইলস/],['বৈদ্যুতিক',/তার|সুইচ|সকেট|সিলিং রোজ|এমসিবি/]],
+'কৃষি ও কৃষি উপকরণ ব্যবসা':[['বীজ ও চারা',/বীজ|চারা/],['সার ও কীটনাশক',/সার|কীটনাশক|আগাছা/],['যন্ত্রপাতি',/যন্ত্র|সেচ|স্প্রে|সরঞ্জাম/],['পশু ও মাছের খাদ্য',/খাদ্য/]],
+'মাছ ও সামুদ্রিক খাদ্য ব্যবসা':[['চাষের মাছ',/রুই|কাতলা|মৃগেল|তেলাপিয়া|পাঙ্গাস|কই|কৈ|শিং|মাগুর|শোল|বোয়াল|পাবদা/],['সামুদ্রিক মাছ',/ইলিশ|পোয়া|রূপচাঁদা|লইট্টা|কোরাল|টুনা|সার্ডিন|ট্যাংরা/],['চিংড়ি ও কাঁকড়া',/চিং|কাঁক/],['শুঁটকি ও মাছের ডিম',/শুঁটকি|ডিম/],['কাটা ও পরিষ্কার',/কাটা|পরিষ্কার/]],
+'মাংস ও মুরগির ব্যবসা':[['গরু ও খাসি',/গরু|খাসি|কলিজা/],['মুরগি ও হাঁস',/ব্রয়লার|সোনালি|দেশি মুরগি|হাঁসের মাংস/],['ডিম',/ডিম/]],
+'বেকারি ও মিষ্টি ব্যবসা':[['পাউরুটি ও বান',/পাউরুটি|বান$|টোস্ট/],['কেক ও পেস্ট্রি',/কেক|পেস্ট্রি|ডোনাট|রোল/],['বিস্কুট ও চকলেট',/বিস্কুট|নানখাটাই|চকলেট/],['দই ও লাচ্ছি',/দই|লাচ্ছি/],['দেশি মিষ্টি',/রসগোল্লা|চমচম|সন্দেশ|জিলাপি|লাড্ডু|রসমালাই|গুলাব|কালোজাম|ক্ষীর|পা.{1,2}েস|নাড়ু|মো.{1,2}া|পিঠা|^মিষ্টি$/],['নাস্তা',/সমুচা|সিঙ্গারা|পুরি/],['চা ও কফি',/^চা$|কফি/]],
+'প্লাস্টিক ও গৃহস্থালি পণ্য':[['বালতি, মগ ও জগ',/বালতি|মগ|জগ|বোতল|ড্রাম/],['চেয়ার ও টেবিল',/চেয়ার|টেবিল/],['স্টোরেজ ও ঝুড়ি',/ঝু|স্টোরেজ|ডাস্টবিন|রান্নাঘর/],['খেলনা',/খেলনা/]],
+'স্টেশনারি ও বই ব্যবসা':[['রং ও আর্ট',/রং|রঙ|ওয়াটার কালার|ক্রেয়ন|আর্ট|চার্ট/],['বই',/বই|গাইড|মানচিত্র/],['ফটোকপি ও প্রিন্ট',/প্রিন্ট|ফটোকপি|ল্যামিনেশন/],['স্কুল সামগ্রী',/স্কুল|জ্যামিতি|টিফিন|পানির বোতল|ক্যালকুলেটর/],['অফিস সামগ্রী',/অফিস|ফাইল|ফোল্ডার|স্টাপলার|পিন|আঠা|গাম|টেপ|কাঁচি|কাটার|ক্লিপ/],['কলম ও পেন্সিল',/কলম|পেন|পেন্সিল|মার্কার|হাইলাইটার|ইরেজার|শার্পনার|স্কেল/],['খাতা ও কাগজ',/খাতা|ডায়েরি|নোটবুক|কাগজ|পেপার|গ্রাফ/]],
+'পাইকারি ও আমদানি-রপ্তানি ব্যবসা':[['মোবাইল ও ইলেকট্রনিক্স',/মোবাইল|ইলেকট্রনিক্স|যন্ত্র/],['পোশাক ও জুতা',/পোশাক|জুতা/],['খাদ্য, কসমেটিকস ও প্লাস্টিক',/খাদ্য|কসমেটিকস|প্লাস্টিক/],['আমদানি-রপ্তানি',/আমদানি|রপ্তানি|দেশী|কাঁচামাল/]],
+'ফল ও সবজি ব্যবসা':[['আলু, পেঁয়াজ ও রসুন',/আলু|পেঁয়াজ|রসুন|আদা/],['ফল',/^কলা$|আম|আপেল|কমলা|কাঁঠাল|লিচু|আনারস|পেয়ারা|মাল্টা|আঙুর|ডালিম|তরমুজ|বাঙ্গি|খেজুর|নারিকেল|লেবু|পেঁপে/],['শাক ও পাতা',/শাক|ধনেপাতা|পুদিনা/],['মরিচ',/মরিচ/],['তরকারি',/টমেটো|বেগুন|শসা|কপি|লাউ|কুমড়া|করলা|ঝিঙা|গাজর|মুলা|শিম|বরবটি|কচু|ক্যাপসিকাম|ব্রকলি|কাঁচা কলা/]],
+'ফার্মেসি ও ঔষধ ব্যবসা':[['ঔষধ',/ঔষধ|প্যারাসিটামল|স্যালাইন|ওআরএস|ভিটামিন|বাম|স্প্রে|আই ড্রপ|ইনহেলার/],['ব্যান্ডেজ ও তুলা',/ব্যান্ডেজ|তুলা|গজ|ডেটল|স্যাভলন|গ্লাভস|সিরিঞ্জ|মাস্ক/],['মেশিন ও যন্ত্র',/মেশিন|স্ট্রিপ|থার্মোমিটার|যন্ত্র/],['শিশুদের সামগ্রী',/শিশু|ফিডার|বেবি|ডা.{1,2}াপার/],['মহিলাদের ও স্বাস্থ্য সামগ্রী',/স্যানিটারি|কনডম|প্রেগন্যান্সি|স্বাস্থ্য/]],
+'রেস্টুরেন্ট ও খাবারের দোকান':[['ভাত ও বিরিয়ানি',/ভাত|বিরি.{1,2}ানি/],['ফাস্ট ফুড',/ফাস্ট|বার্গার|পিজ্জা|স্যান্ডউইচ/],['নাস্তা',/পরোটা|নাস্তা/],['পানীয়',/চা|কফি|জুস|কোমল পানীয়/]],
+'আসবাবপত্র ব্যবসা':[['খাট ও বিছানা',/খাট|বিছানা/],['সোফা ও চেয়ার',/সোফা|চেয়ার|ডাইনিং/],['টেবিল',/টেবিল/],['আলমারি ও শেলফ',/আলমারি|ওয়ারড্রোব|বুকশেলফ/],['অফিস ও কাঠের আসবাব',/অফিস|কাঠের/]],
+'স্বর্ণ ও অলংকার ব্যবসা':[['স্বর্ণের গয়না',/স্বর্ণ|লকেট/],['কানের দুল ও নাকফুল',/কানের|নাকফুল/],['বালা ও ব্রেসলেট',/বালা|ব্রেসলেট/],['রুপা ও ইমিটেশন',/রুপা|ইমিটেশন/]],
+'নির্মাণ সামগ্রী ও স্যানিটারি ব্যবসা':[['সিমেন্ট, রড ও ইট',/সিমেন্ট|রড|ইট|বালু|পাথর/],['টাইলস',/টাইলস/],['পাইপ ও কল',/পাইপ|কল|শাওয়ার|পানির ট্যাংক/],['বেসিন ও কমোড',/বেসিন|কমোড/]],
+'পরিবহন ও যানবাহন ব্যবসা':[['মোটরসাইকেল ও সাইকেল',/মোটরসাইকেল|সাইকেল/],['রিকশা ও ভ্যান',/রিকশা|ভ্যান|সিএনজি/],['গাড়ি, ট্রাক ও বাস',/^গাড়ি$|ট্রাক|বাস/],['যন্ত্রাংশ, টায়ার ও ব্যাটারি',/যন্ত্রাংশ|টায়ার|ব্যাটারি/]],
+'পাট ও কুটির শিল্প':[['পাটের পণ্য',/পাটের/],['বাঁশ, বেত ও মাটির পণ্য',/বাঁশ|বেত|মাটির/],['হস্তশিল্প',/হাতে|নকশিকাঁথা|হস্তশিল্প/]],
+'অর্গানিক ফুড ও জৈব খাদ্য ব্যবসা':[['মধু ও ঘি',/মধু|ঘি/],['তেল',/তেল/],['দুধ ও ডিম',/দুধ|ডিম/],['চাল ও ডাল',/চাল|ডাল/],['মসলা ও আচার',/মসলা|আচার|কালোজিরা|তিল/],['বাদাম ও শুকনো ফল',/বাদাম|শুকনো|খেজুর|চি.{1,2}া/]],
+'ঘড়ি ব্যবসা':[['অ্যানালগ ও ডিজিটাল',/অ্যানালগ|ডিজিটাল/],['স্মার্টওয়াচ',/স্মার্ট|Apple|Xiaomi/],['দেয়াল ও টেবিল ঘড়ি',/ও.{1,2}াল|টেবিল|অ্যালার্ম/],['পুরুষ, মহিলা ও শিশু',/শিশুদের|পুরুষদের|মহিলাদের/],['ব্র্যান্ড',/Casio|Seiko|Citizen|Titan|Sonata|Fastrack/]],
+'চশমা ব্যবসা':[['পাওয়ার চশমা',/পাওয়ার|জিরো/],['সানগ্লাস ও শিশুদের',/সানগ্লাস|শিশুদের/],['ফ্রেম ও লেন্স',/ফ্রেম|লেন্স/],['চশমার সামগ্রী',/কেস|ক্লিনার|ক্লিনিং|নোজ|স্ক্রু/],['ব্র্যান্ড',/Ray-Ban|Oakley|Vogue|Titan/]]
+};
+window.MKG=MKG;
+var sq=function(on,mark){return '<span style="width:20px;height:20px;flex:0 0 20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;'+(on?'background:#185FA5;color:#fff':'border:1.5px solid #94a3b8')+'">'+(mark||(on?'✓':''))+'</span>'};
+function stepKey(){try{return mkWizSteps()[mkW.i]}catch(e){return ''}}
+/* গ্রুপ বানানো: নিয়ম ধরে ভাগ করে, বাকি যা থাকে তা "অন্যান্য" */
+function buildGroups(L,rules){
+  var gs=[],used={};
+  (rules||[]).forEach(function(r){var it=L.filter(function(n){return !used[n]&&r[1].test(n)});it.forEach(function(n){used[n]=1});if(it.length)gs.push({n:r[0],it:it})});
+  var rest=L.filter(function(n){return !used[n]});
+  if(rest.length)gs.push({n:'অন্যান্য',it:rest});
+  return gs;
+}
+function renderGroups(L,sel,cur,rules,key){
+  if(!rules)return L.map(function(n){var i=cur.length;cur.push(n);return mkWizChip(sel.indexOf(n)>=0,n,'mkWizPick('+i+')')}).join('');
+  var all=buildGroups(L,rules),gs=all.filter(function(g){return g.it.length>1}),singles=[];
+  all.forEach(function(g){if(g.it.length===1)singles.push(g.it[0])});
+  if(!gs.length){return L.map(function(n){var i=cur.length;cur.push(n);return mkWizChip(sel.indexOf(n)>=0,n,'mkWizPick('+i+')')}).join('')}
+  if(mkW.gk!==key){mkW.gk=key;mkW.ga=0}
+  mkW.gnames=gs.map(function(g){return g.it});
+  var ga=(mkW.ga>=0&&mkW.ga<gs.length)?mkW.ga:0;mkW.ga=ga;
+  var left='';
+  gs.forEach(function(g,gi){
+    var c=g.it.filter(function(n){return sel.indexOf(n)>=0}).length,full=c===g.it.length,mark=full?'✓':(c?'–':'');
+    left+='<div onclick="mkWizGrpOpen('+gi+')" style="display:flex;align-items:center;gap:6px;padding:11px 8px;border-bottom:1px solid #e2e8f0;'+(gi===ga?'background:#e6f1fb;font-weight:700':'')+'"><span onclick="event.stopPropagation();mkWizGrpSel('+gi+')" style="width:20px;height:20px;flex:0 0 20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;'+(c?'background:#185FA5;color:#fff':'border:1.5px solid #94a3b8')+'">'+mark+'</span><span style="flex:1;min-width:0;font-size:14px">'+htmlEsc(g.n)+'</span><small style="color:#64748b">'+bn(c)+'/'+bn(g.it.length)+'</small></div>';
+  });
+  singles.forEach(function(n){var idx=cur.length;cur.push(n);var on=sel.indexOf(n)>=0;left+='<div onclick="mkWizPick('+idx+')" style="display:flex;align-items:center;gap:6px;padding:10px 8px;border-bottom:1px solid #f1f5f9;font-size:14px">'+sq(on)+'<span style="flex:1;min-width:0">'+htmlEsc(n)+'</span></div>'});
+  var cg=gs[ga],cc=cg.it.filter(function(n){return sel.indexOf(n)>=0}).length,right='<div style="display:flex;align-items:center;margin-bottom:6px"><b style="flex:1;font-size:14px">'+htmlEsc(cg.n)+'</b><button type="button" onclick="mkWizGrpSel('+ga+')" style="border:0;background:none;color:'+(cc===cg.it.length?'#a32d2d':'#185FA5')+';font-size:13px">'+(cc===cg.it.length?'সব বাদ':'সব বাছো')+'</button></div>';
+  cg.it.forEach(function(n){var idx=cur.length;cur.push(n);var on=sel.indexOf(n)>=0;right+='<div onclick="mkWizPick('+idx+')" style="display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #f1f5f9;font-size:14px">'+sq(on)+'<span style="flex:1;min-width:0">'+htmlEsc(n)+'</span></div>'});
+  return '<div style="display:flex;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:10px"><div style="width:44%;border-right:1px solid #e2e8f0;max-height:60vh;overflow:auto">'+left+'</div><div style="flex:1;padding:8px;max-height:60vh;overflow:auto">'+right+'</div></div>';
+}
+window.mkWizIncHtml=function(L,sel,cur){return renderGroups(L,sel,cur,INC_RULES,'inc')};
+window.mkWizGroupHtml=function(L2,sel,cur){var k=stepKey(),ty=String(k).indexOf('pr:')===0?k.slice(3):'';return renderGroups(L2,sel,cur,MKG[ty],k)};
+function selArr(){var k=stepKey();if(k==='inc')return mkW.inc;if(String(k).indexOf('pr:')===0){var ty=k.slice(3);return(mkW.pr[ty]=mkW.pr[ty]||[])}return null}
+window.mkWizGrpSel=function(i){
+  var A=selArr();if(!A)return;var it=(mkW.gnames||[])[i]||[];
+  var full=it.every(function(n){return A.indexOf(n)>=0});
+  it.forEach(function(n){var j=A.indexOf(n);if(full){if(j>=0)A.splice(j,1)}else if(j<0)A.push(n)});
+  mkWizDraw();
+};
+window.mkWizGrpOpen=function(i){
+  var A=selArr();mkW.ga=i;
+  if(stepKey()==='inc'&&A){var it=(mkW.gnames||[])[i]||[];if(!it.some(function(n){return A.indexOf(n)>=0}))it.forEach(function(n){A.push(n)})}
+  mkWizDraw();
+};
+/* "গরিলা গ্লাস" নাম বাদ: গ্রুপের নাম "স্ক্রিন প্রটেক্টর" */
+var _pl=window.mkWizProdList;
+if(typeof _pl==='function')window.mkWizProdList=function(t){return _pl(t).filter(function(n){return n!=='গরিলা গ্লাস'})};
+})();
+</script>
+
+
+<style id="mk-patch-dec14-c2-css">
+#app .float-page-window,#app .float-calc-window{box-sizing:border-box!important;padding-bottom:20px!important}
+#app .float-page-window.maximized,#app .float-calc-window.maximized{left:6px!important;top:6px!important;right:auto!important;bottom:auto!important;transform:none!important;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;max-width:none!important;max-height:none!important;padding-bottom:0!important}
+#app .float-page-resize-handle,#app .float-calc-resize-handle{z-index:60!important;pointer-events:auto!important}
+#app .float-calc-window .float-window-body{display:flex!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
+#app .float-calc-window .mkc{flex:1 0 auto}
+#app .float-calc-window .mkc-grid{flex:1 1 auto;grid-auto-rows:minmax(30px,1fr)}
+#app .float-calc-window .mkc-grid>*{min-height:30px!important;height:auto!important}
+#app .float-calc-window .mkc-fill{flex:0 0 2px;min-height:2px}
+#app .float-calc-window:not(.maximized){height:min(380px,calc(100% - 20px))!important;max-height:calc(100% - 20px)!important}
+#app .float-page-window[style*="--float-page-width"]:not(.maximized){width:min(var(--float-page-width),calc(100% - 12px))!important;height:min(var(--float-page-height),calc(100% - 12px))!important;max-width:none!important;max-height:none!important}
+#app .float-calc-window.maximized .mkc-main{font-size:40px}
+#app .float-calc-window.maximized .float-window-head{min-height:40px!important}
+</style>
+<script id="mk-patch-dec14-c2">
+(function(){'use strict';
+/* ভাগ ২: বড়-ছোট — হ্যান্ডেলে দুইবার চাপলে পুরো বড় */
+var last=0;
+document.addEventListener('pointerdown',function(e){
+  var h=e.target&&e.target.closest?e.target.closest('.float-page-resize-handle,.float-calc-resize-handle'):null;
+  if(!h)return;
+  var now=Date.now();
+  if(now-last<380){
+    last=0;
+    try{
+      if(h.closest('.float-page-window'))floatPageMax=true;
+      else if(h.closest('.float-calc-window'))floatCalcMax=true;
+      renderFloatUI();
+    }catch(x){}
+    e.stopPropagation();e.preventDefault();return;
+  }
+  last=now;
+},true);
 })();
 </script>
 </body>
