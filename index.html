@@ -2711,7 +2711,7 @@ function mkPickType(){var s=document.getElementById('txCategory'),m=s&&(s.getAtt
 function mkOpenPick(sel,card){var id=sel.id,t=mkPickType(),E=t==='e',C=E?D.ec:D.ic,cat=(document.getElementById('txCategory')||{}).value||'',mode=id==='txCategory'?'cat':id==='txProduct'?'sub':'plain';if(mode==='sub'&&!cat)return toast('আগে '+(E?'খাত':'আয়ের উৎস')+' নির্বাচন করো');var title=((card.querySelector('label')||{}).textContent||'নির্বাচন').trim();var manage=false,checked={},q='';
 function hArr(){if(mode==='cat')return E?(D.expenseHidden=D.expenseHidden||[]):(D.incomeHidden=D.incomeHidden||[]);var h=E?(D.expenseSubHidden=D.expenseSubHidden||{}):(D.incomeSubHidden=D.incomeSubHidden||{});return h[cat]=h[cat]||[]}
 function full(){if(mode==='cat')return Object.keys(C);if(mode==='sub')return(C[cat]||[]).map(function(x){return typeof x==='string'?x:x.n});return Array.prototype.map.call(sel.options,function(o){return o.value}).filter(Boolean)}
-function items(){var hid=mode==='plain'?[]:hArr();return full().filter(function(v){return(manage||hid.indexOf(v)<0)&&(!q||v.toLocaleLowerCase().indexOf(q)>=0)}).map(function(v){return{v:v,off:hid.indexOf(v)>=0}})}
+function items(){var hid=mode==='plain'?[]:hArr();var L=full().filter(function(v){return(manage||hid.indexOf(v)<0)&&(!q||v.toLocaleLowerCase().indexOf(q)>=0)}).map(function(v){return{v:v,off:hid.indexOf(v)>=0}});var dv=null;if(mode==='cat')dv=D[defKey()];else if(mode==='sub')dv=(D.defSub||{})[(E?'e':'i')+'|'+cat];if(dv){for(var di=0;di<L.length;di++){if(L[di].v===dv){var dd=L.splice(di,1)[0];L.unshift(dd);break}}}return L}
 function mv(dir){var arr=full(),n=0;if(!Object.keys(checked).some(function(k){return checked[k]}))return toast('আগে কিছু নির্বাচন করো');if(dir==='up'){for(var i=1;i<arr.length;i++){if(checked[arr[i]]&&!checked[arr[i-1]]){var x=arr[i];arr[i]=arr[i-1];arr[i-1]=x;n++}}}else{for(var j=arr.length-2;j>=0;j--){if(checked[arr[j]]&&!checked[arr[j+1]]){var y=arr[j];arr[j]=arr[j+1];arr[j+1]=y;n++}}}if(!n)return toast(dir==='up'?'এটি আগেই সবার উপরে':'এটি আগেই সবার নিচে');if(mode==='cat'){var nc={};arr.forEach(function(k){nc[k]=C[k]});if(E)D.ec=nc;else D.ic=nc;C=nc}else{var src=C[cat]||[],map={};src.forEach(function(x){map[typeof x==='string'?x:x.n]=x});C[cat]=arr.map(function(k){return map[k]})}save();refresh();draw()} function defKey(){return mode==='cat'?(E?'defEC':'defIC'):null}
 function isDef(v){if(mode==='cat')return D[defKey()]===v;if(mode==='sub')return(D.defSub||{})[(E?'e':'i')+'|'+cat]===v;return false}
 function toggleDef(v){if(mode==='cat'){if(D[defKey()]===v)delete D[defKey()];else D[defKey()]=v}else if(mode==='sub'){D.defSub=D.defSub||{};var k=(E?'e':'i')+'|'+cat;if(D.defSub[k]===v)delete D.defSub[k];else D.defSub[k]=v}save()}
@@ -4025,7 +4025,7 @@ setInterval(function(){
   try{
     var c=document.getElementById('txCategory'),p=document.querySelector('.tn-pay');
     if(!p)return;
-    var hide=!!c&&(c.value===BORROW||c.value===LEND);
+    var hide=!!c&&(c.value===BORROW||c.value===LEND||c.value==='ধার, ঋণ শোধ'||c.value==='ধার ফেরত দিলাম');
     p.style.display=hide?'none':'';
     if(hide){var cr=document.getElementById('cr');if(cr&&cr.checked){try{txPay(0)}catch(e){cr.checked=false}}}
   }catch(e){}
@@ -4058,5 +4058,10 @@ window.mkPeriodTot=function(t){
 };
 })();
 </script>
+
+<style id="mk-patch-dec17-a-css">
+.tn-pay{direction:rtl}
+.tn-pay>*{direction:ltr}
+</style>
 </body>
 </html>
