@@ -2641,7 +2641,7 @@ P.contact=function(id){var p=ensureContacts().find(x=>x.id==id);if(!p)return ['�
  var title='<span class="lp-hd"><i class="lp-av" style="background:#EEEDFE;color:#26215C">'+htmlEsc((p.nickname||p.n||'?')[0])+'</i><span>'+(p.nickname?'<b class="lp-hn'+(String(p.nickname).length>18?' lp-long':'')+'">'+htmlEsc(p.nickname)+'</b><small class="lp-original-name">'+htmlEsc(p.n)+'</small>':'<b class="lp-hn'+(String(p.n||'').length>18?' lp-long':'')+'">'+htmlEsc(p.n)+'</b>')+'<small>'+sub+'</small></span></span>';
  var SV={ph:LP_PH,sm:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',wa:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>',im:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg>'};
  var strip='<div class="lp-strip">'+lpAct('#639922',SV.ph,'কল','a',has?'href="tel:'+htmlEsc(ph)+'"':'')+lpAct('#378ADD',SV.sm,'SMS','a',has?'href="sms:'+htmlEsc(ph)+'"':'')+lpAct('#1D9E75',SV.wa,'WhatsApp','a',has?'target="_blank" href="https://wa.me/'+cIntl(p)+'"':'')+lpAct('#D4537E',SV.im,'IMO','button',has?'onclick="cImo('+Number(p.id)+')"':'')+'</div>';
- var hist=T.map(x=>{var due=cDue(x),ex=cPayExpand===x.id,i=x.t==='i',k=i?'xg':'xr',pays=cIsLoanBorrow(x)?x.loanPays:x.pays;return '<div><div class="lp-tr" onclick="lpEd('+x.id+')"><span class="lp-ic '+k+'">'+(i?'⬇':'⬆')+'</span><span class="lp-tm"><b>'+(cIsLoanBorrow(x)?'ধার নিয়েছি':(i?'আয়':'ব্যয়')+' · '+htmlEsc(x.s||x.c||'লেনদেন'))+'</b><small>'+dt(x.d)+(x.n?' · '+htmlEsc(x.n):'')+(x.loanPlan?(x.loanPlan.count>0?' · সুদসহ '+bn(x.loanPlan.count)+' কিস্তি × '+tk(x.loanPlan.per):' · সুদসহ'):'')+'</small></span><span class="lp-am"><b class="'+k+'">'+tk(x.m)+'</b>'+(due>0?'<small class="'+(cIsLoanBorrow(x)?'xr':k)+'">'+(cIsLoanBorrow(x)?'দিতে হবে ':'বাকি ')+tk(due)+'</small>':(cIsLoanBorrow(x)?'<small class="xg">✅ পরিশোধ হয়েছে</small>':''))+'</span></div>'+lpIcons(x.id)+(pays&&pays.length?'<button class="lp-pays" onclick="cPayExpand=cPayExpand=='+x.id+'?0:'+x.id+';R()">'+bn(pays.length)+'টি পরিশোধ ›</button>'+(ex?'<div class="lp-pl">'+pays.map((a,pi)=>'<div><span>'+bn(pi+1)+') '+dt(a.d)+'</span><span style="display:flex;align-items:center;gap:8px"><b>'+tk(a.m)+'</b><button class="lp-pb" onclick="cEditPayAny('+x.id+','+pi+')">✏️</button><button class="lp-pb" onclick="cDelPay('+x.id+','+pi+')">🗑</button></span></div>').join('')+'</div>':''):'')+'</div>'}).join('');
+ var hist=T.map(x=>{var due=cDue(x),ex=cPayExpand===x.id,i=x.t==='i',k=i?'xg':'xr',pays=cIsLoanBorrow(x)?x.loanPays:x.pays;return '<div><div class="lp-tr" onclick="lpEd('+x.id+')"><span class="lp-ic '+k+'">'+(i?'⬇':'⬆')+'</span><span class="lp-tm"><b>'+(cIsLoanBorrow(x)?'ধার নিয়েছি':(i?'আয়':'ব্যয়')+' · '+htmlEsc(x.s||x.c||'লেনদেন'))+'</b><small>'+dt(x.d)+(x.n?' · '+htmlEsc(x.n):'')+(x.loanPlan?(x.loanPlan.count>0?' · সুদসহ '+bn(x.loanPlan.count)+' কিস্তি × '+tk(x.loanPlan.per):' · সুদসহ'):'')+'</small></span><span class="lp-am"><b class="'+k+(cIsLoanBorrow(x)&&due>0?' mkamt':'')+'">'+tk(x.m)+'</b>'+(due>0?'<small class="'+(cIsLoanBorrow(x)?'xr mkdue':k)+'">'+(cIsLoanBorrow(x)?'দিতে হবে ':'বাকি ')+tk(due)+'</small>':(cIsLoanBorrow(x)?'<small class="xg">✅ পরিশোধ হয়েছে</small>':''))+'</span></div>'+lpIcons(x.id)+(pays&&pays.length?'<button class="lp-pays" onclick="cPayExpand=cPayExpand=='+x.id+'?0:'+x.id+';R()">'+bn(pays.length)+'টি পরিশোধ ›</button>'+(ex?'<div class="lp-pl">'+pays.map((a,pi)=>'<div><span>'+bn(pi+1)+') '+dt(a.d)+'</span><span style="display:flex;align-items:center;gap:8px"><b>'+tk(a.m)+'</b><button class="lp-pb" onclick="cEditPayAny('+x.id+','+pi+')">✏️</button><button class="lp-pb" onclick="cDelPay('+x.id+','+pi+')">🗑</button></span></div>').join('')+'</div>':''):'')+'</div>'}).join('');
  var body=strip+'<div class="lp-join"><div><small>আমি পাবো</small><b class="xg">'+tk(rec)+'</b></div><div><small>আমি দেবো</small><b class="xr">'+tk(pay)+'</b></div></div><div class="lp-net"><span>'+(net<0?'নিট: আমি দেবো':net>0?'নিট: আমি পাবো':'নিট: হিসাব মিলে গেছে')+'</span><b class="'+(net<0?'xr':'xg')+'">'+tk(Math.abs(net))+'</b></div>'+
  '<div class="lp-two"><button class="lts" type="button" data-contact-tx="i" data-contact-id="'+id+'">＋ আয়</button><button class="ltk" type="button" data-contact-tx="e" data-contact-id="'+id+'">＋ ব্যয়</button></div><div class="lp-two" style="margin-bottom:10px"><button onclick="cPaySheet('+id+',\'i\')">⬇ টাকা পেলাম</button><button onclick="cPaySheet('+id+',\'e\')">⬆ টাকা দিলাম</button></div><div class="lp-sec">লেনদেনের ইতিহাস</div>'+(hist||'<p style="padding:14px;color:#888;text-align:center">এখনো কোনো লেনদেন নেই।</p>');
  return [title,'#534AB7',body,'<span style="display:flex;gap:8px;align-items:center"><button type="button" onclick="cRepOpen('+id+')" aria-label="রিপোর্ট" title="রিপোর্ট" style="width:38px;height:38px;border:0;border-radius:50%;background:#EEEDFE;color:#534AB7;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px #0002;padding:0;font-size:19px">📄</button><button type="button" onclick="cEditSheet('+id+')" aria-label="কন্টাক্ট সম্পাদনা" title="সম্পাদনা" style="width:38px;height:38px;border:0;border-radius:50%;background:#EEEDFE;color:#534AB7;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px #0002;padding:0"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/></svg></button></span>']}
@@ -4063,5 +4063,61 @@ window.mkPeriodTot=function(t){
 .tn-pay{direction:rtl}
 .tn-pay>*{direction:ltr}
 </style>
+
+<style id="mk-patch-dec17-b-css">
+.lp-am{display:flex;flex-direction:column;align-items:flex-end}
+.lp-am small.mkdue{order:-1;font-size:20px!important;font-weight:800;color:#b71c1c!important;line-height:1.15}
+.lp-am b.mkamt{order:2;font-size:12px!important;font-weight:600;color:#6b7280!important}
+.lp-am b.mkamt::before{content:"নিয়েছি ";font-weight:500}
+</style>
+<script id="mk-patch-dec17-b">
+(function(){'use strict';
+/* এডিটে ধারের সুদ/কিস্তির বক্স দেখানো ও আগের মান বসানো */
+function fillPlan(x){
+  try{
+    var p=$('#loanPanel');if(!p)return;
+    txTypeChanged('i','সুদসহ');
+    var pl=x.loanPlan;if(!pl)return;
+    mkLoanMode(pl.mode||'fixed');
+    var v=$('#loanPlanValue');if(v)v.value=pl.value!=null?pl.value:'';
+    var c=$('#loanPlanCount');if(c)c.value=pl.count||'';
+    var f=$('#loanPlanFreq');if(f)f.value=pl.freq||'monthly';
+    var d=$('#loanPlanDays');if(d)d.value=pl.days||'';
+    var fi=$('#loanPlanFirst');if(fi)fi.value=pl.first||'';
+    loanPlanCalc();
+  }catch(e){}
+}
+var _eo=txEditOpen;
+txEditOpen=function(id){
+  var r=_eo.apply(this,arguments);
+  try{
+    var x=(D.tx||[]).find(function(y){return y.id==id});
+    if(x&&x.t==='i'&&x.c==='ধার, ঋণ নিলাম'&&x.s==='সুদসহ'){setTimeout(function(){fillPlan(x)},80);setTimeout(function(){if(!$('#loanPlanValue'))fillPlan(x)},400)}
+  }catch(e){}
+  return r;
+};
+window.txEditOpen=txEditOpen;
+/* সংরক্ষণে পরিকল্পনা আবার হিসাব হয়ে বসবে (পুরোনো কিস্তির অঙ্ক আর থাকবে না) */
+var _se=svEdit;
+svEdit=function(t,c,s,id){
+  var x=(D.tx||[]).find(function(y){return y.id==id});
+  var isLoan=!!x&&t==='i'&&(c||x.c)==='ধার, ঋণ নিলাম';
+  var r0=null;
+  if(isLoan&&s==='সুদসহ'&&$('#loanPlanValue')){try{r0=loanPlanRead()}catch(e){}}
+  var before=x?x.m:null;
+  var r=_se.apply(this,arguments);
+  try{
+    if(isLoan&&x){
+      if(s==='সুদসহ'&&r0&&r0.interest>0){
+        x.loanPlan={mode:r0.mode,value:r0.value,interest:r0.interest,count:r0.count||0,per:r0.per||0,freq:r0.freq,days:r0.days||undefined,first:r0.first||undefined};
+        save();
+      }else if(s!=='সুদসহ'){delete x.loanPlan;save()}
+    }
+  }catch(e){}
+  return r;
+};
+window.svEdit=svEdit;
+})();
+</script>
 </body>
 </html>
