@@ -4119,5 +4119,31 @@ svEdit=function(t,c,s,id){
 window.svEdit=svEdit;
 })();
 </script>
+
+<script id="mk-patch-dec17-c">
+(function(){'use strict';
+window.mkAddAdvance=function(cid,dir,extra,stamp){
+  var base={id:Date.now()+Math.floor(Math.random()*1000),t:'i',c:'জমা (অগ্রিম)',s:'',m:extra,n:'বাড়তি টাকা জমা',sp:cid,contactId:cid,kind:'সাধারণ',pd:0,d:stamp,adv:true};
+  if(dir==='e'){base.cr=true;base.loanFlow='lend';base.loanLend=true}
+  else{base.cr=false;base.loanDebt=true}
+  D.tx=D.tx||[];D.tx.push(base);
+};
+window.mkOverAsk=function(extra,total,dir,cb){
+  var o=document.createElement('div');o.className='ov';o.style.zIndex='9700';o.style.alignItems='center';
+  o.innerHTML='<div class="md" style="max-width:340px;text-align:center"><div style="width:48px;height:48px;border-radius:50%;background:#fff8e1;color:#b26a00;font-size:26px;line-height:48px;margin:0 auto 8px">!</div>'
+   +'<h3 style="margin:0 0 4px">বাড়তি '+tk(extra)+' আছে</h3>'
+   +'<div style="font-size:13px;color:#546e7a;margin-bottom:12px">মোট বাকি '+tk(total)+'। বাড়তি টাকাটা কি জমা থাকবে?</div>'
+   +'<button class="btn" id="mkOvKeep" style="background:#2e7d32;margin-bottom:8px">হ্যাঁ, জমা থাকুক</button>'
+   +'<button class="btn" id="mkOvCap" style="background:#185FA5;margin-bottom:8px">শুধু '+tk(total)+(dir==='i'?' নিন':' দিন')+'</button>'
+   +'<button class="btn" id="mkOvX" style="background:#888">বাতিল</button></div>';
+  document.getElementById('app').appendChild(o);
+  o.querySelector('#mkOvKeep').onclick=function(){o.remove();cb('keep')};
+  o.querySelector('#mkOvCap').onclick=function(){o.remove();cb('cap')};
+  o.querySelector('#mkOvX').onclick=function(){o.remove()};
+};
+function cPaySheet(id,dir){window.__mkOver=null;var p=ensureContacts().find(x=>x.id==id);if(!p)return;var L=cTx(id).filter(x=>cDebtDir(x)===dir&&cDue(x)>0),total=L.reduce((s,x)=>s+cDue(x),0);if(!total)return toast('কোনো বাকি নেই');var date=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),o=document.createElement('div');o.className='ov';o.style.alignItems='flex-end';o.innerHTML='<div class="md" style="border-radius:20px 20px 0 0;max-width:480px"><h3>'+(dir==='i'?'টাকা পেলাম':'বাকি পরিশোধ')+'</h3><small>'+htmlEsc(p.n)+' · মোট বাকি '+tk(total)+'</small><input id="cpAmount" type="number" inputmode="decimal" placeholder="টাকার পরিমাণ" style="font-size:23px;font-weight:800;padding:13px"><button type="button" id="cpAll" class="btn" style="background:#1a9e4b;margin:0 0 8px;padding:9px">✅ '+(dir==='i'?'সব পেয়েছি':'সব পরিশোধ')+' · '+tk(total)+'</button><label>তারিখ</label><input id="cpDate" type="date" value="'+date+'"><div id="cpError" style="color:#c62828;font-size:12px;min-height:18px"></div><div style="display:flex;gap:8px"><button class="btn" style="background:#888" id="cpCancel">বাতিল</button><button class="btn" style="background:'+(dir==='i'?'#1a9e4b':'#d93025')+'" id="cpSave">সংরক্ষণ করুন</button></div></div>';$('#app').appendChild(o);$('#cpCancel').onclick=()=>{window.__mkOver=null;o.remove()};$('#cpAll').onclick=function(){$('#cpAmount').value=total;$('#cpError').textContent=''};$('#cpSave').onclick=()=>{var m=+$('#cpAmount').value,d=$('#cpDate').value;if(!m||m<=0){$('#cpError').textContent='সঠিক টাকার পরিমাণ লিখুন';return}if(m>total&&!window.__mkOver){mkOverAsk(m-total,total,dir,function(k){window.__mkOver=k;$('#cpSave').click()});return}if(m>total&&window.__mkOver==='cap')m=total;if(!d){$('#cpError').textContent='তারিখ নির্বাচন করুন';return}var left=m,stamp=new Date(d+'T12:00:00').getTime();L.slice().sort((a,b)=>(+a.d||0)-(+b.d||0)).forEach(x=>{if(left<=0)return;var v=Math.min(cDue(x),left);if(v<=0)return;if(cIsLoanBorrow(x)){x.loanPaid=(+x.loanPaid||0)+v;x.loanPays=Array.isArray(x.loanPays)?x.loanPays:[];x.loanPays.push({m:v,d:stamp})}else{x.pd=(+x.pd||0)+v;x.pays=Array.isArray(x.pays)?x.pays:[];x.pays.push({m:v,d:stamp})}left-=v});if(left>0&&window.__mkOver==='keep')mkAddAdvance(p.id,dir,left,stamp);window.__mkOver=null;save();o.remove();R()}}
+window.cPaySheet=cPaySheet;
+})();
+</script>
 </body>
 </html>
